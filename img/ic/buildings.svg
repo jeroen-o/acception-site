@@ -1,0 +1,14 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M50.75 15V20H55.75V15H50.75Z" fill="black"/>
+<path d="M58.25 20V15H63.25V20H58.25Z" fill="black"/>
+<path d="M50.75 24V29H55.75V24H50.75Z" fill="black"/>
+<path d="M58.25 29V24H63.25V29H58.25Z" fill="black"/>
+<path d="M50.75 33V38H55.75V33H50.75Z" fill="black"/>
+<path d="M58.25 38V33H63.25V38H58.25Z" fill="black"/>
+<path d="M50.75 42V47H55.75V42H50.75Z" fill="black"/>
+<path d="M58.25 47V42H63.25V47H58.25Z" fill="black"/>
+<path d="M34.5 33V28H39.5V33H34.5Z" fill="black"/>
+<path d="M34.5 42V37H39.5V42H34.5Z" fill="black"/>
+<path d="M34.5 46V51H39.5V46H34.5Z" fill="black"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M70 7V68H73V73H7V68H12.5V64.5416L6 60.75V50.25L15.0001 45L24 50.25V60.75L17.5 64.5417V68H25V19H44V7H70ZM49 12H65V54H49V12ZM44 68H39.5V59H34.5V68H30V24H44V68ZM49 59H54.5V68H49V59ZM59.5 68V59H65V68H59.5ZM11 53.1219L15.0001 50.7885L19 53.1218V57.8782L15.0001 60.2115L11 57.8781V53.1219Z" fill="black"/>
+</svg>
