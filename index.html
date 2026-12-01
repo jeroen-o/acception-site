@@ -658,6 +658,14 @@ function renderMatrix(){
   let cols=LENDERS.filter(l=>selected.has(l.slug));
   cols=[...cols.filter(l=>pinnedL.has(l.slug)),...cols.filter(l=>!pinnedL.has(l.slug))];
   {const fv=$("#vFilter").value.trim();const apf=fv?askParse(fv):{lenders:[]};if(apf.lenders.length){const c2=cols.filter(l=>apf.lenders.includes(l.slug));if(c2.length)cols=c2;}}
+  // gezochte/vastgezette voorwaarden: geldverstrekkers met "ja" eerst, "nee" achteraan (vastgepinde geldverstrekkers blijven vooraan)
+  {const fv=$("#vFilter").value.trim();let fk=fv?askParse(fv).crit:[];if(!fk.length&&pinned.size)fk=[...pinned];fk=fk.filter(k=>CRIT.some(c=>c.key===k));
+   if(fk.length){const pos=v=>{if(!v)return 2;const t=(v.short||v.value||"").toLowerCase().trim();
+       if(/^(ja|mogelijk|toegestaan)\b/.test(t))return 0;
+       if(/^(nee|niet|geen|uitgesloten|n\.?v\.?t)\b/.test(t))return /[;,(]\s*(wel|ja|maar wel)\b|\bwel (een|via|met|mogelijk)/.test(t)?1:3;return 1;};
+     const sc=l=>l.reference?99:fk.reduce((a,k)=>a+pos((l.criteria||{})[k]),0);
+     const pin=cols.filter(l=>pinnedL.has(l.slug)),rest=cols.filter(l=>!pinnedL.has(l.slug));
+     rest.sort((a,b)=>sc(a)-sc(b));cols=[...pin,...rest];}}
   if(!cols.length){$("#matrix").innerHTML=`<tr><td class="empty-state">Selecteer één of meer geldverstrekkers.</td></tr>`;return;}
   const items=matrixItems(cols); let h="";
   $("#matrix").classList.toggle("tr",transposed);
@@ -705,7 +713,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "pW1U2DAa6hULGoln+URvRA==", "i": "Flcfhh4ERI7bOV4+", "c": "Xx5gTCPFLkuJAG6cgfODRqPa", "n": 150000};
+const PWCHK={"s": "C35prM2MbTskITheAELSFA==", "i": "xs69efUJ1uGwSvpP", "c": "+XkrCGTNqgRaKDI8IXkfDlPb", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1285,7 +1293,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="6123ca38453f";
+const BUILDVER="fdfec5e3753c";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
