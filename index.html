@@ -636,7 +636,7 @@ $("#printBtn").onclick=()=>{ // print via nieuw venster (werkt ook in iframe/Goo
   w.document.close();
 };
 function cellHTML(l,k){const c=l.criteria?.[k.key];
-  if(!c) return `<td class="empty">–</td>`;
+  if(!c) return `<td class="empty"><span class="cell-short">Waarschijnlijk niet</span><span class="cell-long">Informatie is niet bekend in de bronnen; vraag het na bij de geldverstrekker.</span></td>`;
   const d=docOf(l,c.sources[0]?.doc);
   return `<td data-s="${l.slug}" data-k="${k.key}" tabindex="0"><div class="cell-short">${esc(c.short||"")}</div><div class="cell-long">${esc(c.value)}</div><span class="src-ind">${esc(d.short||d.title)}${c.sources[0]?.page?", p. "+c.sources[0].page:""}</span></td>`;}
 function lenderHead(l){return `<label class="pin hpin"><input type="checkbox" data-pinl="${l.slug}" ${pinnedL.has(l.slug)?"checked":""} aria-label="Zet ${esc(l.lender)} vast"><span>${esc(l.lender)}</span></label><small>${esc((l.labels||[]).join(" · "))}</small>${l.portal&&l.portal.url?`<a class="hplink" href="${esc(l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a>`:""}`;}
@@ -718,7 +718,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "ekG40Xb5dQxgakgMTBL82g==", "i": "o4vXbWPBd7be5vzD", "c": "A6GqQaiOcDSv/aPLsHp9yq2S", "n": 150000};
+const PWCHK={"s": "vFxE1mVwesNZfJyVkmbGBg==", "i": "n4loqhdrsXj7s+aZ", "c": "9LphX2g28Tk7zv7WYwP+RJ/u", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1184,7 +1184,7 @@ function khStatus(c){if(!c)return "na";const t=((c.short||"")+" | "+(c.value||""
   if(/^ja\b/.test(sh)||/\b(mogelijk|toegestaan|geaccepteerd|telt mee|telt volledig|wordt meegenomen)\b/.test(sh)) return "ok";
   if(/^(nee|niet)\b/.test(t)) return "no";
   return "q";}
-const STL={ok:["✓","past (volgens samenvatting)"],no:["✕","lijkt niet mogelijk"],q:["?","voorwaarden – lees bron"],na:["–","niet gevonden in bronnen"]};
+const STL={ok:["✓","past (volgens samenvatting)"],no:["✕","lijkt niet mogelijk"],q:["?","voorwaarden – lees bron"],na:["–","waarschijnlijk niet – informatie is niet bekend"]};
 function khRender(){
   const st=KH[khI]; $("#khProg").textContent=`Vraag ${khI+1} van ${KH.length}`; $("#khBarFill").style.width=((khI)/KH.length*100)+"%";
   const sel=khAns[st.id]||[];
@@ -1304,7 +1304,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="72973369a3df";
+const BUILDVER="e2735e0e07a4";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
