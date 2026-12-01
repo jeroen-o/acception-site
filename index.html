@@ -58,11 +58,14 @@ main{max-width:1400px;margin:0 auto;padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;margin-bottom:12px}
 .topicpick{display:flex;gap:8px;margin-top:10px;align-items:stretch}
-.topicpick select{flex:1 1 0;min-width:0;font:inherit;font-size:15px;font-weight:600;padding:12px 14px;border:2px solid var(--navy-2);border-radius:6px;background:#fff8d6;color:#001023;cursor:pointer}
+.topicpick select{flex:1 1 0;min-width:0;font:inherit;font-size:16px;font-weight:700;line-height:1.3;min-height:50px;padding:12px 40px 12px 14px;border:2px solid var(--navy-2);border-radius:6px;background:#fff8d6 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%279%27%3E%3Cpath d=%27M1 1l6 6 6-6%27 fill=%27none%27 stroke=%27%23f28c00%27 stroke-width=%273%27/%3E%3C/svg%3E") no-repeat right 14px center;color:#001023;-webkit-text-fill-color:#001023;-webkit-appearance:none;appearance:none;opacity:1;cursor:pointer}
+.topicpick .tpw{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}
+.topicpick .tpw>span{font-size:13px;font-weight:800;color:#001023;text-transform:uppercase;letter-spacing:.04em}
+.topicpick>.btn{align-self:flex-end;min-height:50px}
 .topicpick select:focus{outline:3px solid #ffcd00;outline-offset:1px}
 .ask .btn,.topicpick .btn{min-width:104px;justify-content:center}
 .tplabel{display:block;font-size:13px;font-weight:700;margin:12px 0 0;color:var(--ink,#001023)}
-@media (max-width:700px){.topicpick{flex-direction:column}.topicpick .btn{padding:10px}}
+@media (max-width:700px){.topicpick{flex-direction:column;align-items:stretch}.topicpick>.btn{align-self:stretch;padding:10px}}
 #rRank th:nth-child(3),#rRank td:nth-child(3){max-width:340px;white-space:normal}#rRank select{max-width:220px;width:100%}#rRank .rfilter th{background:transparent;padding-top:4px}
 input[type=search],select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
 input[type=search]{flex:1 1 260px}
@@ -340,10 +343,10 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
           <input type="search" id="askQ" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Stel je vraag, bv. &lsquo;Hoe weegt MUNT een studieschuld mee?&rsquo;" aria-label="Stel je vraag">
           <button class="btn primary" id="askGo" type="submit">Vraag</button>
         </form>
-        <label class="tplabel" for="tpHomeT">Of zoek direct op onderwerp en geldverstrekker</label>
+        <div class="tplabel">Of zoek direct op onderwerp en geldverstrekker</div>
         <form class="topicpick" id="topicPick" onsubmit="return false" aria-label="Zoek op onderwerp">
-          <select class="tpT" id="tpHomeT" aria-label="Kies een onderwerp"><option value="">Zoek op onderwerp…</option></select>
-          <select class="tpL" aria-label="Kies een geldverstrekker (optioneel)"><option value="">Alle geldverstrekkers</option></select>
+          <label class="tpw"><span>Onderwerp</span><select class="tpT" id="tpHomeT" aria-label="Kies een onderwerp"><option value="">Kies een onderwerp</option></select></label>
+          <label class="tpw"><span>Geldverstrekker</span><select class="tpL" aria-label="Kies een geldverstrekker (optioneel)"><option value="">Alle geldverstrekkers</option></select></label>
           <button class="btn primary" type="submit">Open</button>
         </form>
         <div class="chips" id="askEx" style="padding:8px 0 0"></div>
@@ -469,8 +472,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
     <div class="card">
       <div style="padding:12px 12px 0"><b style="font-size:13px">Zoek op onderwerp</b> <span class="meta">– opent de pagina per onderwerp, of direct die van één geldverstrekker</span>
       <form class="topicpick" id="topicPickV" onsubmit="return false" aria-label="Zoek op onderwerp">
-        <select class="tpT" aria-label="Kies een onderwerp"><option value="">Zoek op onderwerp…</option></select>
-        <select class="tpL" aria-label="Kies een geldverstrekker (optioneel)"><option value="">Alle geldverstrekkers</option></select>
+        <label class="tpw"><span>Onderwerp</span><select class="tpT" aria-label="Kies een onderwerp"><option value="">Kies een onderwerp</option></select></label>
+        <label class="tpw"><span>Geldverstrekker</span><select class="tpL" aria-label="Kies een geldverstrekker (optioneel)"><option value="">Alle geldverstrekkers</option></select></label>
         <button class="btn primary" type="submit">Open</button>
       </form>
       </div>
@@ -757,7 +760,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Yvr6aM9ZryhGBf3ezgK0Tg==", "i": "VOIUSSiWGs6/DPCd", "c": "7VFgHVZq2LhCqS/gKl8wb2NU", "n": 150000};
+const PWCHK={"s": "wHcmzOaU5lCvVRnvGal6Hg==", "i": "bBgR+u1ePRdc16d5", "c": "GzS0KJpwjBpZV8/HxvO8RHVL", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1398,7 +1401,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="0c22735ab739";
+const BUILDVER="4ed4012e4e9a";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
