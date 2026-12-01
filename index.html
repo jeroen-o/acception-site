@@ -57,6 +57,8 @@ main{max-width:1400px;margin:0 auto;padding:16px}
 .notice b{color:var(--warn)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;margin-bottom:12px}
+.topicpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.topicpick select{flex:1 1 200px;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit}
+#rRank th:nth-child(3),#rRank td:nth-child(3){max-width:340px;white-space:normal}#rRank select{max-width:220px;width:100%}#rRank .rfilter th{background:transparent;padding-top:4px}
 input[type=search],select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
 input[type=search]{flex:1 1 260px}
 .btn{font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -330,6 +332,11 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
           <input type="search" id="askQ" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Stel je vraag, bv. &lsquo;Hoe weegt MUNT een studieschuld mee?&rsquo;" aria-label="Stel je vraag">
           <button class="btn primary" id="askGo" type="submit">Vraag</button>
         </form>
+        <form class="topicpick" id="topicPick" onsubmit="return false" aria-label="Zoek op onderwerp">
+          <select class="tpT" aria-label="Kies een onderwerp"><option value="">Zoek op onderwerp…</option></select>
+          <select class="tpL" aria-label="Kies een geldverstrekker (optioneel)"><option value="">Alle geldverstrekkers</option></select>
+          <button class="btn" type="submit">Open</button>
+        </form>
         <div class="chips" id="askEx" style="padding:8px 0 0"></div>
       </div>
       <div class="hero-stats" id="heroStats"></div>
@@ -441,6 +448,13 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 
   <section id="tab-vergelijk" class="hide">
     <div class="card">
+      <div style="padding:12px 12px 0"><b style="font-size:13px">Zoek op onderwerp</b> <span class="meta">– opent de pagina per onderwerp, of direct die van één geldverstrekker</span>
+      <form class="topicpick" id="topicPickV" onsubmit="return false" aria-label="Zoek op onderwerp">
+        <select class="tpT" aria-label="Kies een onderwerp"><option value="">Zoek op onderwerp…</option></select>
+        <select class="tpL" aria-label="Kies een geldverstrekker (optioneel)"><option value="">Alle geldverstrekkers</option></select>
+        <button class="btn" type="submit">Open</button>
+      </form>
+      </div>
       <div class="toolbar">
         <input type="search" id="vFilter" placeholder="Filter voorwaarden of waarden (bv. 'ZZP', 'erfpacht', '100%')" aria-label="Filter">
         <select id="vGroup" aria-label="Categorie"><option value="">Alle categorieën</option></select>
@@ -514,17 +528,18 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
   </section>
 
   <section id="tab-rentes" class="hide">
+    <div class="card promo"><img src="/img/renteapp.webp" alt="Rente vergelijken op je eigen website – rekentools van Blinqx" loading="lazy" width="230">
+      <div><h3>Rentes ook op je eigen website?</h3><p>Met de <a href="https://verzekeringhypotheek.blinqx.tech/partners/rekentools-voor-op-de-website" target="_blank" rel="noopener">rekentools voor op de website van Blinqx ↗</a> laat je bezoekers zelf rentes vergelijken, inclusief NHG, energielabel en huisbankkorting. Consumenten kunnen ook terecht bij het <a href="https://consumenten.hypotheekbond.nl/rekentools/hypotheekrente-overzicht/" target="_blank" rel="noopener">hypotheekrente-overzicht van de Hypotheekbond ↗</a>. Wil je rentes vergelijken over de hele looptijd – waarbij de renteopslag automatisch vervalt als er genoeg is afgelost? Bereken de <a href="https://www.looptijdrente.nl/" target="_blank" rel="noopener">looptijdrente op Looptijdrente.nl ↗</a>.</p></div></div>
     <div class="card">
       <div class="toolbar">
         <label class="lbl">Rentevaste periode <select id="rYears"></select></label>
         <label class="lbl">Risicoklasse <select id="rLtv"></select></label>
         <label class="lbl">Aflosvorm <select id="rAfl"><option value="ann">Annuïtair / lineair</option><option value="av">Aflossingsvrij</option></select></label>
+        <a class="btn" href="https://consumenten.hypotheekbond.nl/rekentools/hypotheekrente-overzicht/" target="_blank" rel="noopener" style="margin-left:auto;order:99">Bekijk de actuele rentes ↗</a>
+        <label class="lbl">Sorteren op <select id="rSort"><option value="datum">Geldig vanaf (nieuwste eerst)</option><option value="rente">Laagste rente</option><option value="lender">Geldverstrekker (A–Z)</option><option value="product">Product / variant (A–Z)</option><option value="klasse">Klasse in bron (A–Z)</option></select></label>
         <label class="lbl chk"><input type="checkbox" id="rNiche"> Ook verhuur-, woonboot-, overwaarde- en netwerkproducten</label>
         <label class="lbl chk"><input type="checkbox" id="rExist"> Ook tarieven alleen voor bestaande klanten</label>
       </div>
-    </div>
-    <div class="card promo"><img src="/img/renteapp.webp" alt="Rente vergelijken op je eigen website – rekentools van Blinqx" loading="lazy" width="230">
-      <div><h3>Rentes ook op je eigen website?</h3><p>Met de <a href="https://verzekeringhypotheek.blinqx.tech/partners/rekentools-voor-op-de-website" target="_blank" rel="noopener">rekentools voor op de website van Blinqx ↗</a> laat je bezoekers zelf rentes vergelijken, inclusief NHG, energielabel en huisbankkorting. Consumenten kunnen ook terecht bij het <a href="https://consumenten.hypotheekbond.nl/rekentools/hypotheekrente-overzicht/" target="_blank" rel="noopener">hypotheekrente-overzicht van de Hypotheekbond ↗</a>. Wil je rentes vergelijken over de hele looptijd – waarbij de renteopslag automatisch vervalt als er genoeg is afgelost? Bereken de <a href="https://www.looptijdrente.nl/" target="_blank" rel="noopener">looptijdrente op Looptijdrente.nl ↗</a>.</p></div></div>
     <div class="card" style="margin-top:12px;overflow:auto"><table class="docs rtable" id="rRank"></table></div>
     <h3 style="margin:22px 0 8px">Volledige rentetabellen per geldverstrekker</h3>
     <div id="rDetails" class="results"></div>
@@ -723,7 +738,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "/cewhuGObtsqsYBaiLi6Eg==", "i": "zfWirihaBJOY6Ycp", "c": "2CiNo4QY45mZB52LXdIC35zz", "n": 150000};
+const PWCHK={"s": "rpxU0ffyfiaT6faaDH6DsQ==", "i": "9BnTPXXqScpW1Inx", "c": "fPtewxD0VVM2IDPtA+rDhbY2", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -848,9 +863,12 @@ function initRates(){
   RATES.forEach(r=>(r.tables||[]).forEach(t=>{(t.rows||[]).forEach(x=>yrs.add(x.years));t.columns.forEach(c=>{if(!c.nhg&&c.ltv_max!=null)ltvs.add(c.ltv_max);});}));
   $("#rYears").innerHTML=[...yrs].sort((a,b)=>a-b).map(y=>`<option value="${y}" ${y===10?"selected":""}>${y===0?"Variabel":y+" jaar"}</option>`).join("");
   $("#rLtv").innerHTML=`<option value="NHG">NHG</option>`+[...ltvs].sort((a,b)=>a-b).map(v=>`<option value="${v}" ${v===80?"selected":""}>t/m ${v}% marktwaarde</option>`).join("");
-  ["#rYears","#rLtv","#rAfl","#rNiche","#rExist"].forEach(id=>$(id).onchange=renderRates);
+  ["#rYears","#rLtv","#rAfl","#rNiche","#rExist","#rSort"].forEach(id=>$(id).onchange=renderRates);
+  $("#rRank").addEventListener("click",e=>{if(e.target.closest("[data-rfreset]")){Object.keys(RF).forEach(k=>RF[k]="");renderRates();return;}const th=e.target.closest("th[data-sort]");if(th&&!e.target.closest("select")){$("#rSort").value=th.dataset.sort;renderRates();}});
+  $("#rRank").addEventListener("change",e=>{const sl=e.target.closest("select[data-rf]");if(sl){RF[sl.dataset.rf]=sl.value;renderRates();}});
   renderRates(); renderRateDetails();
 }
+const RF={lender:"",product:"",klasse:"",datum:""};
 function renderRates(){
   const years=+$("#rYears").value, ltv=$("#rLtv").value, av=$("#rAfl").value==="av", niche=$("#rNiche").checked, exist=$("#rExist").checked;
   const res=[];
@@ -859,9 +877,21 @@ function renderRates(){
     if(!niche&&(t.niche||NICHE.test(t.product+" "+(t.variant||"")+" "+r.lender))) return;
     const h=lookup(t,years,ltv,exist); if(h) res.push({r,t,h});
   }));
-  res.sort((a,b)=>a.h.rate-b.h.rate);
+  const dt=x=>x.t.ingangsdatum||x.t.geraadpleegd||"";
+  const F={lender:x=>x.r.lender,product:x=>x.t.product+(x.t.variant?" – "+x.t.variant:""),klasse:x=>x.h.col,datum:x=>fdate(dt(x))};
+  const sv=$("#rSort").value, by=(f)=>(a,b)=>f(a).localeCompare(f(b),"nl")||a.h.rate-b.h.rate;
+  if(sv==="datum") res.sort((a,b)=>dt(b).localeCompare(dt(a))||a.h.rate-b.h.rate); else if(sv==="rente") res.sort((a,b)=>a.h.rate-b.h.rate); else res.sort(by(F[sv]));
+  // filters per kolom (keuzelijsten in de kop)
+  const opts={};Object.keys(F).forEach(k=>{opts[k]=[...new Set(res.map(F[k]))].sort((a,b)=>k==="datum"?0:a.localeCompare(b,"nl"));});
+  if(opts.datum)opts.datum=[...new Set(res.slice().sort((a,b)=>dt(b).localeCompare(dt(a))).map(F.datum))];
+  Object.keys(RF).forEach(k=>{if(RF[k]&&!opts[k].includes(RF[k]))RF[k]="";});
+  const all=res.length; const shown=res.filter(x=>Object.keys(RF).every(k=>!RF[k]||F[k](x)===RF[k]));
+  const fsel=k=>`<select data-rf="${k}" aria-label="Filter" style="max-width:100%;font-size:12px"><option value="">Alle</option>${opts[k].map(v=>`<option${RF[k]===v?" selected":""}>${esc(v)}</option>`).join("")}</select>`;
+  res.length=0;shown.forEach(x=>res.push(x));
   const lbl=ltv==="NHG"?"NHG":"t/m "+ltv+"% MW";
-  $("#rRank").innerHTML=`<thead><tr><th>#</th><th>Geldverstrekker</th><th>Product / variant</th><th>Rente</th><th>Klasse in bron</th><th>Geldig vanaf</th><th>Bron</th></tr></thead><tbody>`+
+  const ar=k=>sv===k?(k==="datum"?" ▼":" ▲"):"";
+  $("#rRank").innerHTML=`<thead><tr><th>#</th>${[["lender","Geldverstrekker"],["product","Product / variant"],["rente","Rente"],["klasse","Klasse in bron"],["datum","Geldig vanaf"]].map(([k,t])=>`<th data-sort="${k}" style="cursor:pointer" title="Sorteer">${t}${ar(k)}</th>`).join("")}<th>Bron</th></tr>
+   <tr class="rfilter"><th class="meta" style="font-weight:400">${shown.length} van ${all}</th><th>${fsel("lender")}</th><th>${fsel("product")}</th><th></th><th>${fsel("klasse")}</th><th>${fsel("datum")}</th><th>${Object.values(RF).some(Boolean)?'<button class="btn small" data-rfreset="1">Wis filters</button>':""}</th></tr></thead><tbody>`+
    (res.length?res.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.r.lender)}</b>${L[x.r.slug]?.portal?.url?`<div><a class="plink" href="${esc(L[x.r.slug].portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}</td><td>${esc(x.t.product)}${x.t.variant?`<div class="meta">${esc(x.t.variant)}</div>`:""}</td><td class="rnum">${pct(x.h.rate)}</td><td>${esc(x.h.col)}</td><td>${esc(fdate(x.t.ingangsdatum))||`<span class="meta">geraadpleegd ${esc(fdate(x.t.geraadpleegd))}</span>`}</td><td>${rSrc(x.r,x.t)}</td></tr>`).join("")
    :`<tr><td colspan="7" class="empty-state">Geen rentes gevonden voor ${years===0?"variabel":years+" jaar"} · ${esc(lbl)}. Kies een andere combinatie.</td></tr>`)+`</tbody>`;
 }
@@ -1125,6 +1155,13 @@ function initHome(){
   const nRates=RATES.reduce((a,r)=>a+(r.tables||[]).reduce((b,t)=>b+t.rows.reduce((c,x)=>c+x.rates.filter(v=>v!=null).length,0),0),0);
   $("#heroStats").innerHTML=[[LENDERS.filter(l=>!l.reference).length,"geldverstrekkers"],[nCrit,"voorwaarden met bron"],[nDocs,"documenten"],[nRates,"rentes"]].map(([v,l])=>`<div class="stat"><div class="v">${nl(v)}</div><div class="l">${l}</div></div>`).join("");
   const ex=["Hoe weegt MUNT een studieschuld mee?","Welke geldverstrekkers accepteren erfpacht?","ZZP bij Knab","Woonboot financieren","Expats bij ING","Overbruggingskrediet Rabobank"];
+  {const TP=[["aflossingsvrij","Aflossingsvrij"],["bkr","BKR"],["box3-beleggers","Box 3-beleggers / verhuur"],["bouwdepot","Bouwdepot"],["30-procentregeling","30%-regeling (expats)"],["doorstromers","Doorstromers"],["echtscheiding","Echtscheiding"],["erfpacht","Erfpacht"],["gastouder","Gastouder"],["kangoeroewoning","Kangoeroewoning"],["maatwerk","Maatwerk en explain"],["nhg-per-geldverstrekker","NHG"],["nieuwbouw","Nieuwbouw"],["ondernemers","Ondernemers / zzp"],["overbrugging","Overbrugging"],["oversluiten","Oversluiten"],["pgb-inkomen","PGB-inkomen"],["senioren","Senioren"],["starters","Starters"],["studieschuld","Studieschuld"],["tijdelijke-verhuur","Tijdelijke verhuur"],["tweede-woning","Tweede woning"],["verduurzaming","Verduurzaming"],["verzilveren","Verzilveren"],["woonboten","Woonboten"]];
+   const LO=LENDERS.filter(l=>!l.reference).slice().sort((a,b)=>a.lender.localeCompare(b.lender,"nl")).map(l=>`<option value="${l.slug}">${esc(l.lender)}</option>`).join("");
+   $$(".topicpick").forEach(f=>{const t=f.querySelector(".tpT"),l=f.querySelector(".tpL");
+     t.innerHTML+=TP.map(([p,x])=>`<option value="${p}">${esc(x)}</option>`).join("");l.innerHTML+=LO;
+     f.addEventListener("submit",()=>{if(!t.value){t.focus();return;}location.href="/"+t.value+"/"+(l.value?l.value+"/":"");});
+     t.addEventListener("change",()=>{if(t.value&&l.value)f.requestSubmit();});
+     l.addEventListener("change",()=>{if(t.value)f.requestSubmit();});});}
   $("#askEx").innerHTML=ex.map(x=>`<button class="chip" data-ex="${esc(x)}">${esc(x)}</button>`).join("");
   $$("#askEx .chip").forEach(b=>b.onclick=()=>{$("#askQ").value=b.dataset.ex;ask();});
   $("#askForm").addEventListener("submit",e=>{e.preventDefault();ask();});
@@ -1317,7 +1354,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="ec6b79876a24";
+const BUILDVER="aff11087dc17";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
