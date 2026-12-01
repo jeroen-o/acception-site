@@ -7,7 +7,7 @@
 <title>Acception – acceptatievoorwaarden hypotheek vergelijken</title>
 <meta name="description" content="Vergelijk de acceptatievoorwaarden, hypotheekvoorwaarden en rentes van 37 Nederlandse geldverstrekkers. Elk antwoord met bron: document, versie, pagina en letterlijk citaat. Voor hypotheekadviseurs.">
 <link rel="canonical" href="https://acception.nl/">
-<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Acception">
 <meta property="og:locale" content="nl_NL">
@@ -744,7 +744,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "G850LkOeOjaq4ralBgPQ1A==", "i": "OtCXYlvQz9xBuQkH", "c": "tnz/CkYlGQiZHTf0yFZvNgfj", "n": 150000};
+const PWCHK={"s": "9Iwal6Tbj1CUojqEkJ4hhA==", "i": "ea5zjOuaURLGOKkC", "c": "efJ2X5D7BIz16T+ohtx0dJyk", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1373,7 +1373,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="8cbc2d00ffb9";
+const BUILDVER="c88276cbf239";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});

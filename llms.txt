@@ -1,3 +1,141 @@
 # Acception
 
-Deze site is niet bedoeld voor indexering of gebruik door AI-systemen.
+> Acception vergelijkt de acceptatievoorwaarden, hypotheekvoorwaarden en rentes van Nederlandse geldverstrekkers voor hypotheekadviseurs. Elke samenvatting verwijst naar de bron (document, versie, pagina). Stand: 2026-12-01. Informatief, geen advies; de actuele voorwaarden en offerte van de geldverstrekker zijn leidend.
+
+## Hoofdpagina
+- [Acception](https://acception.nl/): vergelijken, keuzehulp, klantprofiel, rentes en marktcijfers
+
+## Onderwerpen en geldverstrekkers
+- [a.s.r. – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/asr/): Voorwaarden en acceptatiecriteria van a.s.r. op Acception (afgeschermd).
+- [ABN AMRO Overwaarde Hypotheek – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/abn-amro-overwaarde/): Voorwaarden en acceptatiecriteria van ABN AMRO Overwaarde Hypotheek op Acception (afgeschermd).
+- [ABN AMRO – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/abn-amro/): Voorwaarden en acceptatiecriteria van ABN AMRO op Acception (afgeschermd).
+- [Aflossingsvrije hypotheek: hoeveel mag aflossingsvrij per geldverstrekker?](https://acception.nl/aflossingsvrij/): Wat geldverstrekkers toestaan bij een aflossingsvrije hypotheek: het maximale aflossingsvrije deel (percentage van de marktwaarde en maximumbedrag), regels
+- [AFM Leidraad Hypotheekadvisering 2026: waarom belangrijk](https://acception.nl/leidraad/): De herziene AFM Leidraad Hypotheekadvisering (april 2026): wat er staat over woonlasten, rentevastperiode, verduurzaming, productvoorwaarden en oversluiten – en hoe je dat met bronnen onderbouwt.
+- [Allianz Hypotheek – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/allianz/): Voorwaarden en acceptatiecriteria van Allianz Hypotheek op Acception (afgeschermd).
+- [Argenta – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/argenta/): Voorwaarden en acceptatiecriteria van Argenta op Acception (afgeschermd).
+- [ASN Bank – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/asn/): Voorwaarden en acceptatiecriteria van ASN Bank op Acception (afgeschermd).
+- [Attens Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/attens/): Voorwaarden en acceptatiecriteria van Attens Hypotheken op Acception (afgeschermd).
+- [BijBouwe (Dynamic Credit) – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/bijbouwe/): Voorwaarden en acceptatiecriteria van BijBouwe (Dynamic Credit) op Acception (afgeschermd).
+- [BKR-registratie en hypotheek: coderingen, termijnen, EVA en VIS](https://acception.nl/bkr/): BKR-codes uitgelegd met bron: achterstand (A), herstel (H) en bijzonderheidscodes 1 t/m 5, wanneer een achterstand wordt gemeld, wanneer registraties verdwijnen, EVA en VIS – en wat geldverstrekkers met een BKR-registratie doen.
+- [Bouwdepot: looptijd, rentevergoeding en voorwaarden per geldverstrekker](https://acception.nl/bouwdepot/): Hoe geldverstrekkers het bouwdepot regelen bij verbouwing, verduurzaming of nieuwbouw: looptijd en verlenging, rentevergoeding, minimum en uitbetaling, en 
+- [bunq – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/bunq/): Voorwaarden en acceptatiecriteria van bunq op Acception (afgeschermd).
+- [Centraal Beheer (Achmea) – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/centraal-beheer/): Voorwaarden en acceptatiecriteria van Centraal Beheer (Achmea) op Acception (afgeschermd).
+- [Clarian Wonen – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/clarian/): Voorwaarden en acceptatiecriteria van Clarian Wonen op Acception (afgeschermd).
+- [De Nederlandse Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/de-nederlandse/): Voorwaarden en acceptatiecriteria van De Nederlandse Hypotheken op Acception (afgeschermd).
+- [Echtscheiding en uitkoop partner: wat regelen geldverstrekkers?](https://acception.nl/echtscheiding/): Hoe geldverstrekkers omgaan met een (echt)scheiding: de partner uitkopen en ontslag uit de hoofdelijke aansprakelijkheid, het rentecontract en de verhuisre
+- [Florius – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/florius/): Voorwaarden en acceptatiecriteria van Florius op Acception (afgeschermd).
+- [Groene Hart Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/groene-hart/): Voorwaarden en acceptatiecriteria van Groene Hart Hypotheken op Acception (afgeschermd).
+- [Handelsbanken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/handelsbanken/): Voorwaarden en acceptatiecriteria van Handelsbanken op Acception (afgeschermd).
+- [Holland Woont – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/holland-woont/): Voorwaarden en acceptatiecriteria van Holland Woont op Acception (afgeschermd).
+- [Hypotheek als gastouder: welke geldverstrekkers tellen het inkomen mee?](https://acception.nl/gastouder/): Welke geldverstrekkers inkomen uit gastouderschap meetellen voor de hypotheek en onder welke voorwaarden: inkomensverklaring ondernemer (IKV), KvK-inschrij
+- [Hypotheek als zzp’er met 1 jaar cijfers: welke geldverstrekkers?](https://acception.nl/zzp-1-jaar-cijfers/): Welke geldverstrekkers een hypotheek verstrekken aan zelfstandigen die korter dan drie jaar ondernemer zijn, al vanaf ongeveer 12 maanden (1 jaar cijfers),
+- [Hypotheek met 30%-regeling (expats): hoe telt elke geldverstrekker het inkomen mee?](https://acception.nl/30-procentregeling/): Hoe geldverstrekkers het inkomen van expats met de 30%-regeling (extraterritoriale kostenvergoeding) meetellen: bruto of netto, wel of niet gebruteerd, voo
+- [Hypotheek met erfpacht: welke geldverstrekkers accepteren erfpacht?](https://acception.nl/erfpacht/): Welke geldverstrekkers een woning met erfpacht financieren en onder welke voorwaarden: eeuwigdurend of tijdelijk, afgekocht of met canon, particuliere erfp
+- [Hypotheek met PGB-inkomen: welke geldverstrekkers tellen een persoonsgebonden budget mee?](https://acception.nl/pgb-inkomen/): Welke geldverstrekkers inkomen uit een persoonsgebonden budget (PGB) meetellen voor de hypotheek, en onder welke voorwaarden: met of zonder KvK-inschrijvin
+- [Hypotheek met studieschuld: hoe weegt elke geldverstrekker een DUO-schuld mee?](https://acception.nl/studieschuld/): Hoe geldverstrekkers een studieschuld (DUO) meewegen in de maximale hypotheek: werkelijk of wettelijk termijnbedrag, bruto of netto, en de opslag. Daarnaas
+- [Hypotheek voor box 3-beleggers: verhuurhypotheek per geldverstrekker](https://acception.nl/box3-beleggers/): Voor wie een woning koopt om te verhuren (box 3): welke geldverstrekkers een verhuur- of beleggingshypotheek bieden, tot welk percentage van de (verhuurde)
+- [Hypotheek voor doorstromers: voorwaarden per geldverstrekker](https://acception.nl/doorstromers/): Wat geldverstrekkers regelen als je klant verhuist naar een volgende woning: overbruggingskrediet, meeneemregeling, boetevrij aflossen, oversluiten en verh
+- [Hypotheek voor een woonboot: welke geldverstrekkers financieren een woonboot?](https://acception.nl/woonboten/): Welke geldverstrekkers een woonboot, woonark of drijvende woning financieren, tot welk percentage en onder welke voorwaarden (ligplaats, scheepsregister, t
+- [Hypotheek voor nieuwbouw: voorwaarden per geldverstrekker](https://acception.nl/nieuwbouw/): Wat geldverstrekkers regelen bij een nieuwbouwwoning: bouwdepot (looptijd en rentevergoeding), geldigheid en verlenging van de offerte, bereidstellingsprov
+- [Hypotheek voor ondernemers en zzp: voorwaarden per geldverstrekker](https://acception.nl/ondernemers/): Hoe geldverstrekkers het inkomen van ondernemers en zzp'ers beoordelen: aantal jaren cijfers, inkomensverklaring ondernemer (rekenexpert), DGA, meerdere in
+- [Hypotheek voor senioren: voorwaarden per geldverstrekker](https://acception.nl/senioren/): Wat geldverstrekkers accepteren voor 57-plussers en gepensioneerden: leeftijd en looptijd, toetsing op pensioeninkomen en AOW, aflossingsvrij lenen, senior
+- [Hypotheek voor starters: voorwaarden per geldverstrekker](https://acception.nl/starters/): Wat geldverstrekkers accepteren voor een eerste woning: maximale financiering, NHG, hulp van ouders, Starterslening, flexibel inkomen, arbeidsmarktscan, st
+- [Impact Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/impact/): Voorwaarden en acceptatiecriteria van Impact Hypotheken op Acception (afgeschermd).
+- [ING – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/ing/): Voorwaarden en acceptatiecriteria van ING op Acception (afgeschermd).
+- [IQWOON – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/iqwoon/): Voorwaarden en acceptatiecriteria van IQWOON op Acception (afgeschermd).
+- [Jens Hypotheek – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/jens/): Voorwaarden en acceptatiecriteria van Jens Hypotheek op Acception (afgeschermd).
+- [Kangoeroewoning en mantelzorgwoning: welke geldverstrekkers financieren het?](https://acception.nl/kangoeroewoning/): Welke geldverstrekkers een kangoeroe- of mantelzorgwoning financieren (twee huishoudens op één perceel, bijvoorbeeld ouders en kind) en onder welke voorwaa
+- [Knab – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/knab/): Voorwaarden en acceptatiecriteria van Knab op Acception (afgeschermd).
+- [Lloyds Bank – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/lloyds/): Voorwaarden en acceptatiecriteria van Lloyds Bank op Acception (afgeschermd).
+- [Maatwerk en explain: hoe wijkt elke geldverstrekker af van de normen?](https://acception.nl/maatwerk/): Welke geldverstrekkers maatwerk bieden op basis van art. 4 lid 1 Trhk (explain), wanneer ze afwijken van hun eigen beleid (overrule), hoe ze omgaan met woo
+- [Merius Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/merius/): Voorwaarden en acceptatiecriteria van Merius Hypotheken op Acception (afgeschermd).
+- [MUNT Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/munt/): Voorwaarden en acceptatiecriteria van MUNT Hypotheken op Acception (afgeschermd).
+- [Nationale-Nederlanden – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/nn/): Voorwaarden en acceptatiecriteria van Nationale-Nederlanden op Acception (afgeschermd).
+- [NHG per geldverstrekker: wie biedt NHG en waar wijken ze af van de normen?](https://acception.nl/nhg-per-geldverstrekker/): Welke geldverstrekkers een hypotheek met Nationale Hypotheek Garantie (NHG) aanbieden en waar hun eigen regels afwijken van de Voorwaarden en Normen van NH
+- [NHG – Voorwaarden & Normen 2026 – normen](https://acception.nl/nhg/): Acceptatievoorwaarden van NHG – Voorwaarden & Normen 2026: Doelgroep / type hypotheek: Eigen woning, hoofdverblijf; NHG: NHG-borgstelling zelf; Maximale…
+- [NHG – Voorwaarden & Normen 2027 – normen](https://acception.nl/nhg-2027/): Acceptatievoorwaarden van NHG – Voorwaarden & Normen 2027: Doelgroep / type hypotheek: Eigen woning, hoofdverblijf; NHG: NHG-borgstelling zelf; Maximale…
+- [NIBC – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/nibc/): Voorwaarden en acceptatiecriteria van NIBC op Acception (afgeschermd).
+- [Obvion – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/obvion/): Voorwaarden en acceptatiecriteria van Obvion op Acception (afgeschermd).
+- [Onderlinge Nederland – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/onderlinge/): Voorwaarden en acceptatiecriteria van Onderlinge Nederland op Acception (afgeschermd).
+- [Orange Credit Woonboothypotheek – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/orange-credit/): Voorwaarden en acceptatiecriteria van Orange Credit Woonboothypotheek op Acception (afgeschermd).
+- [ORV- en AOV-vergelijker — TAF, BNP Paribas Cardif, Credit Life, Dazure, Achmea, Allianz, Nationale-Nederlanden](https://acception.nl/orv-aov/): 
+- [Overbruggingskrediet: voorwaarden per geldverstrekker](https://acception.nl/overbrugging/): Hoe geldverstrekkers een overbruggingskrediet regelen als de klant een nieuwe woning koopt voordat de oude verkocht is: maximale looptijd, maximaal percent
+- [Oversluiten en verhogen: voorwaarden per geldverstrekker](https://acception.nl/oversluiten/): Hoe geldverstrekkers omgaan met oversluiten (de hypotheek naar een andere geldverstrekker brengen), verhogen en consumptief bestedingsdoel: maximale financ
+- [Overwaarde verzilveren: alle seniorenhypotheken naast elkaar](https://acception.nl/verzilveren/): Vergelijk 7 actuele producten om overwaarde op te nemen zonder te verhuizen: leeftijd, maximaal bedrag, opname, rente en restschuldgarantie – gecontroleerd tegen de bronnen.
+- [Rabobank – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/rabobank/): Voorwaarden en acceptatiecriteria van Rabobank op Acception (afgeschermd).
+- [Robuust Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/robuust/): Voorwaarden en acceptatiecriteria van Robuust Hypotheken op Acception (afgeschermd).
+- [SocioHypotheek – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/sociohypotheek/): Voorwaarden en acceptatiecriteria van SocioHypotheek op Acception (afgeschermd).
+- [Tijdelijke verhuur van de eigen woning: wat staan geldverstrekkers toe?](https://acception.nl/tijdelijke-verhuur/): Welke geldverstrekkers tijdelijke verhuur van de eigen woning toestaan (Leegstandwet, verhuur tijdens verkoop of buitenlandverblijf, kamerverhuur, vakantie
+- [Triodos Bank (Triodos Hypotheken) – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/triodos/): Voorwaarden en acceptatiecriteria van Triodos Bank (Triodos Hypotheken) op Acception (afgeschermd).
+- [Tulp Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/tulp/): Voorwaarden en acceptatiecriteria van Tulp Hypotheken op Acception (afgeschermd).
+- [Tweede woning of recreatiewoning: welke geldverstrekkers financieren het?](https://acception.nl/tweede-woning/): Welke geldverstrekkers een tweede woning, recreatie- of vakantiewoning financieren en onder welke voorwaarden: eigen gebruik of verhuur, maximale financier
+- [Vandaag Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/vandaag/): Voorwaarden en acceptatiecriteria van Vandaag Hypotheken op Acception (afgeschermd).
+- [Venn Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/venn/): Voorwaarden en acceptatiecriteria van Venn Hypotheken op Acception (afgeschermd).
+- [Verduurzamen: extra lenen, energielabelkorting en bouwdepot per geldverstrekker](https://acception.nl/verduurzaming/): Wat geldverstrekkers bieden om een woning te verduurzamen: extra lenen voor energiebesparende maatregelen (tot 106% van de marktwaarde), energielabelkortin
+- [Vista Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/vista/): Voorwaarden en acceptatiecriteria van Vista Hypotheken op Acception (afgeschermd).
+- [Woonboot hypotheekrente: actuele rentes voor een woonboot](https://acception.nl/woonboot-rentes/): Actuele hypotheekrente voor een woonboot: Orange Credit Woonboothypotheek (rentelijst 5-11-2026) en een berekende Rabobank-indicatie, met opslagen, kortingen en bron.
+
+## Per onderwerp per geldverstrekker
+Er zijn 925 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
+- [30%-regeling bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/30-procentregeling/abn-amro-overwaarde/)
+- [30%-regeling bij ABN AMRO: Ja, gebruteerd voor resterende duur](https://acception.nl/30-procentregeling/abn-amro/)
+- [30%-regeling bij Allianz Hypotheek](https://acception.nl/30-procentregeling/allianz/)
+- [30%-regeling bij Argenta: Ja – bruto inkomen, voordeel niet gebruteerd](https://acception.nl/30-procentregeling/argenta/)
+- [30%-regeling bij ASN Bank](https://acception.nl/30-procentregeling/asn/)
+- [30%-regeling bij a.s.r.: Loonbedrag vóór toepassing 30%-regeling](https://acception.nl/30-procentregeling/asr/)
+- [30%-regeling bij Attens Hypotheken](https://acception.nl/30-procentregeling/attens/)
+- [30%-regeling bij BijBouwe (Dynamic Credit)](https://acception.nl/30-procentregeling/bijbouwe/)
+- [30%-regeling bij bunq: Voorwaarde voor kennismigranten](https://acception.nl/30-procentregeling/bunq/)
+- [30%-regeling bij Centraal Beheer (Achmea)](https://acception.nl/30-procentregeling/centraal-beheer/)
+- [30%-regeling bij Clarian Wonen: Ja – zonder brutering van het fiscale voordeel](https://acception.nl/30-procentregeling/clarian/)
+- [30%-regeling bij De Nederlandse Hypotheken](https://acception.nl/30-procentregeling/de-nederlandse/)
+- [30%-regeling bij Florius](https://acception.nl/30-procentregeling/florius/)
+- [30%-regeling bij Groene Hart Hypotheken: Kennismigrant: 30%-regeling is voorwaarde](https://acception.nl/30-procentregeling/groene-hart/)
+- [30%-regeling bij Handelsbanken](https://acception.nl/30-procentregeling/handelsbanken/)
+- [30%-regeling bij Holland Woont: Ja – zonder brutering van het fiscale voordeel](https://acception.nl/30-procentregeling/holland-woont/)
+- [30%-regeling bij Impact Hypotheken: Bruto-inkomen; expatregeling zelf telt niet mee](https://acception.nl/30-procentregeling/impact/)
+- [30%-regeling bij ING: Ja – volledig bruto; vrijgesteld deel evt. x1,5](https://acception.nl/30-procentregeling/ing/)
+- [30%-regeling bij IQWOON: Ja – zonder brutering van het fiscale voordeel](https://acception.nl/30-procentregeling/iqwoon/)
+- [30%-regeling bij Jens Hypotheek](https://acception.nl/30-procentregeling/jens/)
+- [30%-regeling bij Knab: Geen rekening met 30%-regeling](https://acception.nl/30-procentregeling/knab/)
+- [30%-regeling bij Lloyds Bank](https://acception.nl/30-procentregeling/lloyds/)
+- [30%-regeling bij Merius Hypotheken: Expatregeling telt niet mee in toetsinkomen](https://acception.nl/30-procentregeling/merius/)
+- [30%-regeling bij MUNT Hypotheken: Hele inkomen als bruto; niet gebruteerd](https://acception.nl/30-procentregeling/munt/)
+- [30%-regeling bij NIBC: Onder voorwaarden – via Hypotheekdesk (x1,15)](https://acception.nl/30-procentregeling/nibc/)
+- [30%-regeling bij Nationale-Nederlanden: Ja – vrijgesteld deel x1,5 voor duur ontheffing](https://acception.nl/30-procentregeling/nn/)
+- [30%-regeling bij Obvion: Bruto inkomen excl. 30%-regeling](https://acception.nl/30-procentregeling/obvion/)
+- [30%-regeling bij Onderlinge Nederland](https://acception.nl/30-procentregeling/onderlinge/)
+- [30%-regeling bij Orange Credit Woonboothypotheek: Loon telt mee; 30%-vergoeding niet](https://acception.nl/30-procentregeling/orange-credit/)
+- [30%-regeling bij Rabobank](https://acception.nl/30-procentregeling/rabobank/)
+- [30%-regeling bij Robuust Hypotheken: Ja – zonder brutering van het fiscale voordeel](https://acception.nl/30-procentregeling/robuust/)
+- [30%-regeling bij SocioHypotheek](https://acception.nl/30-procentregeling/sociohypotheek/)
+- [30%-regeling bij Triodos Bank (Triodos Hypotheken)](https://acception.nl/30-procentregeling/triodos/)
+- [30%-regeling bij Tulp Hypotheken: Kennismigrant: 30%-regeling is voorwaarde](https://acception.nl/30-procentregeling/tulp/)
+- [30%-regeling bij Vandaag Hypotheken](https://acception.nl/30-procentregeling/vandaag/)
+- [30%-regeling bij Venn Hypotheken](https://acception.nl/30-procentregeling/venn/)
+- [30%-regeling bij Vista Hypotheken](https://acception.nl/30-procentregeling/vista/)
+- [Aflossingsvrij bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/aflossingsvrij/abn-amro-overwaarde/)
+- [Aflossingsvrij bij ABN AMRO: 30% van de waarde of € 150.000 (tot € 500.000)](https://acception.nl/aflossingsvrij/abn-amro/)
+- [Aflossingsvrij bij Allianz Hypotheek: 50% marktwaarde (non-NHG)](https://acception.nl/aflossingsvrij/allianz/)
+- [Aflossingsvrij bij Argenta: Max 30% MW / € 150.000](https://acception.nl/aflossingsvrij/argenta/)
+- [Aflossingsvrij bij ASN Bank: maximaal 30% van de marktwaarde](https://acception.nl/aflossingsvrij/asn/)
+- [Aflossingsvrij bij a.s.r.: Max. 50% van marktwaarde](https://acception.nl/aflossingsvrij/asr/)
+- [Aflossingsvrij bij Attens Hypotheken: 50% marktwaarde](https://acception.nl/aflossingsvrij/attens/)
+- [Aflossingsvrij bij BijBouwe (Dynamic Credit): Max 50% van marktwaarde](https://acception.nl/aflossingsvrij/bijbouwe/)
+- [Aflossingsvrij bij bunq: 50% MW (o.v. 75%)](https://acception.nl/aflossingsvrij/bunq/)
+- [Aflossingsvrij bij Centraal Beheer (Achmea)](https://acception.nl/aflossingsvrij/centraal-beheer/)
+- [Aflossingsvrij bij Clarian Wonen: 50% MW; senioren tot 75% MW](https://acception.nl/aflossingsvrij/clarian/)
+- [Aflossingsvrij bij De Nederlandse Hypotheken: 100% tot 80% LTV; 30% daarboven](https://acception.nl/aflossingsvrij/de-nederlandse/)
+- [Aflossingsvrij bij Florius: Florius bepaalt (geen vast %)](https://acception.nl/aflossingsvrij/florius/)
+- [Aflossingsvrij bij Groene Hart Hypotheken: 50% MW (onder voorw. 75%)](https://acception.nl/aflossingsvrij/groene-hart/)
+- [Aflossingsvrij bij Handelsbanken](https://acception.nl/aflossingsvrij/handelsbanken/)
+- [Aflossingsvrij bij Holland Woont: Max 50% MW](https://acception.nl/aflossingsvrij/holland-woont/)
+- [Aflossingsvrij bij Impact Hypotheken: 50% marktwaarde](https://acception.nl/aflossingsvrij/impact/)
+- [Aflossingsvrij bij ING: maximaal 30% van de marktwaarde en € 150.000 tot € 500.000](https://acception.nl/aflossingsvrij/ing/)
+- [Aflossingsvrij bij IQWOON: Max 50% MW](https://acception.nl/aflossingsvrij/iqwoon/)
+- [Aflossingsvrij bij Jens Hypotheek](https://acception.nl/aflossingsvrij/jens/)
+- [Aflossingsvrij bij Knab: Max. 50% marktwaarde (box 1 overgangsrecht)](https://acception.nl/aflossingsvrij/knab/)
+- [Aflossingsvrij bij Lloyds Bank: Max. 50% marktwaarde](https://acception.nl/aflossingsvrij/lloyds/)
+- [Aflossingsvrij bij Merius Hypotheken: 50% marktwaarde](https://acception.nl/aflossingsvrij/merius/)
+
+Volledige lijst: https://acception.nl/sitemap.xml
