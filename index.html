@@ -115,9 +115,9 @@ table.matrix{border-collapse:separate;border-spacing:0;width:max-content;min-wid
 .rtable td,.rtable th{white-space:nowrap}
 .rtable td:nth-child(3),.rtable td:nth-child(7){white-space:normal}
 details.card summary{cursor:pointer}
-details>summary::after{content:"\25B8";color:#f28c00;font-weight:900;font-size:1.35em;line-height:1;vertical-align:-1px;margin-left:6px;display:inline-block;transition:transform .15s}details[open]>summary::after{transform:rotate(90deg)}
-.more{color:#f28c00;font-weight:900;font-size:1.35em;line-height:1;vertical-align:-1px;margin-left:6px}
-.matrix td[data-k] .cell-short::after,.kh td[data-k] .cell-short::after{content:"\25B8";color:#f28c00;font-weight:900;font-size:1.35em;line-height:1;vertical-align:-1px;margin-left:6px}.matrix td[data-k],.kh td[data-k]{cursor:pointer}
+details>summary::after{content:"\25B8";color:#f28c00;font-weight:900;font-size:1.7em;line-height:.8;vertical-align:-3px;margin-left:6px;display:inline-block;transition:transform .15s}details[open]>summary::after{transform:rotate(90deg)}
+.more{color:#f28c00;font-weight:900;font-size:1.7em;line-height:.8;vertical-align:-3px;margin-left:6px}
+.matrix td[data-k] .cell-short::after,.kh td[data-k] .cell-short::after{content:"\25B8";color:#f28c00;font-weight:900;font-size:1.7em;line-height:.8;vertical-align:-3px;margin-left:6px}.matrix td[data-k],.kh td[data-k]{cursor:pointer}
 .topscroll{overflow-x:scroll;overflow-y:hidden;height:22px;border-bottom:1px solid var(--line-2)}
 .topscroll>div{height:1px}
 .mark{display:block;flex:none}
@@ -747,7 +747,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "qenoumCUZQgVr8D3QhD+Vw==", "i": "T7Q3s0wc51tcSc8k", "c": "9fPw5nwj644bJ4UKJtlpgVcS", "n": 150000};
+const PWCHK={"s": "O/HBHWFrKMH1+1DR7A4hZA==", "i": "W/PFIK5YvbUUAhxC", "c": "EWRPpK6CFfPNMqopHhyRZwVX", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1115,6 +1115,7 @@ function askInner(ev,opts){opts=opts||{};
   for(const [ck,tp,nm] of [["erfpacht","erfpacht","Erfpacht"],["studieschuld","studieschuld","Studieschuld"],["bkr","bkr","BKR"],["inkomen_ondernemer","ondernemers","Ondernemers"],["ivo","ondernemers","Ondernemers"],["starterslening","starters","Starters"],["woonboot","woonboten","Woonboten"],["pgb","pgb-inkomen","PGB-inkomen"],["kangoeroe","kangoeroewoning","Kangoeroewoning"],["gastouder","gastouder","Gastouder"],["dertig","30-procentregeling","30%-regeling"],["tijdverhuur","tijdelijke-verhuur","Tijdelijke verhuur"],["overbrugging","overbrugging","Overbrugging"],["bouwdepot_looptijd","bouwdepot","Bouwdepot"],["bouwdepot_rente","bouwdepot","Bouwdepot"],["bouwdepot","bouwdepot","Bouwdepot"],["verduurzaming","verduurzaming","Verduurzaming"],["oversluiten","oversluiten","Oversluiten"],["scheiding","echtscheiding","Echtscheiding"],["partneralimentatie","echtscheiding","Echtscheiding"],["maatwerk_explain","maatwerk","Maatwerk"],["overrule","maatwerk","Maatwerk"]])if(crit.includes(ck)&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/"+tp+"/"+lenders[0]+"/"))rh=`<div class="card hit"><b>${nm} bij ${esc(L[lenders[0]].lender)}</b> <a href="/${tp}/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/\bsenior|gepensioneerd|\baow\b/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/senioren/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Senioren bij ${esc(L[lenders[0]].lender)}</b> <a href="/senioren/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/nieuwbouw|bouwdepot|bouwrente/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/nieuwbouw/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Nieuwbouw bij ${esc(L[lenders[0]].lender)}</b> <a href="/nieuwbouw/${lenders[0]}/">Open de pagina →</a></div>`+rh;
+  {const gm=[["amsterdam","Amsterdam"],["utrecht","Utrecht"],["rotterdam","Rotterdam"]].find(([g])=>norm(q).includes(" "+g+" "));if(gm&&(crit.includes("erfpacht")||/erfpacht/.test(norm(q))))rh=`<div class="card hit"><b>Erfpacht in ${gm[1]}</b> <a href="/erfpacht/gemeente/${gm[0]}/">Open de pagina →</a></div>`+rh;}
   {const nl=lenders.filter(x=>L[x]&&!L[x].reference);if(/\bnhg\b|nationale hypotheek garantie/.test(norm(q))&&nl.length===1&&!rh.includes("/nhg-per-geldverstrekker/"+nl[0]+"/"))rh=`<div class="card hit"><b>NHG bij ${esc(L[nl[0]].lender)}</b> <a href="/nhg-per-geldverstrekker/${nl[0]}/">Open de pagina →</a></div>`+rh;}
   if(/tweede woning|recreatiewoning|vakantiewoning|vakantiehuis|recreatie/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/tweede-woning/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Tweede woning bij ${esc(L[lenders[0]].lender)}</b> <a href="/tweede-woning/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/box ?3|verhuurhypotheek|hypotheek voor verhuur|belegg|buy to let|tweede woning|verhuurde woning/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/box3-beleggers/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Box 3-beleggers bij ${esc(L[lenders[0]].lender)}</b> <a href="/box3-beleggers/${lenders[0]}/">Open de pagina →</a></div>`+rh;
@@ -1376,7 +1377,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="6a3d2c3d225e";
+const BUILDVER="3f0184acc043";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
