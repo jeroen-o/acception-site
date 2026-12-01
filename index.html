@@ -115,6 +115,9 @@ table.matrix{border-collapse:separate;border-spacing:0;width:max-content;min-wid
 .rtable td,.rtable th{white-space:nowrap}
 .rtable td:nth-child(3),.rtable td:nth-child(7){white-space:normal}
 details.card summary{cursor:pointer}
+details>summary::after{content:"\25B8";color:#f28c00;font-weight:800;margin-left:6px;display:inline-block;transition:transform .15s}details[open]>summary::after{transform:rotate(90deg)}
+.more{color:#f28c00;font-weight:800;margin-left:6px}
+.matrix td[data-k] .cell-short::after,.kh td[data-k] .cell-short::after{content:"\25B8";color:#f28c00;font-weight:800;margin-left:6px}.matrix td[data-k],.kh td[data-k]{cursor:pointer}
 .topscroll{overflow-x:scroll;overflow-y:hidden;height:22px;border-bottom:1px solid var(--line-2)}
 .topscroll>div{height:1px}
 .mark{display:block;flex:none}
@@ -744,7 +747,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "9Iwal6Tbj1CUojqEkJ4hhA==", "i": "ea5zjOuaURLGOKkC", "c": "efJ2X5D7BIz16T+ohtx0dJyk", "n": 150000};
+const PWCHK={"s": "ovB7FPLZgFilVBLKaVs/hQ==", "i": "0N29iIsn/ZQHdMDj", "c": "MiP0k6hQ6j3T28jfF4dJndoJ", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1136,7 +1139,7 @@ function askInner(ev,opts){opts=opts||{};
       if(!ls.filter(l=>!l.reference).length) return;
       shown++;
       h+=`<div class="card hit ans"><h3>${esc(c.label)} <span class="meta">· ${esc(c.group)}${lenders.length?"":" · "+ls.filter(l=>!l.reference).length+" geldverstrekker(s)"}</span></h3>`+
-        ls.map(l=>{const v=l.criteria[k];return `<div class="row"><div>${l.logo?`<img class="lglogo" src="${l.logo}" alt="">`:""}<b>${esc(l.lender)}</b><div class="meta">${hl(v.short||"",rest)}</div></div><div>${hl(v.value,rest)}<div class="sources">${srcHTML(l,v.sources[0])}</div>${v.sources.length>1?`<a href="#" data-cell="${l.slug}|${k}" class="meta">+ ${v.sources.length-1} bron(nen)</a>`:""}</div></div>`;}).join("")+
+        ls.map(l=>{const v=l.criteria[k];return `<div class="row"><div>${l.logo?`<img class="lglogo" src="${l.logo}" alt="">`:""}<b>${esc(l.lender)}</b><div class="meta">${hl(v.short||"",rest)}</div></div><div>${hl(v.value,rest)}<div class="sources">${srcHTML(l,v.sources[0])}</div>${v.sources.length>1?`<a href="#" data-cell="${l.slug}|${k}" class="meta">+ ${v.sources.length-1} bron(nen) <span class="more" aria-hidden="true">▸</span></a>`:""}</div></div>`;}).join("")+
         `</div>`;});
     if(!shown&&!rh) h=`<div class="card hit noresult"><b>Helaas geen resultaat, zoek op een ander kenmerk.</b> <span class="meta">Mis je iets? <a href="mailto:jeroen.oversteegen@blinqx.tech?subject=${encodeURIComponent("Acception: dit mis ik")}&body=${encodeURIComponent("Zoekvraag: "+q+"\n\nWat mis je (onderwerp / geldverstrekker / bron)?\n")}">Geef het aan ons door</a>, dan voegen we het toe.</span> <span class="meta">Geen enkele geldverstrekker in de bronnen biedt dit${lenders.length?" (bij "+lenders.map(s=>esc(L[s].lender)).join(", ")+")":""}.</span></div>`;
     if(crit.length>4) h+=`<div class="meta">Meer onderwerpen herkend; verfijn je vraag voor de rest.</div>`;
@@ -1276,7 +1279,7 @@ function khResult(){
   <button class="btn small" id="khOpen">Open in vergelijking</button><button class="btn small" id="khRestart">Opnieuw</button></div></div>
   <div class="card" style="margin-top:10px;overflow:auto"><table class="docs rtable"><thead><tr><th>#</th><th>Geldverstrekker</th><th>Score</th>${keys.map(x=>`<th title="${esc(x.why)}">${esc((CRIT.find(c=>c.key===x.k)||{}).label||x.k)}</th>`).join("")}</tr></thead><tbody>`+
   ls.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.l.lender)}</b>${x.l.portal?.url?`<div><a class="plink" href="${esc(x.l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}</td><td class="khscore"><span class="st ok">${x.ok}</span><span class="st no">${x.no}</span><span class="st q">${x.q}</span><span class="st na">${x.na}</span></td>`+
-    keys.map((k,j)=>{const c=x.l.criteria?.[k.k], s=x.sts[j];return c?`<td data-s="${x.l.slug}" data-k="${k.k}" style="cursor:pointer;white-space:normal;min-width:150px"><span class="st ${s}">${STL[s][0]}</span>${esc(c.short||"")}</td>`:`<td><span class="st na">–</span></td>`;}).join("")+`</tr>`).join("")+`</tbody></table></div>`;
+    keys.map((k,j)=>{const c=x.l.criteria?.[k.k], s=x.sts[j];return c?`<td data-s="${x.l.slug}" data-k="${k.k}" style="cursor:pointer;white-space:normal;min-width:150px"><span class="st ${s}">${STL[s][0]}</span>${esc(c.short||"")}<span class="more" aria-hidden="true">▸</span></td>`:`<td><span class="st na">–</span></td>`;}).join("")+`</tr>`).join("")+`</tbody></table></div>`;
   $("#khResult").innerHTML=h;
   $$("#khResult td[data-k]").forEach(td=>td.onclick=()=>showCell(td.dataset.s,td.dataset.k));
   $("#khRestart").onclick=()=>{Object.keys(khAns).forEach(k=>delete khAns[k]);khI=0;khRender();$("#khResult").innerHTML="";};
@@ -1373,7 +1376,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="c88276cbf239";
+const BUILDVER="5361db636698";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
