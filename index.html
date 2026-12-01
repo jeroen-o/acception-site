@@ -703,7 +703,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "YHZC8jTn6njY2+paf6zKVA==", "i": "BRveTxs9G1KgXRnG", "c": "oTucCjqrzMJSmudptYpbz/OP", "n": 150000};
+const PWCHK={"s": "WK1HbIljk+YTW4iNUFCzaQ==", "i": "HqRaBqPv6psgS86N", "c": "OFi8DWSce25oVdfLrLLe9Ufn", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1042,6 +1042,7 @@ function askInner(ev,opts){opts=opts||{};
   for(const [ck,tp,nm] of [["erfpacht","erfpacht","Erfpacht"],["studieschuld","studieschuld","Studieschuld"],["bkr","bkr","BKR"],["inkomen_ondernemer","ondernemers","Ondernemers"],["ivo","ondernemers","Ondernemers"],["starterslening","starters","Starters"],["woonboot","woonboten","Woonboten"],["pgb","pgb-inkomen","PGB-inkomen"]])if(crit.includes(ck)&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/"+tp+"/"+lenders[0]+"/"))rh=`<div class="card hit"><b>${nm} bij ${esc(L[lenders[0]].lender)}</b> <a href="/${tp}/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/\bsenior|gepensioneerd|\baow\b/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/senioren/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Senioren bij ${esc(L[lenders[0]].lender)}</b> <a href="/senioren/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/nieuwbouw|bouwdepot|bouwrente/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/nieuwbouw/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Nieuwbouw bij ${esc(L[lenders[0]].lender)}</b> <a href="/nieuwbouw/${lenders[0]}/">Open de pagina →</a></div>`+rh;
+  if(/box ?3|verhuurhypotheek|hypotheek voor verhuur|belegg|buy to let|tweede woning|verhuurde woning/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/box3-beleggers/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Box 3-beleggers bij ${esc(L[lenders[0]].lender)}</b> <a href="/box3-beleggers/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/\bstarter/.test(norm(q))&&!/starter ondernemer|startende ondernemer/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/starters/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Starters bij ${esc(L[lenders[0]].lender)}</b> <a href="/starters/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(crit.includes("aflossingsvrij_max")&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/aflossingsvrij/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Aflossingsvrij bij ${esc(L[lenders[0]].lender)}</b> <a href="/aflossingsvrij/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   let h="";
@@ -1278,7 +1279,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="4ab931f48ba8";
+const BUILDVER="7cd7fcba7a84";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
