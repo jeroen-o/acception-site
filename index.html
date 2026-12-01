@@ -358,6 +358,7 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
       <a class="card" href="/zzp-1-jaar-cijfers/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/annual-accounts.svg" alt="" width="22" height="22"></div><h3>Zzp met 1 jaar cijfers</h3><p>Geldverstrekkers voor startende ondernemers vanaf ongeveer 12 maanden, met NHG, IKV en opslagen.</p></a>
       <a class="card" href="/aflossingsvrij/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/interest-only-mortgage.svg" alt="" width="22" height="22"></div><h3>Aflossingsvrij</h3><p>Hoeveel mag aflossingsvrij per geldverstrekker: percentage, maximumbedrag, senioren en NHG.</p></a>
       <a class="card" href="/bkr/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/alert.svg" alt="" width="22" height="22"></div><h3>BKR, EVA en VIS</h3><p>BKR-coderingen A, H en 1 t/m 5, meldtermijnen en verwijdering uit het reglement – en wat geldverstrekkers met een registratie doen.</p></a>
+      <a class="card" href="/maatwerk/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/target.svg" alt="" width="22" height="22"></div><h3>Maatwerk en explain</h3><p>Wie biedt maatwerk (art. 4 lid 1 Trhk), wanneer wordt afgeweken van het eigen beleid (overrule) en wat is nodig – per geldverstrekker met bron.</p></a>
     </div>
 
     <h2 class="sect">Slimmer adviseren met Blinqx</h2>
@@ -703,7 +704,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "RTFunsRq/7mdf+E9ox/y5w==", "i": "HFXT+yp41hx7bnwf", "c": "uZL3gknFbYLa4M5iHFl65hYb", "n": 150000};
+const PWCHK={"s": "vvLLTK44n/QY9DsZglk4Iw==", "i": "aYPbaXe60EV5Mbnm", "c": "8izhyzf8nBvkcGxUP0W+uej7", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1020,6 +1021,7 @@ const ROUTES=[
  {w:["senior","senioren","gepensioneerd","gepensioneerde"],href:"/senioren/",txt:"Senioren: voorwaarden per geldverstrekker"},
  {w:["box 3","box3","belegger","beleggers","beleggingspand","verhuurhypotheek","buy to let"],href:"/box3-beleggers/",txt:"Box 3-beleggers / verhuur"},
  {w:["nieuwbouw","nieuwbouwwoning"],href:"/nieuwbouw/",txt:"Nieuwbouw: voorwaarden per geldverstrekker"},
+ {w:["maatwerk","explain","overrule"],href:"/maatwerk/",txt:"Maatwerk en explain: per geldverstrekker"},
  {w:["woonboot","woonboten","woonark","woonarken","woonschip"],href:"/woonboten/",tab:"rentewb",txt:"Woonboten: wie financiert wel en niet · woonboot-rentes"},
  {w:["marktcijfers","hdn","marktaandeel"],tab:"markt",txt:"HDN-marktcijfers"},
  {w:["nhg 2027","nhg-grens 2027","nhg grens 2027","nieuwe nhg","voorwaarden en normen 2027","v&n 2027"],href:"/nhg-2027/",txt:"NHG Voorwaarden & Normen 2027 – wijzigingen"},
@@ -1039,7 +1041,7 @@ function ask(ev,opts){try{return askInner(ev,opts);}catch(err){const o=document.
 function askInner(ev,opts){opts=opts||{};
   const q=$("#askQ").value.trim(); if(!q){$("#askOut").innerHTML="";return;}
   const {lenders,crit,rest}=askParse(q); let rh=routeHTML(norm(q));
-  for(const [ck,tp,nm] of [["erfpacht","erfpacht","Erfpacht"],["studieschuld","studieschuld","Studieschuld"],["bkr","bkr","BKR"],["inkomen_ondernemer","ondernemers","Ondernemers"],["ivo","ondernemers","Ondernemers"],["starterslening","starters","Starters"],["woonboot","woonboten","Woonboten"],["pgb","pgb-inkomen","PGB-inkomen"]])if(crit.includes(ck)&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/"+tp+"/"+lenders[0]+"/"))rh=`<div class="card hit"><b>${nm} bij ${esc(L[lenders[0]].lender)}</b> <a href="/${tp}/${lenders[0]}/">Open de pagina →</a></div>`+rh;
+  for(const [ck,tp,nm] of [["erfpacht","erfpacht","Erfpacht"],["studieschuld","studieschuld","Studieschuld"],["bkr","bkr","BKR"],["inkomen_ondernemer","ondernemers","Ondernemers"],["ivo","ondernemers","Ondernemers"],["starterslening","starters","Starters"],["woonboot","woonboten","Woonboten"],["pgb","pgb-inkomen","PGB-inkomen"],["maatwerk_explain","maatwerk","Maatwerk"],["overrule","maatwerk","Maatwerk"]])if(crit.includes(ck)&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/"+tp+"/"+lenders[0]+"/"))rh=`<div class="card hit"><b>${nm} bij ${esc(L[lenders[0]].lender)}</b> <a href="/${tp}/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/\bsenior|gepensioneerd|\baow\b/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/senioren/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Senioren bij ${esc(L[lenders[0]].lender)}</b> <a href="/senioren/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/nieuwbouw|bouwdepot|bouwrente/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/nieuwbouw/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Nieuwbouw bij ${esc(L[lenders[0]].lender)}</b> <a href="/nieuwbouw/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/box ?3|verhuurhypotheek|hypotheek voor verhuur|belegg|buy to let|tweede woning|verhuurde woning/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/box3-beleggers/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Box 3-beleggers bij ${esc(L[lenders[0]].lender)}</b> <a href="/box3-beleggers/${lenders[0]}/">Open de pagina →</a></div>`+rh;
@@ -1281,7 +1283,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="682805d1505b";
+const BUILDVER="c29506a1419f";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
