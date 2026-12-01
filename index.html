@@ -115,9 +115,9 @@ table.matrix{border-collapse:separate;border-spacing:0;width:max-content;min-wid
 .rtable td,.rtable th{white-space:nowrap}
 .rtable td:nth-child(3),.rtable td:nth-child(7){white-space:normal}
 details.card summary{cursor:pointer}
-details>summary::after{content:"\25B8";color:#f28c00;font-weight:800;margin-left:6px;display:inline-block;transition:transform .15s}details[open]>summary::after{transform:rotate(90deg)}
-.more{color:#f28c00;font-weight:800;margin-left:6px}
-.matrix td[data-k] .cell-short::after,.kh td[data-k] .cell-short::after{content:"\25B8";color:#f28c00;font-weight:800;margin-left:6px}.matrix td[data-k],.kh td[data-k]{cursor:pointer}
+details>summary::after{content:"\25B8";color:#f28c00;font-weight:900;font-size:1.35em;line-height:1;vertical-align:-1px;margin-left:6px;display:inline-block;transition:transform .15s}details[open]>summary::after{transform:rotate(90deg)}
+.more{color:#f28c00;font-weight:900;font-size:1.35em;line-height:1;vertical-align:-1px;margin-left:6px}
+.matrix td[data-k] .cell-short::after,.kh td[data-k] .cell-short::after{content:"\25B8";color:#f28c00;font-weight:900;font-size:1.35em;line-height:1;vertical-align:-1px;margin-left:6px}.matrix td[data-k],.kh td[data-k]{cursor:pointer}
 .topscroll{overflow-x:scroll;overflow-y:hidden;height:22px;border-bottom:1px solid var(--line-2)}
 .topscroll>div{height:1px}
 .mark{display:block;flex:none}
@@ -747,7 +747,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "ovB7FPLZgFilVBLKaVs/hQ==", "i": "0N29iIsn/ZQHdMDj", "c": "MiP0k6hQ6j3T28jfF4dJndoJ", "n": 150000};
+const PWCHK={"s": "4VmfChbk8eJunKFJnu3acA==", "i": "Eyp7QPxuzIJhkl9v", "c": "iSFrNBeFmWAIsOmbJuTkAvWD", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1376,7 +1376,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="5361db636698";
+const BUILDVER="cb6ead492098";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
