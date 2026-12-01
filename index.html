@@ -738,7 +738,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "rpxU0ffyfiaT6faaDH6DsQ==", "i": "9BnTPXXqScpW1Inx", "c": "fPtewxD0VVM2IDPtA+rDhbY2", "n": 150000};
+const PWCHK={"s": "Ht1ToGg5DvwH+7T1+ulTkA==", "i": "DXvsJ52Z7b0n1fCB", "c": "KdbkrvLpROS0l1t2TKNeQCHr", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1198,23 +1198,36 @@ function initMarkt(){
   const H=DATA.hdn; if(!H){$("#marktBody").innerHTML=`<div class="card empty-state">Geen marktcijfers beschikbaar.</div>`;$("nav button[data-tab=markt]").remove();return;}
   const src=`<div class="src">Bron: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.bron)} ↗</a> · geraadpleegd ${esc(fdate(H.geraadpleegd))}</div>`;
   const aw=H.aanvragen_week, lastW=aw[aw.length-1], hb=H.hypotheekbedrag, lastB=hb[hb.length-1];
+  // periodes: ISO-weken omzetten naar datums (jaar afgeleid van de raadpleegdatum)
+  const gd=new Date(H.geraadpleegd+"T12:00:00"), MN=["jan.","feb.","mrt.","apr.","mei","jun.","jul.","aug.","sep.","okt.","nov.","dec."];
+  const isoWeek=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7);};
+  const wStart=(w)=>{let y=gd.getFullYear();if(w>isoWeek(gd))y--;const j4=new Date(Date.UTC(y,0,4));const mon=new Date(j4);mon.setUTCDate(j4.getUTCDate()-((j4.getUTCDay()||7)-1)+(w-1)*7);return mon;};
+  const dfmt=(d,y)=>d.getUTCDate()+" "+MN[d.getUTCMonth()]+(y?" "+d.getUTCFullYear():"");
+  const wRange=(w1,w2)=>{const a=wStart(w1),b=wStart(w2);b.setUTCDate(b.getUTCDate()+6);return `week ${w1} t/m ${w2} (${dfmt(a,a.getUTCFullYear()!==b.getUTCFullYear())} – ${dfmt(b,1)})`;};
+  const wOne=w=>{const a=wStart(w),b=new Date(a);b.setUTCDate(a.getUTCDate()+6);return `${dfmt(a)} – ${dfmt(b,1)}`;};
+  const mKort=m=>m.replace(/^1 /,"");
+  const per=t=>`<div class="sub" style="margin-top:2px"><b>Periode:</b> ${esc(t)}</div>`;
+  const stand=`stand op HDN bij raadpleging (${fdate(H.geraadpleegd)}); HDN vermeldt geen periode`;
+  const dl=H.doorlooptijd;
+  // klantprofielmaanden hebben geen jaartal: terugrekenen vanaf de raadpleegmaand
+  const KM=H.klantprofielen.maanden, kpY=(()=>{const mi=m=>MN.findIndex(x=>m.toLowerCase().startsWith(x.replace(".","")));let y=gd.getFullYear(),prev=99,out=[];for(let i=KM.length-1;i>=0;i--){const k=mi(KM[i]);if(i===KM.length-1&&k>gd.getMonth())y--;if(k>prev)y--;prev=k;out[i]=KM[i]+" "+y;}return out;})();
   const vorm=[...H.hypotheekvorm].sort((a,b)=>b.aandeel-a.aandeel)[0];
-  const kp=[[nl(lastW.aantal),`hypotheekaanvragen in week ${lastW.week}`,H.aanvragen_tekst],["€ "+nl(lastB.bedrag),"gemiddeld hypotheekbedrag",lastB.maand],
-    [nl(H.doorlooptijd_gem,1)+" dagen","gem. doorlooptijd aanvraag → finaal akkoord",""],[nl((H.nhg["Met NHG"]||0)*100)+"%","van de hypotheken met NHG",""],
-    [nl(vorm.aandeel*100,1)+"%",`kiest ${vorm.vorm.toLowerCase()}`,"meest gekozen hypotheekvorm"],[nl(H.offerte.aantal),"offerteaanvragen op "+H.offerte.dag,"gemiddeld "+nl(H.offerte.gemiddeld)+" op die weekdag"]];
+  const kp=[[nl(lastW.aantal),`hypotheekaanvragen in week ${lastW.week}`,wOne(lastW.week)+" · "+H.aanvragen_tekst],["€ "+nl(lastB.bedrag),"gemiddeld hypotheekbedrag","maand "+mKort(lastB.maand)],
+    [nl(H.doorlooptijd_gem,1)+" dagen","gem. doorlooptijd aanvraag → finaal akkoord",dl.length?wRange(dl[0].week,dl[dl.length-1].week):""],[nl((H.nhg["Met NHG"]||0)*100)+"%","van de hypotheken met NHG","stand "+fdate(H.geraadpleegd)],
+    [nl(vorm.aandeel*100,1)+"%",`kiest ${vorm.vorm.toLowerCase()}`,"meest gekozen hypotheekvorm · stand "+fdate(H.geraadpleegd)],[nl(H.offerte.aantal),"offerteaanvragen op "+H.offerte.dag,"gemiddeld "+nl(H.offerte.gemiddeld)+" op die weekdag"]];
   const rv=H.rentevast.filter(r=>r.jaren<=30);
   const kpLast=H.klantprofielen.waarden[H.klantprofielen.waarden.length-1], kpM=H.klantprofielen.maanden[H.klantprofielen.maanden.length-1];
   $("#marktBody").innerHTML=`<div class="kpis">${kp.map(([v,l,s])=>`<div class="stat"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div>${s?`<div class="l" style="margin-top:2px">${esc(s)}</div>`:""}</div>`).join("")}</div>
   <div class="charts">
-   <div class="card chart"><h3>Hypotheekaanvragen per week</h3><div class="sub">aantal aanvragen, weeknummer</div>${vbars(aw.map(r=>({l:"Week "+r.week,x:r.week,v:r.aantal})))}${src}</div>
-   <div class="card chart"><h3>Gekozen rentevaste periode</h3><div class="sub">aandeel van de aanvragen, in jaren (0 = variabel)</div>${vbars(rv.map(r=>({l:(r.jaren?r.jaren+" jaar":"Variabel"),x:r.jaren,v:r.aandeel*100})),{fmt:v=>nl(v,1)+"%",yfmt:v=>nl(v)+"%",every:5})}${src}</div>
-   <div class="card chart"><h3>Gemiddeld hypotheekbedrag</h3><div class="sub">per maand, in euro</div>${vbars(hb.map(r=>({l:r.maand,x:r.maand.replace(/^1 /,"").replace(/\.? \d{4}$/,""),v:r.bedrag})),{fmt:v=>"€ "+nl(v),yfmt:v=>"€ "+nl(v/1000)+"k"})}${src}</div>
-   <div class="card chart"><h3>Doorlooptijd aanvraag → finaal akkoord</h3><div class="sub">gemiddeld aantal dagen per week</div>${vbars(H.doorlooptijd.map(r=>({l:"Week "+r.week,x:r.week,v:r.dagen})),{fmt:v=>nl(v)+" dagen"})}${src}</div>
-   <div class="card chart"><h3>Aanvragen per leeftijdscategorie</h3><div class="sub">aandeel van de aanvragen, leeftijd vanaf</div>${vbars(H.leeftijd.map(r=>({l:r.vanaf+"–"+(r.vanaf+4)+" jaar",x:r.vanaf,v:r.pct})),{fmt:v=>nl(v,1)+"%",yfmt:v=>nl(v)+"%"})}${src}</div>
-   <div class="card chart"><h3>Klantprofielen (${esc(kpM)})</h3><div class="sub">marktaandeel per profiel, laatste maand</div>${hbars(H.klantprofielen.profielen.map((p,i)=>({l:p,v:kpLast[i]})).sort((a,b)=>b.v-a.v),v=>nl(v,1)+"%")}${src}</div>
-   <div class="card chart"><h3>Gekozen hypotheekvorm</h3><div class="sub">aandeel van de aanvragen</div>${hbars(H.hypotheekvorm.filter(r=>r.aandeel>0).map(r=>({l:r.vorm,v:r.aandeel*100})).sort((a,b)=>b.v-a.v),v=>nl(v,1)+"%")}${src}</div>
+   <div class="card chart"><h3>Hypotheekaanvragen per week</h3><div class="sub">aantal aanvragen, weeknummer</div>${per(wRange(aw[0].week,lastW.week))}${vbars(aw.map(r=>({l:"Week "+r.week,x:r.week,v:r.aantal})))}${src}</div>
+   <div class="card chart"><h3>Gekozen rentevaste periode</h3><div class="sub">aandeel van de aanvragen, in jaren (0 = variabel)</div>${per(stand)}${vbars(rv.map(r=>({l:(r.jaren?r.jaren+" jaar":"Variabel"),x:r.jaren,v:r.aandeel*100})),{fmt:v=>nl(v,1)+"%",yfmt:v=>nl(v)+"%",every:5})}${src}</div>
+   <div class="card chart"><h3>Gemiddeld hypotheekbedrag</h3><div class="sub">per maand, in euro</div>${per(mKort(hb[0].maand)+" t/m "+mKort(lastB.maand))}${vbars(hb.map(r=>({l:r.maand,x:r.maand.replace(/^1 /,"").replace(/\.? \d{4}$/,""),v:r.bedrag})),{fmt:v=>"€ "+nl(v),yfmt:v=>"€ "+nl(v/1000)+"k"})}${src}</div>
+   <div class="card chart"><h3>Doorlooptijd aanvraag → finaal akkoord</h3><div class="sub">gemiddeld aantal dagen per week</div>${per(wRange(dl[0].week,dl[dl.length-1].week))}${vbars(H.doorlooptijd.map(r=>({l:"Week "+r.week,x:r.week,v:r.dagen})),{fmt:v=>nl(v)+" dagen"})}${src}</div>
+   <div class="card chart"><h3>Aanvragen per leeftijdscategorie</h3><div class="sub">aandeel van de aanvragen, leeftijd vanaf</div>${per(stand)}${vbars(H.leeftijd.map(r=>({l:r.vanaf+"–"+(r.vanaf+4)+" jaar",x:r.vanaf,v:r.pct})),{fmt:v=>nl(v,1)+"%",yfmt:v=>nl(v)+"%"})}${src}</div>
+   <div class="card chart"><h3>Klantprofielen (${esc(kpY[kpY.length-1])})</h3><div class="sub">marktaandeel per profiel, laatste maand</div>${per("maand "+kpY[kpY.length-1]+" (tabel hieronder: "+kpY[0]+" t/m "+kpY[kpY.length-1]+")")}${hbars(H.klantprofielen.profielen.map((p,i)=>({l:p,v:kpLast[i]})).sort((a,b)=>b.v-a.v),v=>nl(v,1)+"%")}${src}</div>
+   <div class="card chart"><h3>Gekozen hypotheekvorm</h3><div class="sub">aandeel van de aanvragen</div>${per(stand)}${hbars(H.hypotheekvorm.filter(r=>r.aandeel>0).map(r=>({l:r.vorm,v:r.aandeel*100})).sort((a,b)=>b.v-a.v),v=>nl(v,1)+"%")}${src}</div>
   </div>
-  <details class="card hit" style="margin-top:12px"><summary><b>Tabel: klantprofielen per maand</b></summary><div style="overflow:auto"><table class="docs rtable"><thead><tr><th>Maand</th>${H.klantprofielen.profielen.map(p=>`<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>${H.klantprofielen.maanden.map((m,i)=>`<tr><td>${esc(m)}</td>${H.klantprofielen.waarden[i].map(v=>`<td class="rnum">${nl(v,1)}%</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+  <details class="card hit" style="margin-top:12px"><summary><b>Tabel: klantprofielen per maand</b></summary><div style="overflow:auto"><table class="docs rtable"><thead><tr><th>Maand</th>${H.klantprofielen.profielen.map(p=>`<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>${H.klantprofielen.maanden.map((m,i)=>`<tr><td>${esc(kpY[i])}</td>${H.klantprofielen.waarden[i].map(v=>`<td class="rnum">${nl(v,1)}%</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
 }
 
 /* ---------- keuzehulp ---------- */
@@ -1354,7 +1367,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="aff11087dc17";
+const BUILDVER="71a996d1e093";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
