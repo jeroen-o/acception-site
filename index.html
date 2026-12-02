@@ -661,7 +661,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
   </section>
 
   <section id="tab-bronnen" class="hide">
-    <div class="card" style="overflow:auto">
+    <div class="card" id="docsLock" style="padding:18px 20px"><h2 style="margin:0 0 6px">Bronnenlijst</h2><p class="meta" style="margin:0 0 12px">De bronnenlijst (alle documenten, versies en adviseursportalen) is afgeschermd. Vul het wachtwoord in om hem te bekijken.</p><button class="btn primary" type="button" id="docsUnlock">Ontgrendel bronnenlijst</button></div>
+    <div class="card" style="overflow:auto" id="docsWrap" hidden>
       <table class="docs" id="docsTable"></table>
     </div>
   </section>
@@ -704,6 +705,7 @@ $$("nav button").forEach(b=>b.onclick=()=>{
   setHashParam("t",b.dataset.tab==="home"?null:b.dataset.tab); if(b.dataset.tab!=="verstrekkers") setHashParam("gv",null);
   if(b.dataset.tab==="zoeken"&&CORPUS_B64) loadCorpus();
   if(b.dataset.tab==="profiel"&&typeof pfSync==="function") pfSync();
+  if(b.dataset.tab==="bronnen"&&typeof docsOpen==="function"){if(accOpen)docsOpen();else accGate(docsOpen,DOCSMSG);}
   if(b.dataset.tab==="keuzehulp"&&typeof khRender==="function") khRender();
   if(b.dataset.tab==="orv"){const f=$("#orvFrame");if(f&&!f.src)f.src=f.dataset.src;}
   if(b.dataset.tab==="orv"&&!$("#orvDocs").dataset.done){const D=DATA.orvdocs||[];$("#orvCnt").textContent=D.length+" documenten";
@@ -854,10 +856,11 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Zbtdr/IJkwKFiTmE/sYTZA==", "i": "rlx0NOoM78TddY14", "c": "i4p/FmhEFd/zX8cAdYeSar/M", "n": 150000};
+const PWCHK={"s": "1rssUdANhlSv/kjpky/+8w==", "i": "7i7bE4/fQU+GXDGY", "c": "MlntO+zmad8PsmrEqXiR+wAk", "n": 150000};
+const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
-function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
-  d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
+function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
+  d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">${msg||"De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in."}</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
   document.body.appendChild(d);const f=d.querySelector("form"),i=d.querySelector("input");setTimeout(()=>i.focus(),30);
   d.querySelector("[data-x]").onclick=()=>d.remove();
   f.onsubmit=async e=>{e.preventDefault();const pw=accNorm(i.value);
@@ -1606,7 +1609,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="4236109b0f86";
+const BUILDVER="28c1f533fc12";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
@@ -1679,7 +1682,10 @@ route(); window.addEventListener("hashchange",route);
 initRates();
 if(!CORPUS_B64){$("nav button[data-tab=zoeken]").remove();$("#tab-zoeken").remove();}
 $("#foot").innerHTML=`Acception · ${LENDERS.filter(l=>!l.reference).length} geldverstrekkers · ${LENDERS.reduce((a,l)=>a+(l.documents||[]).length,0)} documenten · stand ${esc(stand)}. Bronnen: acceptatiegidsen, voorwaarden en productinformatie van de geldverstrekkers zelf (aangeleverde documenten en officiële websites).`;
-renderChips(); renderMatrix(); renderGrid(); renderDocs();
+renderChips(); renderMatrix(); renderGrid();
+function docsOpen(){if(!accOpen)return;renderDocs();$("#docsLock").hidden=true;$("#docsWrap").hidden=false;}
+$("#docsUnlock").onclick=()=>accGate(docsOpen,DOCSMSG);
+docsOpen();
 })();
 </script>
 </body>
