@@ -213,6 +213,27 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
 #tab-profiel .toolbar .lbl{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink)}
 #tab-profiel .toolbar select,#tab-profiel .toolbar input{font:inherit;font-size:15px;font-weight:600;padding:8px 10px;border:2px solid var(--navy-2);border-radius:6px;background:#fff8d6;min-width:0}
 #tab-profiel .toolbar input{width:80px;background:#fff}
+
+.pf3{padding:16px 18px}.pf3 h2{color:var(--navy)}
+.pf-persons,.pf-row{display:grid;gap:12px;margin-bottom:12px}.pf-persons{grid-template-columns:1fr 1fr}.pf-row{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.pf-persons,.pf-row{grid-template-columns:1fr}}
+.pf-box{border:1px solid var(--line);border-radius:8px;padding:10px 14px 12px;margin:0;background:#fff;min-width:0}
+.pf-box legend{font-weight:800;color:var(--navy);padding:0 6px;font-size:15px}
+.pf-box>label,.pf-pbody>label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700;margin:6px 0}
+.pf-box select,.pf-box input[type=date],.pf-box .eurin input{font:inherit;font-size:15px;font-weight:600;padding:8px 10px;border:2px solid var(--navy-2);border-radius:6px;background:#fff;width:100%;min-width:0}
+.pf-box .eurin input{padding-left:28px}
+.pf-sub{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:10px 0 4px}
+.pf-checks{display:flex;flex-wrap:wrap;gap:6px}
+.pf-checks label{display:flex;gap:6px;align-items:center;font-size:13px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:#fff}
+.pf-checks label:has(input:checked){border-color:var(--accent-ink);background:var(--orange-soft);font-weight:600}
+.pf-checks input{width:15px;height:15px;margin:0;accent-color:var(--accent-ink)}
+.pf-tg{display:flex;gap:6px;align-items:center;cursor:pointer}.pf-tg input{width:17px;height:17px;accent-color:var(--accent-ink)}
+.pf-pbody.off{opacity:.4;pointer-events:none}
+.pf-wens{margin-bottom:12px}.pf-wens summary{cursor:pointer;font-weight:800;color:var(--navy);padding:4px 0}.pf-wens .pf-checks{margin-top:8px}
+.pf-pw{display:inline-block;margin:6px 0;font-size:13px;font-weight:700;color:var(--navy-2)}
+.pf-sum{margin-top:4px}.pf-sumrow{display:flex;flex-wrap:wrap;gap:6px}
+.pf-chip{font-size:13px;padding:5px 10px;border-radius:6px;background:#eef3f8;border:1px solid var(--line)}.pf-chip.pf-n{background:var(--orange-soft);border-color:var(--accent-ink)}
+.pf-note{margin-top:6px;font-size:13px;background:var(--warn-soft);border-left:4px solid var(--orange);padding:6px 10px;border-radius:4px}
 #dgTable th.dgs{cursor:pointer;user-select:none;white-space:nowrap}#dgTable th.dgs:hover{background:var(--orange-soft)}
 .kh-tab th.khs{cursor:pointer;user-select:none;white-space:nowrap}.kh-tab th.khs:hover{background:var(--orange-soft)}.khar{color:#f28c00;font-weight:900}
 .kh-i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:italic 700 12px Georgia,serif;cursor:pointer;padding:0;vertical-align:1px;margin-left:4px}
@@ -467,16 +488,51 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
   <!-- KEUZEHULP -->
   <!-- KLANTPROFIEL -->
   <section id="tab-profiel" class="hide">
-    <div class="card" style="padding:14px 16px">
+    <form class="card pf3" id="pfForm" onsubmit="return false" autocomplete="off">
       <h2 style="margin:0 0 4px">Klantprofiel</h2>
-      <p class="meta" style="margin:0">Klik aan wat bij je klant speelt. Je ziet direct per geldverstrekker of het past (✓ / ✕ / ?) met de reden en de bron – dezelfde beoordeling als in de Keuzehulp, maar alles op één scherm.</p>
-      <div id="pfGroups"></div>
-      <div class="toolbar" style="padding:12px 0 0;gap:12px;flex-wrap:wrap">
-        <label class="lbl">Financiering tot <select id="pfLtv"><option value="">geen eis</option><option value="80">80</option><option value="90">90</option><option value="95">95</option><option value="100">100</option><option value="106">106</option></select> % van de marktwaarde</label>
-        <label class="lbl">Leeftijd oudste aanvrager <input id="pfAge" inputmode="numeric" autocomplete="off" style="width:70px" placeholder="—"></label>
-        <button class="btn s" id="pfReset" type="button">Wis profiel</button>
+      <p class="meta" style="margin:0 0 12px">Vul de situatie van je klant in. Acception leidt daaruit de relevante acceptatievoorwaarden af en laat per geldverstrekker zien of het past – met reden en bron. Alles is optioneel; gegevens blijven in je browser en worden niet opgeslagen.</p>
+      <div class="pf-persons">
+        <fieldset class="pf-box" data-p="a"><legend>Aanvrager</legend>
+          <label>Geboortedatum<input type="date" name="a_geb"></label>
+          <label>Type inkomen<select name="a_ink"><option value="">– kies –</option><option value="vast">Vast contract (loondienst)</option><option value="flex">Tijdelijk contract / flexwerker</option><option value="zzp">Ondernemer / zzp</option><option value="pensioen">Pensioen / AOW</option><option value="uitkering">Uitkering</option><option value="geen">Geen inkomen</option></select></label>
+          <label>Nationaliteit<select name="a_nat"><option value="nl">Nederlands</option><option value="eu">Andere EU-nationaliteit</option><option value="buiten">Buiten de EU</option></select></label>
+          <div class="pf-sub">Inkomensdelen en bijzonderheden</div>
+          <div class="pf-checks"><label><input type="checkbox" name="a_meer"> Meerdere banen</label><label><input type="checkbox" name="a_overwerk"> Overwerk</label><label><input type="checkbox" name="a_ort"> Onregelmatigheidstoeslag</label><label><input type="checkbox" name="a_provisie"> Provisie</label><label><input type="checkbox" name="a_13"> Dertiende maand</label><label><input type="checkbox" name="a_loon"> Toekomstige loonsverhoging</label><label><input type="checkbox" name="a_pgb"> PGB-inkomen</label><label><input type="checkbox" name="a_gastouder"> Gastouder</label><label><input type="checkbox" name="a_dertig"> 30%-regeling</label><label><input type="checkbox" name="a_alim"> Ontvangt partneralimentatie</label></div>
+        </fieldset>
+        <fieldset class="pf-box" data-p="b"><legend><label class="pf-tg"><input type="checkbox" name="partner"> Partner / mede-aanvrager</label></legend>
+          <div class="pf-pbody">
+          <label>Geboortedatum<input type="date" name="b_geb"></label>
+          <label>Type inkomen<select name="b_ink"><option value="">– kies –</option><option value="vast">Vast contract (loondienst)</option><option value="flex">Tijdelijk contract / flexwerker</option><option value="zzp">Ondernemer / zzp</option><option value="pensioen">Pensioen / AOW</option><option value="uitkering">Uitkering</option><option value="geen">Geen inkomen</option></select></label>
+          <label>Nationaliteit<select name="b_nat"><option value="nl">Nederlands</option><option value="eu">Andere EU-nationaliteit</option><option value="buiten">Buiten de EU</option></select></label>
+          <div class="pf-sub">Inkomensdelen en bijzonderheden</div>
+          <div class="pf-checks"><label><input type="checkbox" name="b_meer"> Meerdere banen</label><label><input type="checkbox" name="b_overwerk"> Overwerk</label><label><input type="checkbox" name="b_ort"> Onregelmatigheidstoeslag</label><label><input type="checkbox" name="b_provisie"> Provisie</label><label><input type="checkbox" name="b_13"> Dertiende maand</label><label><input type="checkbox" name="b_loon"> Toekomstige loonsverhoging</label><label><input type="checkbox" name="b_pgb"> PGB-inkomen</label><label><input type="checkbox" name="b_gastouder"> Gastouder</label><label><input type="checkbox" name="b_dertig"> 30%-regeling</label><label><input type="checkbox" name="b_alim"> Ontvangt partneralimentatie</label></div>
+          </div>
+        </fieldset>
       </div>
-    </div>
+      <div class="pf-row">
+        <fieldset class="pf-box"><legend>Persoonlijke en financiële situatie</legend>
+          <label>Situatie<select name="sit"><option value="">– kies –</option><option value="starter">Starter (eerste woning)</option><option value="door">Doorstromer (heeft al een woning)</option><option value="scheiding">Echtscheiding / partner uitkopen</option><option value="senior">Senior (overwaarde of verhuizen)</option></select></label>
+          <div class="pf-checks"><label><input type="checkbox" name="bkr"> BKR-registratie</label><label><input type="checkbox" name="studie"> Studieschuld</label><label><input type="checkbox" name="lease"> Private lease</label><label><input type="checkbox" name="ouders"> Schenking, lening of borg van ouders</label><label><input type="checkbox" name="starterslening"> Starterslening</label></div>
+        </fieldset>
+        <fieldset class="pf-box"><legend>Woning</legend>
+          <label>Doel<select name="doel"><option value="eigen">Aankoop of oversluiten eigen woning</option><option value="overwaarde">Overwaarde opnemen</option><option value="tweede">Tweede woning / recreatiewoning</option><option value="verhuur">Woning om te verhuren</option></select></label>
+          <label>Soort woning<select name="type"><option value="bestaand">Eengezinswoning (bestaande bouw)</option><option value="appartement">Appartement (VvE)</option><option value="nieuwbouw">Nieuwbouw</option><option value="kangoeroe">Kangoeroe- / mantelzorgwoning</option><option value="bedrijf">Woning met winkel- of bedrijfsruimte</option><option value="monument">Monument</option><option value="woonboot">Woonboot / woonark</option></select></label>
+          <label>Energielabel<select name="label"><option value="">– onbekend –</option><option>A++++</option><option>A+++</option><option>A++</option><option>A+</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
+          <div class="pf-checks"><label><input type="checkbox" name="erfpacht"> Erfpacht</label><label><input type="checkbox" name="fundering"> Oudere woning / funderingsrisico</label><label><input type="checkbox" name="verbouw"> Verbouwing (bouwdepot)</label><label><input type="checkbox" name="duurzaam"> Verduurzamen</label><label><input type="checkbox" name="tijdverhuur"> Woning (deels) tijdelijk verhuren</label></div>
+        </fieldset>
+        <fieldset class="pf-box"><legend>Financiering</legend>
+          <label>Woningwaarde (marktwaarde)<span class="eurin"><span>€</span><input name="w" inputmode="numeric" placeholder="400.000"></span></label>
+          <label>Hoogte hypotheek<span class="eurin"><span>€</span><input name="h" inputmode="numeric" placeholder="380.000"></span></label>
+          <a class="pf-pw" href="https://pandwise.nl/" target="_blank" rel="noopener">Check woningwaarde, fundering en energielabel op PandWise.nl ↗</a><div class="meta" style="font-size:12px;margin-top:-4px">Gratis woningcheck per adres op open data; indicatief, geen taxatie.</div>
+          <div class="pf-checks"><label><input type="checkbox" name="nhg"> Met NHG</label><label><input type="checkbox" name="av"> Aflossingsvrij deel</label><label><input type="checkbox" name="overbrug"> Overbruggingskrediet nodig</label><label><input type="checkbox" name="desktop"> Desktoptaxatie gewenst</label></div>
+        </fieldset>
+      </div>
+      <details class="pf-box pf-wens"><summary>Wensen van de klant (optioneel)</summary>
+        <div class="pf-checks"><label><input type="checkbox" name="aflossen"> Veel boetevrij kunnen aflossen</label><label><input type="checkbox" name="meenemen"> Hypotheek later kunnen meenemen</label><label><input type="checkbox" name="dagrente"> Dagrente bij passeren</label><label><input type="checkbox" name="middeling"> Rentemiddeling</label><label><input type="checkbox" name="autoverlaging"> Rente daalt automatisch bij lagere LTV</label><label><input type="checkbox" name="bedenktijd"> Rentebedenktijd</label><label><input type="checkbox" name="eo"> Execution only</label><label><input type="checkbox" name="maatwerk"> Maatwerk / explain nodig</label><label><input type="checkbox" name="bankgarantie"> Bankgarantie</label></div>
+      </details>
+      <div class="pf-sum" id="pfSum"></div>
+      <div class="toolbar" style="padding:10px 0 0;gap:10px"><button class="btn s" id="pfReset" type="button">Wis profiel</button><span class="meta">Het resultaat werkt direct bij terwijl je invult.</span></div>
+    </form>
     <div id="pfResult" style="margin-top:12px"></div>
   </section>
 
@@ -784,7 +840,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "diybWdJ/IWRAC1gBaHIGzg==", "i": "cu7IZqAD+rw3HjSi", "c": "J7XR8swRzuRQ2i0UhfedmYYd", "n": 150000};
+const PWCHK={"s": "Z+XpgKJezwmPOTPkhgCPOg==", "i": "+6yHoxuwab7VTaVp", "c": "IKpJcy9DeYK0lJUMZJOm6Yq9", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1366,7 +1422,7 @@ $("#khPrev").onclick=()=>{if(khI>0){khI--;khRender();khTop();}};
 $("#khNext").onclick=()=>{if(khI<khPages-1){khI++;khRender();khTop();}else{$("#khBarFill").style.width="100%";khResult();}};
 $("#khSkip").onclick=()=>{if(khI<khPages-1){KHPAGES[khI].forEach(id=>khAns[id]=[]);khI++;khRender();khTop();}else{khNum.w=khNum.h=khNum.a=0;khRender();khResult();}};
 /* deelbare link */
-function khHash(P){const p=[];KH.forEach(st=>{const a=khAns[st.id]||[];if(a.length)p.push(st.id+":"+a.join(","));});
+function khHash(P){if(P==="pf"&&typeof pfHash==="function")return pfHash();const p=[];KH.forEach(st=>{const a=khAns[st.id]||[];if(a.length)p.push(st.id+":"+a.join(","));});
   const q=new URLSearchParams();q.set("t",P==="pf"?"profiel":"keuzehulp");if(p.length)q.set("kh",p.join(";"));if(khNum.w)q.set("w",khNum.w);if(khNum.h)q.set("h",khNum.h);if(khNum.a)q.set("a",khNum.a);if(khNum.p)q.set("ltv",khNum.p);if(khOnlyOk)q.set("ok","1");return "#"+q.toString().replace(/%3A/g,":").replace(/%2C/g,",").replace(/%3B/g,";");}
 function khLoad(h){const kh=h.get("kh");Object.keys(khAns).forEach(k=>delete khAns[k]);
   (kh||"").split(";").filter(Boolean).forEach(x=>{const [id,vs]=x.split(":");const st=KH.find(s=>s.id===id);if(st&&vs)khAns[id]=vs.split(",").filter(v=>st.opts.some(o=>o[0]===v));});
@@ -1407,7 +1463,7 @@ function khResult(quiet,P){P=P||"kh";const RS="#"+P+"Result";
   $("#"+P+"Only").onchange=e=>{khOnlyOk=e.target.checked;khResult(true,P);history.replaceState(null,"",khHash(P));};
   $$(RS+" th.khs").forEach(th=>th.onclick=e=>{if(e.target.closest(".kh-i"))return;const c=th.dataset.c,v=/^\d+$/.test(c)?+c:c;if(khSortCol===v)khSortDir=-khSortDir;else{khSortCol=v;khSortDir=1;}khResult(true,P);});
   {const b=$("#"+P+"Info"),box=$("#"+P+"InfoBox");b.onclick=e=>{e.stopPropagation();khInfoOpen=!khInfoOpen;box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);if(khInfoOpen)box.scrollIntoView({block:"nearest"});};box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);}
-  $("#"+P+"Restart").onclick=()=>{Object.keys(khAns).forEach(k=>delete khAns[k]);khNum.w=khNum.h=khNum.a=khNum.p=0;khOnlyOk=false;khI=0;khRender();$("#khResult").innerHTML="";if(P==="pf")pfSync();else{history.replaceState(null,"","#t=keuzehulp");khTop();}};
+  $("#"+P+"Restart").onclick=()=>{Object.keys(khAns).forEach(k=>delete khAns[k]);khNum.w=khNum.h=khNum.a=khNum.p=0;khOnlyOk=false;khI=0;khRender();$("#khResult").innerHTML="";if(P==="pf"){$("#pfForm").reset();pfAges={a:0,b:0};history.replaceState(null,"","#t=profiel");pfSync();}else{history.replaceState(null,"","#t=keuzehulp");khTop();}};
   $("#"+P+"Link").onclick=()=>{const u=location.origin+location.pathname+khHash(P);history.replaceState(null,"",khHash(P));
     const done=()=>{$("#"+P+"Link").textContent="Link gekopieerd ✓";setTimeout(()=>{const b=$("#"+P+"Link");if(b)b.textContent="Kopieer link";},2000);};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>prompt("Kopieer deze link:",u));else prompt("Kopieer deze link:",u);};
@@ -1531,32 +1587,64 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="325cc27610c6";
+const BUILDVER="7c86cd6bd9a2";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
 try{const q0=sessionStorage.getItem("acc_q");if(q0){sessionStorage.removeItem("acc_q");setTimeout(()=>{if($("#askQ")){$("#askQ").value=q0;}},0);}}catch(e){}
 /* ---------- klantprofiel ---------- */
-/* ---------- klantprofiel: alle kenmerken op één scherm, zelfde beoordeling als de keuzehulp ---------- */
-const PFG={doel:"Doel",nhg:"NHG",ink:"Inkomen",var:"Variabel inkomen",schuld:"Klant en financiële situatie",fam:"Familie en starters",pand:"Woning",proc:"Product en traject"};
-function pfSync(){
-  $$("#pfGroups .chip").forEach(b=>{const on=(khAns[b.dataset.q]||[]).includes(b.dataset.v);b.setAttribute("aria-pressed",on);});
-  $("#pfLtv").value=khNum.p&&[80,90,95,100,106].includes(khNum.p)?String(khNum.p):"";
-  $("#pfAge").value=khNum.a||"";
+/* ---------- klantprofiel: persoonlijke situatie van de klant → afgeleide voorwaarden (zelfde beoordeling als de keuzehulp) ---------- */
+let pfAges={a:0,b:0};
+const pfAge=d=>{if(!d)return 0;const b=new Date(d+"T00:00:00"),n=new Date();if(isNaN(b))return 0;let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a>0&&a<120?a:0;};
+const pfEur=v=>parseInt(String(v||"").replace(/[^\d]/g,""),10)||0;
+function pfRead(){const f=$("#pfForm"),D={};[...f.elements].forEach(e=>{if(!e.name)return;D[e.name]=e.type==="checkbox"?e.checked:e.value;});
+  D.aAge=pfAge(D.a_geb)||pfAges.a;D.bAge=D.partner?(pfAge(D.b_geb)||pfAges.b):0;return D;}
+function pfDerive(D){const A={doel:[],nhg:[],ink:[],var:[],schuld:[],fam:[],pand:[],proc:[]},add=(q,v)=>{if(!A[q].includes(v))A[q].push(v);};
+  add("doel",D.doel||"eigen");if(D.nhg)add("nhg","nhg");
+  const ps=["a"].concat(D.partner?["b"]:[]);
+  ps.forEach(p=>{const ink=D[p+"_ink"];if(["vast","flex","zzp","pensioen"].includes(ink))add("ink",ink);
+    [["meer","ink","meer"],["pgb","ink","pgb"],["gastouder","ink","gastouder"],["dertig","ink","dertig"],["alim","ink","alimentatie"],["overwerk","var","overwerk"],["ort","var","ort"],["provisie","var","provisie"],["13","var","13"],["loon","var","loon"]].forEach(([k,q,v])=>{if(D[p+"_"+k])add(q,v);});
+    if(D[p+"_nat"]&&D[p+"_nat"]!=="nl")add("schuld","buitenland");});
+  if(D.sit==="scheiding")add("schuld","scheiding");if(D.sit==="senior"&&(D.doel==="overwaarde"))add("doel","overwaarde");
+  ["bkr","studie","lease"].forEach(k=>{if(D[k])add("schuld",k);});
+  if(D.ouders)add("fam","ouders");if(D.starterslening)add("fam","starter");
+  if(D.type==="woonboot")add("pand","woonboot");if(D.type==="kangoeroe")add("pand","kangoeroe");if(D.type==="nieuwbouw")add("pand","verbouw");
+  ["erfpacht","fundering","verbouw","duurzaam","desktop"].forEach(k=>{if(D[k])add("pand",k);});
+  ["overbrug","aflossen","meenemen","dagrente","middeling","eo","av","tijdverhuur","maatwerk","autoverlaging","bedenktijd","bankgarantie"].forEach(k=>{if(D[k])add("proc",k);});
+  A.doel=A.doel.slice(-1);
+  return A;}
+function pfApply(){const D=pfRead(),A=pfDerive(D);Object.keys(khAns).forEach(k=>delete khAns[k]);Object.assign(khAns,A);
+  khNum.w=pfEur(D.w);khNum.h=pfEur(D.h);khNum.p=0;khNum.a=Math.max(D.aAge||0,D.bAge||0);return D;}
+function pfSummary(D){const out=[],ink={vast:"vast contract",flex:"tijdelijk / flex",zzp:"ondernemer / zzp",pensioen:"pensioen / AOW",uitkering:"uitkering",geen:"geen inkomen"};
+  const pers=(p,n)=>{const a=p==="a"?D.aAge:D.bAge,i=ink[D[p+"_ink"]];if(!a&&!i)return;out.push(`<span class="pf-chip"><b>${n}</b>${a?` ${a} jaar`:""}${i?` · ${i}`:""}${D[p+"_nat"]&&D[p+"_nat"]!=="nl"?` · ${D[p+"_nat"]==="eu"?"EU-nationaliteit":"nationaliteit buiten de EU"}`:""}</span>`);};
+  pers("a","Aanvrager");if(D.partner)pers("b","Partner");
+  const ltv=khLtv();if(ltv!=null)out.push(`<span class="pf-chip"><b>LTV</b> ${nlp(ltv)}% (${nlEur(khNum.h)} op ${nlEur(khNum.w)})</span>`);
+  const oud=Math.max(D.aAge||0,D.bAge||0);
+  const notes=[];
+  if(oud>=57)notes.push(`Oudste aanvrager is ${oud}: de AOW-leeftijd kan binnen 10 jaar liggen – de pensioentoets (inkomen na AOW) speelt mee. Controleer de AOW-datum.`);
+  if(D.partner&&D.b_ink&&["uitkering","geen"].includes(D.b_ink)||["uitkering","geen"].includes(D.a_ink))notes.push("Inkomen uit een uitkering of geen inkomen: geen aparte voorwaarde in de keuzehulp – lees ‘Overig inkomen’ bij de geldverstrekker.");
+  if(["appartement","bedrijf","monument"].includes(D.type))notes.push({appartement:"Appartement: let op eisen aan de VvE (bijv. actieve VvE, onderhoudsplan) – zie ‘Soorten onderpand’ bij de geldverstrekker.",bedrijf:"Woning met winkel- of bedrijfsruimte: veel geldverstrekkers stellen eisen aan het woongedeelte – zie ‘Soorten onderpand’ bij de geldverstrekker.",monument:"Monument: soms aanvullende eisen aan taxatie of bouwkundige keuring – zie ‘Soorten onderpand’ en ‘Taxatie’ bij de geldverstrekker."}[D.type]);
+  if(D.label&&/^A/.test(D.label))notes.push(`Energielabel ${D.label}: sommige geldverstrekkers geven energielabelkorting of een hogere maximale financiering – zie Rentes en ‘Maximale financiering’.`);
+  if(D.sit==="starter"&&!D.nhg)notes.push("Starter zonder NHG gekozen: veel geldverstrekkers hebben met NHG een hogere maximale financiering of een starterslening alleen met NHG.");
+  const n=khSel().length;
+  $("#pfSum").innerHTML=(out.length||n?`<div class="pf-sumrow">${out.join("")}<span class="pf-chip pf-n"><b>${n}</b> voorwaarde${n===1?"":"n"} afgeleid uit het profiel</span></div>`:"")+notes.map(t=>`<div class="pf-note">${esc(t)}</div>`).join("");}
+function pfHash(){const D=pfRead(),o={};Object.entries(D).forEach(([k,v])=>{if(/_geb$|^aAge$|^bAge$/.test(k))return;if(v===true)o[k]=1;else if(v&&v!==false)o[k]=v;});
+  if(D.aAge)o.aA=D.aAge;if(D.bAge)o.bA=D.bAge;if(khOnlyOk)o.ok=1;
+  return "#t=profiel&pf="+encodeURIComponent(JSON.stringify(o));}
+function pfLoad(str){try{const o=JSON.parse(str),f=$("#pfForm");f.reset();[...f.elements].forEach(e=>{if(!e.name||!(e.name in o))return;if(e.type==="checkbox")e.checked=!!o[e.name];else e.value=o[e.name];});
+  pfAges={a:+o.aA||0,b:+o.bA||0};khOnlyOk=!!o.ok;}catch(e){}}
+function pfSync(){const D=pfApply();
+  $$("#pfForm .pf-pbody").forEach(b=>b.classList.toggle("off",!D.partner));
+  pfSummary(D);
   const sel=khSel().length+(khLtv()!=null?1:0)+(khNum.a?1:0);
-  if(!sel){$("#pfResult").innerHTML=`<div class="card hit"><span class="meta">Klik hierboven op één of meer kenmerken van je klant. Je ziet direct per geldverstrekker of het past, met reden en bron.</span></div>`;return;}
+  if(!sel){$("#pfResult").innerHTML=`<div class="card hit"><span class="meta">Vul hierboven de situatie van je klant in. Je ziet direct per geldverstrekker of het past, met reden en bron.</span></div>`;return;}
   khResult(true,"pf");
 }
-function pfInit(){
-  $("#pfGroups").innerHTML=KH.map(st=>{const os=st.opts.filter(o=>o[2].length);if(!os.length)return "";
-    return `<h4>${esc(PFG[st.id]||st.q)}${st.type==="one"?` <span class="meta" style="font-weight:400">(één keuze)</span>`:""}</h4><div class="chips">${os.map(([v,l])=>`<button type="button" class="chip" data-q="${st.id}" data-v="${v}" aria-pressed="false">${esc(l)}</button>`).join("")}</div>`;}).join("");
-  $$("#pfGroups .chip").forEach(b=>b.onclick=()=>{const q=b.dataset.q,v=b.dataset.v,st=KH.find(x=>x.id===q);let a=khAns[q]||[];
-    if(a.includes(v))a=a.filter(x=>x!==v);else a=st.type==="one"?[v]:a.concat(v);khAns[q]=a;
-    pfSync();});
-  $("#pfLtv").onchange=()=>{khNum.p=+$("#pfLtv").value||0;if(khNum.p){khNum.w=khNum.h=0;}pfSync();};
-  $("#pfAge").oninput=()=>{khNum.a=parseInt($("#pfAge").value.replace(/[^\d]/g,""),10)||0;pfSync();};
-  $("#pfReset").onclick=()=>{Object.keys(khAns).forEach(k=>delete khAns[k]);khNum.w=khNum.h=khNum.a=khNum.p=0;khOnlyOk=false;khI=0;khRender();$("#khResult").innerHTML="";history.replaceState(null,"","#t=profiel");pfSync();};
-  pfSync();
+function pfInit(){const f=$("#pfForm");
+  f.addEventListener("input",e=>{if(e.target.name==="w"||e.target.name==="h"){const i=e.target,v=pfEur(i.value);i.value=v?v.toLocaleString("nl-NL"):"";}
+    if(/_geb$/.test(e.target.name))pfAges[e.target.name[0]]=0;pfSync();});
+  f.addEventListener("change",()=>pfSync());
+  $("#pfReset").onclick=()=>{f.reset();pfAges={a:0,b:0};khOnlyOk=false;history.replaceState(null,"","#t=profiel");pfSync();};
 }
 
 window.addEventListener("error",e=>{try{const o=document.getElementById("askOut");if(o&&!o.innerHTML)o.innerHTML=`<div class="card hit"><span class="meta">Scriptfout: ${esc(String(e.message||""))} (${esc(String(e.lineno||""))})</span></div>`;}catch(x){}});
@@ -1567,7 +1655,7 @@ dgInit();
 khRender();
 initHome(); initMarkt();
 function route(){try{const h=new URLSearchParams(location.hash.slice(1));const gv=h.get("gv"),t=h.get("t");
-  if(gv&&L[gv]){openLender(gv);} else if(h.get("l")||h.get("v")){if(h.get("l")){selected.clear();h.get("l").split(",").forEach(x=>{if(L[x])selected.add(x);});renderChips();renderMatrix();}goTab("vergelijk");} else if(t==="keuzehulp"&&(h.get("kh")||h.get("w")||h.get("a"))){goTab("keuzehulp");khLoad(h);} else if(t==="profiel"&&(h.get("kh")||h.get("ltv")||h.get("a"))){khLoad(h);goTab("profiel");pfSync();} else if(t){goTab(t);}}catch(e){}}
+  if(gv&&L[gv]){openLender(gv);} else if(h.get("l")||h.get("v")){if(h.get("l")){selected.clear();h.get("l").split(",").forEach(x=>{if(L[x])selected.add(x);});renderChips();renderMatrix();}goTab("vergelijk");} else if(t==="keuzehulp"&&(h.get("kh")||h.get("w")||h.get("a"))){goTab("keuzehulp");khLoad(h);} else if(t==="profiel"&&h.get("pf")){pfLoad(h.get("pf"));goTab("profiel");pfSync();} else if(t){goTab(t);}}catch(e){}}
 route(); window.addEventListener("hashchange",route);
 initRates();
 if(!CORPUS_B64){$("nav button[data-tab=zoeken]").remove();$("#tab-zoeken").remove();}
