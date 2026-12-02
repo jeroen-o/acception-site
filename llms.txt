@@ -19,6 +19,7 @@
 - [BKR-registratie en hypotheek: coderingen, termijnen, EVA en VIS](https://acception.nl/bkr/): BKR-codes uitgelegd met bron: achterstand (A), herstel (H) en bijzonderheidscodes 1 t/m 5, wanneer een achterstand wordt gemeld, wanneer registraties verdwijnen, EVA en VIS – en wat geldverstrekkers met een BKR-registratie doen.
 - [Boetevrij aflossen en rentevoordelen per geldverstrekker](https://acception.nl/boetevrij-aflossen/): Hoeveel klanten per jaar boetevrij extra mogen aflossen, wanneer aflossen altijd boetevrij is (verkoop, overlijden), en welke rentevoordelen er zijn: rente
 - [Bouwdepot: looptijd, rentevergoeding en voorwaarden per geldverstrekker](https://acception.nl/bouwdepot/): Hoe geldverstrekkers het bouwdepot regelen bij verbouwing, verduurzaming of nieuwbouw: looptijd en verlenging, rentevergoeding, minimum en uitbetaling, en 
+- [Brondata: welke stukken vervallen per geldverstrekker?](https://acception.nl/brondata/): Levert de klant zijn gegevens digitaal aan via de Procesversneller (brondata), dan laten de meeste geldverstrekkers documenten vervallen. Per geldverstrekk
 - [bunq – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/bunq/): Voorwaarden en acceptatiecriteria van bunq op Acception (afgeschermd).
 - [Centraal Beheer (Achmea) – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/centraal-beheer/): Voorwaarden en acceptatiecriteria van Centraal Beheer (Achmea) op Acception (afgeschermd).
 - [Clarian Wonen – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/clarian/): Voorwaarden en acceptatiecriteria van Clarian Wonen op Acception (afgeschermd).
@@ -86,7 +87,7 @@
 - [Woonboot hypotheekrente: actuele rentes voor een woonboot](https://acception.nl/woonboot-rentes/): Actuele hypotheekrente voor een woonboot: Orange Credit Woonboothypotheek (rentelijst 5-11-2026) en een berekende Rabobank-indicatie, met opslagen, kortingen en bron.
 
 ## Per onderwerp per geldverstrekker
-Er zijn 1296 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
+Er zijn 1333 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
 - [30%-regeling bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/30-procentregeling/abn-amro-overwaarde/)
 - [30%-regeling bij ABN AMRO: Ja, gebruteerd voor resterende duur](https://acception.nl/30-procentregeling/abn-amro/)
 - [30%-regeling bij Allianz Hypotheek](https://acception.nl/30-procentregeling/allianz/)
