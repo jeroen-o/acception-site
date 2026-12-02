@@ -63,6 +63,7 @@
 - [NIBC – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/nibc/): Voorwaarden en acceptatiecriteria van NIBC op Acception (afgeschermd).
 - [Obvion – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/obvion/): Voorwaarden en acceptatiecriteria van Obvion op Acception (afgeschermd).
 - [Offerte en kosten: geldigheid, dagrente, bereidstellingsprovisie en annuleringskosten per geldverstrekker](https://acception.nl/offerte-en-kosten/): Hoe lang een offerte geldig is en verlengd kan worden, of de offerte- of dagrente geldt, wanneer bereidstellingsprovisie of annuleringskosten worden gereke
+- [Offerte geldigheid: welke geldverstrekker geeft de langste termijn?](https://acception.nl/offerte-geldigheid/): Hoe lang is het renteaanbod of de offerte geldig en hoe lang kun je verlengen? Ranglijst van de langste geldigheid inclusief verlenging (bestaande bouw en 
 - [Onderlinge Nederland – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/onderlinge/): Voorwaarden en acceptatiecriteria van Onderlinge Nederland op Acception (afgeschermd).
 - [Orange Credit Woonboothypotheek – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/orange-credit/): Voorwaarden en acceptatiecriteria van Orange Credit Woonboothypotheek op Acception (afgeschermd).
 - [ORV- en AOV-vergelijker — TAF, BNP Paribas Cardif, Credit Life, Dazure, Achmea, Allianz, Nationale-Nederlanden](https://acception.nl/orv-aov/): 
@@ -87,7 +88,7 @@
 - [Woonboot hypotheekrente: actuele rentes voor een woonboot](https://acception.nl/woonboot-rentes/): Actuele hypotheekrente voor een woonboot: Orange Credit Woonboothypotheek (rentelijst 5-11-2026) en een berekende Rabobank-indicatie, met opslagen, kortingen en bron.
 
 ## Per onderwerp per geldverstrekker
-Er zijn 1333 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
+Er zijn 1370 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
 - [30%-regeling bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/30-procentregeling/abn-amro-overwaarde/)
 - [30%-regeling bij ABN AMRO: Ja, gebruteerd voor resterende duur](https://acception.nl/30-procentregeling/abn-amro/)
 - [30%-regeling bij Allianz Hypotheek](https://acception.nl/30-procentregeling/allianz/)
