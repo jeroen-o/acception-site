@@ -210,6 +210,10 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
 .kh-why{font-size:12px;color:var(--bad);margin-top:4px;max-width:260px}
 .kh-tab td.kh-c{white-space:normal;min-width:170px;font-size:13px}.kh-tab td[data-k]{cursor:pointer}
 .kh-tab tr.kh-x td{background:#fffafa}
+#tab-profiel .toolbar .lbl{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink)}
+#tab-profiel .toolbar select,#tab-profiel .toolbar input{font:inherit;font-size:15px;font-weight:600;padding:8px 10px;border:2px solid var(--navy-2);border-radius:6px;background:#fff8d6;min-width:0}
+#tab-profiel .toolbar input{width:80px;background:#fff}
+#dgTable th.dgs{cursor:pointer;user-select:none;white-space:nowrap}#dgTable th.dgs:hover{background:var(--orange-soft)}
 .kh-tab th.khs{cursor:pointer;user-select:none;white-space:nowrap}.kh-tab th.khs:hover{background:var(--orange-soft)}.khar{color:#f28c00;font-weight:900}
 .kh-i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:italic 700 12px Georgia,serif;cursor:pointer;padding:0;vertical-align:1px;margin-left:4px}
 .kh-i[aria-expanded="true"]{background:var(--navy);color:#fff}
@@ -465,16 +469,15 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
   <section id="tab-profiel" class="hide">
     <div class="card" style="padding:14px 16px">
       <h2 style="margin:0 0 4px">Klantprofiel</h2>
-      <p class="meta" style="margin:0">Vink aan wat bij je klant speelt. Je ziet alleen geldverstrekkers die op <b>alle</b> gekozen punten positief zijn (of geen bezwaar in de bronnen hebben), met per punt het antwoord en de bron.</p>
+      <p class="meta" style="margin:0">Klik aan wat bij je klant speelt. Je ziet direct per geldverstrekker of het past (✓ / ✕ / ?) met de reden en de bron – dezelfde beoordeling als in de Keuzehulp, maar alles op één scherm.</p>
       <div id="pfGroups"></div>
-      <div class="toolbar" style="padding:10px 0 0;gap:12px;flex-wrap:wrap">
-        <label class="lbl">Financiering tot <select id="pfLtv"><option value="">geen eis</option><option>80</option><option>90</option><option>100</option><option>106</option></select> % van de marktwaarde</label>
-        <label class="lbl chk"><input type="checkbox" id="pfUnk"> Ook geldverstrekkers tonen waar een punt niet in de bronnen staat</label>
+      <div class="toolbar" style="padding:12px 0 0;gap:12px;flex-wrap:wrap">
+        <label class="lbl">Financiering tot <select id="pfLtv"><option value="">geen eis</option><option value="80">80</option><option value="90">90</option><option value="95">95</option><option value="100">100</option><option value="106">106</option></select> % van de marktwaarde</label>
+        <label class="lbl">Leeftijd oudste aanvrager <input id="pfAge" inputmode="numeric" autocomplete="off" style="width:70px" placeholder="—"></label>
         <button class="btn s" id="pfReset" type="button">Wis profiel</button>
-        <a class="btn s" id="pfCmp" href="#t=vergelijk">Open in Vergelijken</a>
       </div>
     </div>
-    <div id="pfOut" style="margin-top:12px"></div>
+    <div id="pfResult" style="margin-top:12px"></div>
   </section>
 
   <section id="tab-keuzehulp" class="hide">
@@ -630,6 +633,8 @@ $$("nav button").forEach(b=>b.onclick=()=>{
   if(b.dataset.tab==="vergelijk") syncTop();
   setHashParam("t",b.dataset.tab==="home"?null:b.dataset.tab); if(b.dataset.tab!=="verstrekkers") setHashParam("gv",null);
   if(b.dataset.tab==="zoeken"&&CORPUS_B64) loadCorpus();
+  if(b.dataset.tab==="profiel"&&typeof pfSync==="function") pfSync();
+  if(b.dataset.tab==="keuzehulp"&&typeof khRender==="function") khRender();
   if(b.dataset.tab==="orv"){const f=$("#orvFrame");if(f&&!f.src)f.src=f.dataset.src;}
   if(b.dataset.tab==="orv"&&!$("#orvDocs").dataset.done){const D=DATA.orvdocs||[];$("#orvCnt").textContent=D.length+" documenten";
     const by={};D.forEach(d=>(by[d.aanbieder]=by[d.aanbieder]||[]).push(d));
@@ -779,7 +784,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "vBQ+tzGMucpPbMTgJlbH9Q==", "i": "b6gxZ7DgV8E6M8Mj", "c": "Z3bVZZDjT3+oQAv6e9wxssDY", "n": 150000};
+const PWCHK={"s": "diybWdJ/IWRAC1gBaHIGzg==", "i": "cu7IZqAD+rw3HjSi", "c": "J7XR8swRzuRQ2i0UhfedmYYd", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1295,7 +1300,7 @@ const KH=[
  {id:"proc",q:"Wat is verder belangrijk?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["overbrug","Overbruggingskrediet nodig",["overbrugging"]],["aflossen","Veel boetevrij kunnen aflossen",["boetevrij_aflossen"]],["meenemen","Hypotheek later kunnen meenemen",["meeneemregeling"]],["dagrente","Dagrente bij passeren",["offerte_dagrente"]],["middeling","Rentemiddeling",["rentemiddeling"]],["eo","Execution only",["execution_only"]],["av","Aflossingsvrij deel",["aflossingsvrij_max"]],["tijdverhuur","Woning tijdelijk verhuren",["tijdverhuur"]],["maatwerk","Maatwerk / explain nodig",["maatwerk_explain"]],["autoverlaging","Rente daalt automatisch bij lagere LTV",["rente_auto_verlaging"]],["bedenktijd","Rentebedenktijd",["rentebedenktijd"]],["bankgarantie","Bankgarantie",["bankgarantie"]]]}
 ];
 const KHPAGES=[["doel","nhg","ink","var"],["schuld","fam","pand","proc"],["bedragen"]];
-const khAns={}; const khNum={w:0,h:0,a:0}; let khI=0; let khOnlyOk=false; let khSortCol="score",khSortDir=1,khInfoOpen=false; const khPages=KHPAGES.length;
+const khAns={}; const khNum={w:0,h:0,a:0,p:0}; let khI=0; let khOnlyOk=false; let khSortCol="score",khSortDir=1,khInfoOpen=false; const khPages=KHPAGES.length;
 const KHD=DATA.kh||{};
 function khStatus(c){if(!c)return "na";const t=((c.short||"")+" | "+(c.value||"")).toLowerCase(), sh=(c.short||"").toLowerCase().trim();
   if(/^(nee|niet|geen)\b/.test(sh)||/niet mogelijk|niet toegestaan|uitgesloten|niet geaccepteerd|wordt niet geaccepteerd|accepteren (we )?geen|niet in behandeling/.test(sh)) return "no";
@@ -1313,7 +1318,7 @@ function khCell(l,v){const d=KHD[l.slug],o=d&&d.opties&&d.opties[v];
   return {s:khStatus(l.criteria[k]),r:l.criteria[k].short||"",k,chk:false};}
 function khSel(){const out=[];KH.forEach(st=>{if(!khVis(st))return;(khAns[st.id]||[]).forEach(v=>{const o=st.opts.find(x=>x[0]===v);if(o&&o[2].length)out.push({v,label:o[1]});});});return out;}
 function khKeys(){const out=[];khSel().forEach(x=>khOptDef(x.v)[2].forEach(k=>{if(!out.some(y=>y.k===k))out.push({k,why:x.label});}));return out;}
-const khLtv=()=>khNum.w>0&&khNum.h>0?Math.round(khNum.h/khNum.w*1000)/10:null;
+const khLtv=()=>khNum.p>0?khNum.p:khNum.w>0&&khNum.h>0?Math.round(khNum.h/khNum.w*1000)/10:null;
 function khNumCells(l){const d=KHD[l.slug]||{},out=[];const ltv=khLtv();
   if(ltv!=null&&d.max_ltv_zonder_nhg&&!(khAns.nhg||[]).includes("nhg")&&ltv>d.max_ltv_zonder_nhg&&ltv<=(d.max_ltv||999)){out.push({s:"q",r:`LTV ${nlp(ltv)}%: zonder NHG max. ${d.max_ltv_zonder_nhg}%, met NHG max. ${d.max_ltv}%`,k:d.max_ltv_k&&l.criteria?.[d.max_ltv_k]?d.max_ltv_k:null,chk:true});}
   else if(ltv!=null){if(d.max_ltv){out.push(ltv<=d.max_ltv?{s:"ok",r:`LTV ${nlp(ltv)}% binnen max. ${d.max_ltv}%`+(d.max_ltv_r?` (${d.max_ltv_r})`:""),k:d.max_ltv_k&&l.criteria?.[d.max_ltv_k]?d.max_ltv_k:null,chk:true}:{s:"no",r:`LTV ${nlp(ltv)}% hoger dan max. ${d.max_ltv}%`+(d.max_ltv_r?` (${d.max_ltv_r})`:""),k:d.max_ltv_k&&l.criteria?.[d.max_ltv_k]?d.max_ltv_k:null,chk:true});}
@@ -1336,7 +1341,7 @@ function khRender(){
     <label>Hypotheekbedrag<span class="eurin"><span>€</span><input id="khH" inputmode="numeric" autocomplete="off" value="${khNum.h?Math.round(khNum.h).toLocaleString("nl-NL"):""}" placeholder="380.000"></span></label>
     <label>Leeftijd oudste aanvrager<span class="eurin"><input id="khA" inputmode="numeric" autocomplete="off" value="${khNum.a||""}" placeholder="35" style="padding-left:12px"></span></label></div>
     <p class="kh-hint" id="khLtvOut" style="margin-top:10px">${khLtv()!=null?`LTV: <b>${nlp(khLtv())}%</b> van de marktwaarde`:"Vul marktwaarde en hypotheekbedrag in om de LTV te berekenen."}</p></div>`;
-    const bind=(id,key,eur)=>{const i=$("#"+id);i.addEventListener("input",()=>{const v=parseInt(i.value.replace(/[^\d]/g,""),10)||0;khNum[key]=v;if(eur){const p=i.selectionStart,len=i.value.length;i.value=v?v.toLocaleString("nl-NL"):"";try{const np=Math.max(0,p+(i.value.length-len));i.setSelectionRange(np,np);}catch(e){}}
+    const bind=(id,key,eur)=>{const i=$("#"+id);i.addEventListener("input",()=>{const v=parseInt(i.value.replace(/[^\d]/g,""),10)||0;khNum[key]=v;if(key!=="a")khNum.p=0;if(eur){const p=i.selectionStart,len=i.value.length;i.value=v?v.toLocaleString("nl-NL"):"";try{const np=Math.max(0,p+(i.value.length-len));i.setSelectionRange(np,np);}catch(e){}}
       $("#khLtvOut").innerHTML=khLtv()!=null?`LTV: <b>${nlp(khLtv())}%</b> van de marktwaarde`:"Vul marktwaarde en hypotheekbedrag in om de LTV te berekenen.";khProgress();if($("#khResult").innerHTML)khResult(true);});};
     bind("khW","w",true);bind("khH","h",true);bind("khA","a",false);
   } else {
@@ -1361,15 +1366,15 @@ $("#khPrev").onclick=()=>{if(khI>0){khI--;khRender();khTop();}};
 $("#khNext").onclick=()=>{if(khI<khPages-1){khI++;khRender();khTop();}else{$("#khBarFill").style.width="100%";khResult();}};
 $("#khSkip").onclick=()=>{if(khI<khPages-1){KHPAGES[khI].forEach(id=>khAns[id]=[]);khI++;khRender();khTop();}else{khNum.w=khNum.h=khNum.a=0;khRender();khResult();}};
 /* deelbare link */
-function khHash(){const p=[];KH.forEach(st=>{const a=khAns[st.id]||[];if(a.length)p.push(st.id+":"+a.join(","));});
-  const q=new URLSearchParams();q.set("t","keuzehulp");if(p.length)q.set("kh",p.join(";"));if(khNum.w)q.set("w",khNum.w);if(khNum.h)q.set("h",khNum.h);if(khNum.a)q.set("a",khNum.a);if(khOnlyOk)q.set("ok","1");return "#"+q.toString().replace(/%3A/g,":").replace(/%2C/g,",").replace(/%3B/g,";");}
+function khHash(P){const p=[];KH.forEach(st=>{const a=khAns[st.id]||[];if(a.length)p.push(st.id+":"+a.join(","));});
+  const q=new URLSearchParams();q.set("t",P==="pf"?"profiel":"keuzehulp");if(p.length)q.set("kh",p.join(";"));if(khNum.w)q.set("w",khNum.w);if(khNum.h)q.set("h",khNum.h);if(khNum.a)q.set("a",khNum.a);if(khNum.p)q.set("ltv",khNum.p);if(khOnlyOk)q.set("ok","1");return "#"+q.toString().replace(/%3A/g,":").replace(/%2C/g,",").replace(/%3B/g,";");}
 function khLoad(h){const kh=h.get("kh");Object.keys(khAns).forEach(k=>delete khAns[k]);
   (kh||"").split(";").filter(Boolean).forEach(x=>{const [id,vs]=x.split(":");const st=KH.find(s=>s.id===id);if(st&&vs)khAns[id]=vs.split(",").filter(v=>st.opts.some(o=>o[0]===v));});
-  khNum.w=+h.get("w")||0;khNum.h=+h.get("h")||0;khNum.a=+h.get("a")||0;khOnlyOk=h.get("ok")==="1";khI=0;khRender();
+  khNum.w=+h.get("w")||0;khNum.h=+h.get("h")||0;khNum.a=+h.get("a")||0;khNum.p=+h.get("ltv")||0;khOnlyOk=h.get("ok")==="1";khI=0;khRender();
   if(kh||khNum.w||khNum.a){khI=khPages-1;khRender();khResult(true);}}
-function khResult(quiet){
+function khResult(quiet,P){P=P||"kh";const RS="#"+P+"Result";
   const sel=khSel(),nc=(khLtv()!=null?1:0)+(khNum.a>0?1:0);
-  if(!sel.length&&!nc){$("#khResult").innerHTML=`<div class="card hit">Je hebt nog geen antwoorden gekozen. Ga terug en kies minstens één antwoord, of vul bedragen in.</div>`;return;}
+  if(!sel.length&&!nc){$(RS).innerHTML=`<div class="card hit">Je hebt nog geen antwoorden gekozen. ${P==="pf"?"Klik hierboven op één of meer kenmerken van je klant.":"Ga terug en kies minstens één antwoord, of vul bedragen in."}</div>`;return;}
   const cols=sel.map(x=>({label:x.label,f:l=>khCell(l,x.v)}));
   if(khLtv()!=null)cols.push({label:`LTV ${nlp(khLtv())}%`,f:l=>khNumCells(l)[0]});
   if(khNum.a>0)cols.push({label:`Leeftijd ${khNum.a}`,f:l=>khNumCells(l)[khLtv()!=null?1:0]});
@@ -1381,36 +1386,37 @@ function khResult(quiet){
    else if(c==="score"&&d===-1)all.reverse();}
   const fit=all.filter(x=>x.no===0),ls=khOnlyOk?fit:all;
   const keys=khKeys();
-  const ans=sel.map(x=>x.label).concat(khLtv()!=null?[`marktwaarde ${nlEur(khNum.w)}, hypotheek ${nlEur(khNum.h)} (LTV ${nlp(khLtv())}%)`]:[]).concat(khNum.a?[`leeftijd ${khNum.a}`]:[]);
+  const ans=sel.map(x=>x.label).concat(khLtv()!=null?[khNum.p?`financiering ${nlp(khNum.p)}% van de marktwaarde`:`marktwaarde ${nlEur(khNum.w)}, hypotheek ${nlEur(khNum.h)} (LTV ${nlp(khLtv())}%)`]:[]).concat(khNum.a?[`leeftijd ${khNum.a}`]:[]);
   const nChk=Object.keys(KHD).length;
-  let h=`<div class="notice"><b>Let op (AFM/compliance):</b> de keuzehulp is een <b>indicatieve selectie</b> en geen advies of aanbeveling. ${nChk?`De status (✓ / ✕ / ?) is per geldverstrekker beoordeeld op basis van de samengevatte voorwaarden en bronpassages (gemarkeerd met <span class="khchk">gecontroleerd</span>); waar dat ontbreekt is de status automatisch afgeleid.`:`De status (✓ / ✕ / ?) is automatisch afgeleid uit de samenvatting van de voorwaarden en kan onjuist zijn.`} Controleer altijd de bronpassage (klik op een cel) en de actuele acceptatiegids van de geldverstrekker.</div>
+  let h=`<div class="notice"><b>Let op (AFM/compliance):</b> de ${P==="pf"?"selectie op klantprofiel":"keuzehulp"} is een <b>indicatieve selectie</b> en geen advies of aanbeveling. ${nChk?`De status (✓ / ✕ / ?) is per geldverstrekker beoordeeld op basis van de samengevatte voorwaarden en bronpassages (gemarkeerd met <span class="khchk">gecontroleerd</span>); waar dat ontbreekt is de status automatisch afgeleid.`:`De status (✓ / ✕ / ?) is automatisch afgeleid uit de samenvatting van de voorwaarden en kan onjuist zijn.`} Controleer altijd de bronpassage (klik op een cel) en de actuele acceptatiegids van de geldverstrekker.</div>
   <div class="card hit"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b>${fit.length} van ${all.length} geldverstrekkers zonder ✕</b><span class="meta">op ${cols.length} punt${cols.length===1?"":"en"}: ${esc(ans.join(" · "))}</span></div>
   <div class="meta" style="margin-top:6px">${Object.entries(STL).map(([k,[i,t]])=>`<span class="st ${k}">${i}</span>${t}`).join(" &nbsp; ")}</div>
-  <div class="kh-acts"><label class="kh-tg"><input type="checkbox" id="khOnly" ${khOnlyOk?"checked":""}> Toon alleen geldverstrekkers zonder ✕</label><span style="flex:1"></span>
-  <button class="btn small" id="khLink">Kopieer link</button><button class="btn small" id="khPrint">Afdrukken / PDF</button><button class="btn small" id="khOpen">Open in vergelijking</button><button class="btn small" id="khRestart">Opnieuw</button></div></div>
-  <div class="card kh-infobox" id="khInfoBox" hidden><b>Hoe werkt de score?</b>
+  <div class="kh-acts"><label class="kh-tg"><input type="checkbox" id="${P}Only" ${khOnlyOk?"checked":""}> Toon alleen geldverstrekkers zonder ✕</label><span style="flex:1"></span>
+  <button class="btn small" id="${P}Link">Kopieer link</button><button class="btn small" id="${P}Print">Afdrukken / PDF</button><button class="btn small" id="${P}Open">Open in vergelijking</button><button class="btn small" id="${P}Swap">${P==="pf"?"Open in keuzehulp":"Open als klantprofiel"}</button><button class="btn small" id="${P}Restart">Opnieuw</button></div></div>
+  <div class="card kh-infobox" id="${P}InfoBox" hidden><b>Hoe werkt de score?</b>
   <p>Per geldverstrekker tellen we hoe de gekozen punten uitvallen: <span class="st ok">✓</span> past volgens de bron, <span class="st no">✕</span> niet mogelijk volgens de bron, <span class="st q">?</span> kan onder voorwaarden (lees de bron) en <span class="st na">–</span> de bron zegt er niets over. Ingevulde bedragen tellen mee als extra punten (maximale LTV, leeftijd).</p>
   <p>Standaard staat bovenaan wie de <b>minste ✕</b> heeft, daarna de <b>meeste ✓</b>, de minste ? en de minste –. De volgorde is dus geen rangorde van ‘beste’ geldverstrekker en geen advies: rente, kosten en service tellen niet mee.</p>
   <p>Klik op een kolomkop om te sorteren: op naam, op score, of op één gekozen punt (eerst ✓, dan ?, –, ✕). Nogmaals klikken draait de volgorde om. Klik op een cel voor de letterlijke bronpassage.</p></div>
-  <div class="card" style="margin-top:10px;overflow:auto"><table class="docs rtable kh-tab"><thead><tr><th>#</th><th class="khs" data-c="name" title="Sorteer op naam">Geldverstrekker<span class="khar">${khSortCol==="name"?(khSortDir===1?" ▲":" ▼"):""}</span></th><th class="khs" data-c="score" title="Sorteer op score">Score<span class="khar">${khSortCol==="score"?(khSortDir===1?" ▲":" ▼"):""}</span> <button type="button" class="kh-i" id="khInfo" aria-label="Uitleg score" aria-expanded="false">i</button></th>${cols.map((c,i)=>`<th class="khs" data-c="${i}" title="Sorteer op dit punt: eerst ✓, dan ?, –, ✕">${esc(c.label)}<span class="khar">${khSortCol===i?(khSortDir===1?" ▲":" ▼"):""}</span></th>`).join("")}</tr></thead><tbody>`+
+  <div class="card" style="margin-top:10px;overflow:auto"><table class="docs rtable kh-tab"><thead><tr><th>#</th><th class="khs" data-c="name" title="Sorteer op naam">Geldverstrekker<span class="khar">${khSortCol==="name"?(khSortDir===1?" ▲":" ▼"):""}</span></th><th class="khs" data-c="score" title="Sorteer op score">Score<span class="khar">${khSortCol==="score"?(khSortDir===1?" ▲":" ▼"):""}</span> <button type="button" class="kh-i" id="${P}Info" aria-label="Uitleg score" aria-expanded="false">i</button></th>${cols.map((c,i)=>`<th class="khs" data-c="${i}" title="Sorteer op dit punt: eerst ✓, dan ?, –, ✕">${esc(c.label)}<span class="khar">${khSortCol===i?(khSortDir===1?" ▲":" ▼"):""}</span></th>`).join("")}</tr></thead><tbody>`+
   (ls.length?ls.map((x,i)=>{const why=x.cs.map((c,j)=>c.s==="no"?`${cols[j].label}: ${c.r||"niet mogelijk"}`:"").filter(Boolean);
     return `<tr class="${x.no?"kh-x":""}"><td>${i+1}</td><td><b>${esc(x.l.lender)}</b>${x.chk?` <span class="khchk" title="Status beoordeeld op basis van de bron">gecontroleerd</span>`:""}${x.l.portal?.url?`<div><a class="plink" href="${esc(x.l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}${why.length?`<div class="kh-why">✕ ${esc(why.join(" · "))}</div>`:""}</td><td class="khscore"><span class="st ok">${x.ok}</span><span class="st no">${x.no}</span><span class="st q">${x.q}</span><span class="st na">${x.na}</span></td>`+
     x.cs.map(c=>c.k?`<td data-s="${x.l.slug}" data-k="${c.k}" class="kh-c"><span class="st ${c.s}">${STL[c.s][0]}</span>${esc(c.r||"")}<span class="more" aria-hidden="true">▸</span></td>`:`<td class="kh-c"><span class="st ${c.s}">${STL[c.s][0]}</span>${esc(c.r||"")}</td>`).join("")+`</tr>`;}).join("")
    :`<tr><td colspan="${cols.length+3}">Geen geldverstrekker zonder ✕. Zet het filter uit om alle uitkomsten te zien.</td></tr>`)+`</tbody></table></div>`;
-  $("#khResult").innerHTML=h;
-  $$("#khResult td[data-k]").forEach(td=>td.onclick=()=>showCell(td.dataset.s,td.dataset.k));
-  $("#khOnly").onchange=e=>{khOnlyOk=e.target.checked;khResult(true);history.replaceState(null,"",khHash());};
-  $$("#khResult th.khs").forEach(th=>th.onclick=e=>{if(e.target.closest(".kh-i"))return;const c=th.dataset.c,v=/^\d+$/.test(c)?+c:c;if(khSortCol===v)khSortDir=-khSortDir;else{khSortCol=v;khSortDir=1;}khResult(true);});
-  {const b=$("#khInfo"),box=$("#khInfoBox");b.onclick=e=>{e.stopPropagation();khInfoOpen=!khInfoOpen;box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);if(khInfoOpen)box.scrollIntoView({block:"nearest"});};box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);}
-  $("#khRestart").onclick=()=>{Object.keys(khAns).forEach(k=>delete khAns[k]);khNum.w=khNum.h=khNum.a=0;khOnlyOk=false;khI=0;khRender();$("#khResult").innerHTML="";history.replaceState(null,"","#t=keuzehulp");khTop();};
-  $("#khLink").onclick=()=>{const u=location.origin+location.pathname+khHash();history.replaceState(null,"",khHash());
-    const done=()=>{$("#khLink").textContent="Link gekopieerd ✓";setTimeout(()=>{const b=$("#khLink");if(b)b.textContent="Kopieer link";},2000);};
+  $(RS).innerHTML=h;
+  $$(RS+" td[data-k]").forEach(td=>td.onclick=()=>showCell(td.dataset.s,td.dataset.k));
+  $("#"+P+"Only").onchange=e=>{khOnlyOk=e.target.checked;khResult(true,P);history.replaceState(null,"",khHash(P));};
+  $$(RS+" th.khs").forEach(th=>th.onclick=e=>{if(e.target.closest(".kh-i"))return;const c=th.dataset.c,v=/^\d+$/.test(c)?+c:c;if(khSortCol===v)khSortDir=-khSortDir;else{khSortCol=v;khSortDir=1;}khResult(true,P);});
+  {const b=$("#"+P+"Info"),box=$("#"+P+"InfoBox");b.onclick=e=>{e.stopPropagation();khInfoOpen=!khInfoOpen;box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);if(khInfoOpen)box.scrollIntoView({block:"nearest"});};box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);}
+  $("#"+P+"Restart").onclick=()=>{Object.keys(khAns).forEach(k=>delete khAns[k]);khNum.w=khNum.h=khNum.a=khNum.p=0;khOnlyOk=false;khI=0;khRender();$("#khResult").innerHTML="";if(P==="pf")pfSync();else{history.replaceState(null,"","#t=keuzehulp");khTop();}};
+  $("#"+P+"Link").onclick=()=>{const u=location.origin+location.pathname+khHash(P);history.replaceState(null,"",khHash(P));
+    const done=()=>{$("#"+P+"Link").textContent="Link gekopieerd ✓";setTimeout(()=>{const b=$("#"+P+"Link");if(b)b.textContent="Kopieer link";},2000);};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>prompt("Kopieer deze link:",u));else prompt("Kopieer deze link:",u);};
-  $("#khPrint").onclick=()=>khPrint(cols,ls,ans);
-  $("#khOpen").onclick=()=>{selected.clear();(fit.length?fit:all).slice(0,8).forEach(x=>selected.add(x.l.slug));pinned.clear();keys.forEach(x=>pinned.add(x.k));
+  $("#"+P+"Swap").onclick=()=>{if(P==="pf"){goTab("keuzehulp");khI=khPages-1;khRender();khResult(false,"kh");}else{goTab("profiel");}};
+  $("#"+P+"Print").onclick=()=>khPrint(cols,ls,ans);
+  $("#"+P+"Open").onclick=()=>{selected.clear();(fit.length?fit:all).slice(0,8).forEach(x=>selected.add(x.l.slug));pinned.clear();keys.forEach(x=>pinned.add(x.k));
     renderChips();goTab("vergelijk");$("#onlyPinned").checked=true;renderMatrix();saveHash();};
-  history.replaceState(null,"",khHash());
-  if(!quiet)$("#khResult").scrollIntoView({behavior:"smooth",block:"start"});
+  history.replaceState(null,"",khHash(P));
+  if(!quiet)$(RS).scrollIntoView({behavior:"smooth",block:"start"});
 }
 function khPrint(cols,ls,ans){
   const w=window.open("","_blank");if(!w){alert("Sta pop-ups toe om af te drukken.");return;}
@@ -1451,6 +1457,7 @@ function dgLookup(t,years,ltv,exist){
   const row=(t.rows||[]).find(r=>r.years===years); if(!row) return null;
   let best=null; row.rates.forEach((v,i)=>{if(v!=null&&(exist||!t.columns[i].existing_only)&&(best==null||v<best.rate))best={rate:v,col:t.columns[i].label};});
   return best;}
+let dgSortCol=null,dgSortDir=1;
 function dgRender(){
   const P=DG[dgCur], ltv=$("#dgLtv").value, afl=$("#dgAfl").dataset.any?"any":$("#dgAfl").value, exist=$("#dgExist").checked;
   $("#dgUitleg").textContent=P.u;
@@ -1471,11 +1478,19 @@ function dgRender(){
   });
   const mins=P.years.map((y,j)=>Math.min(...rows.map(x=>x.hs[j]?x.hs[j].rate:99)));
   rows.sort((a,b)=>(b.n-a.n)||(a.avg-b.avg));
-  $("#dgTable").innerHTML=`<thead><tr><th>Geldverstrekker</th><th>Product</th>${P.years.map(y=>`<th>${y} jaar</th>`).join("")}<th>Geldig vanaf</th><th>Bron</th></tr></thead><tbody>`+
+  {const c=dgSortCol,d=dgSortDir,last=(x,v)=>v==null?Infinity:v;
+   if(c==="lender")rows.sort((a,b)=>d*a.r.lender.localeCompare(b.r.lender,"nl"));
+   else if(c==="product")rows.sort((a,b)=>d*(a.t.product+" "+(a.t.variant||"")).localeCompare(b.t.product+" "+(b.t.variant||""),"nl"));
+   else if(c==="datum")rows.sort((a,b)=>{const da=a.t.ingangsdatum||"",db=b.t.ingangsdatum||"";if(!da&&db)return 1;if(da&&!db)return -1;return d*(db.localeCompare(da))||a.r.lender.localeCompare(b.r.lender);});
+   else if(c==="bron")rows.sort((a,b)=>d*((a.t.source&&a.t.source.title)||"").localeCompare((b.t.source&&b.t.source.title)||"","nl"));
+   else if(typeof c==="number")rows.sort((a,b)=>{const va=a.hs[c]?a.hs[c].rate:null,vb=b.hs[c]?b.hs[c].rate:null;if(va==null&&vb!=null)return 1;if(vb==null&&va!=null)return -1;return d*((va||0)-(vb||0))||a.r.lender.localeCompare(b.r.lender);});}
+  const dgTh=(k,t,ti)=>`<th class="dgs" data-c="${k}" title="${ti}">${t}<span class="khar">${dgSortCol===k?(dgSortDir===1?" ▲":" ▼"):""}</span></th>`;
+  $("#dgTable").innerHTML=`<thead><tr>${dgTh("lender","Geldverstrekker","Sorteer op naam")}${dgTh("product","Product","Sorteer op product")}${P.years.map((y,j)=>dgTh(j,y+" jaar","Sorteer op rente "+y+" jaar (laagste eerst)")).join("")}${dgTh("datum","Geldig vanaf","Sorteer op datum (nieuwste eerst)")}${dgTh("bron","Bron","Sorteer op bron")}</tr></thead><tbody>`+
     (rows.length?rows.map(x=>`<tr><td><b>${esc(x.r.lender)}</b>${L[x.r.slug]?.portal?.url?`<div><a class="plink" href="${esc(L[x.r.slug].portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}</td><td style="white-space:normal;min-width:200px">${esc(x.t.product)}${x.t.variant?`<div class="meta">${esc(x.t.variant)}</div>`:""}</td>`+
       x.hs.map((h,j)=>h?`<td class="rnum${h.rate===mins[j]?" best":""}" title="${esc(h.col)}">${pct(h.rate)}</td>`:`<td class="meta">–</td>`).join("")+
       `<td>${esc(fdate(x.t.ingangsdatum))||`<span class="meta">${esc(fdate(x.t.geraadpleegd))}</span>`}</td><td style="white-space:normal;min-width:180px">${rSrc(x.r,x.t)}</td></tr>`).join("")
      :`<tr><td colspan="${P.years.length+4}" class="empty-state">Geen rentes gevonden voor deze combinatie.</td></tr>`)+`</tbody>`;
+  $$("#dgTable th.dgs").forEach(th=>th.onclick=()=>{const c=th.dataset.c,v=/^\d+$/.test(c)?+c:c;if(dgSortCol===v)dgSortDir=-dgSortDir;else{dgSortCol=v;dgSortDir=1;}dgRender();});
 }
 function dgInit(){
   $("#dgBtns").innerHTML=Object.entries(DG).map(([k,v])=>`<button role="tab" data-dg="${k}" aria-selected="${k===dgCur}">${esc(v.n)}</button>`).join("");
@@ -1516,85 +1531,32 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="bc81943ec112";
+const BUILDVER="325cc27610c6";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
 try{const q0=sessionStorage.getItem("acc_q");if(q0){sessionStorage.removeItem("acc_q");setTimeout(()=>{if($("#askQ")){$("#askQ").value=q0;}},0);}}catch(e){}
 /* ---------- klantprofiel ---------- */
-const PF=[
- {g:"Inkomen",id:"zzp",t:"Zzp / ondernemer",c:[["ivo","y"],["inkomen_ondernemer","i"]]},
- {g:"Inkomen",id:"flex",t:"Tijdelijk contract / flex",c:[["perspectiefverklaring","y"],["inkomen_loondienst","i"]]},
- {g:"Inkomen",id:"ibl",t:"IBL (inkomensverklaring loondienst)",c:[["ibl","y"]]},
- {g:"Inkomen",id:"pgb",t:"PGB-inkomen",c:[["pgb","y"]]},
- {g:"Inkomen",id:"gastouder",t:"Gastouder",c:[["gastouder","y"]]},
- {g:"Inkomen",id:"dertig",t:"30%-regeling (expat)",c:[["dertig","y"]]},
- {g:"Inkomen",id:"alim",t:"Partneralimentatie",c:[["partneralimentatie","y"]]},
- {g:"Inkomen",id:"pens",t:"Pensioen / AOW",c:[["pensioen_inkomen","y"],["leeftijd_looptijd","i"]]},
- {g:"Inkomen",id:"meer",t:"Meerdere banen",c:[["meerdere_inkomens","y"]]},
- {g:"Inkomen",id:"over",t:"Overwerk",c:[["overwerk","y"]]},
- {g:"Inkomen",id:"ort",t:"ORT",c:[["ort","y"]]},
- {g:"Inkomen",id:"prov",t:"Provisie",c:[["provisie_inkomen","y"]]},
- {g:"Inkomen",id:"loon",t:"Toekomstige loonstijging",c:[["loonstijging","y"]]},
- {g:"Klant",id:"expat",t:"Expat / buitenlandse nationaliteit",c:[["nationaliteit","i"]]},
- {g:"Klant",id:"bkr",t:"BKR-registratie",c:[["bkr","i"]]},
- {g:"Klant",id:"duo",t:"Studieschuld",c:[["studieschuld","i"]]},
- {g:"Klant",id:"start",t:"Starterslening",c:[["starterslening","y"]]},
- {g:"Klant",id:"exec",t:"Execution only",c:[["execution_only","y"]]},
- {g:"Woning",id:"nhg",t:"Met NHG",c:[["nhg","y"]]},
- {g:"Woning",id:"erf",t:"Erfpacht",c:[["erfpacht","y"]]},
- {g:"Woning",id:"boot",t:"Woonboot",c:[["woonboot","y"]]},
- {g:"Woning",id:"kangoeroe",t:"Kangoeroe- / mantelzorgwoning",c:[["kangoeroe","y"]]},
- {g:"Woning",id:"tijdverhuur",t:"Tijdelijke verhuur / Airbnb",c:[["tijdverhuur","y"]]},
- {g:"Woning",id:"tweede",t:"Tweede woning / verhuur",c:[["tweede_woning","y"]]},
- {g:"Woning",id:"desk",t:"Desktoptaxatie",c:[["desktoptaxatie","y"]]},
- {g:"Woning",id:"bouw",t:"Nieuwbouw / bouwdepot",c:[["bouwdepot","i"],["bouwdepot_rente","i"]]},
- {g:"Traject",id:"scheiding",t:"Echtscheiding / uitkoop partner",c:[["scheiding","y"]]},
- {g:"Traject",id:"overbr",t:"Overbruggingskrediet",c:[["overbrugging","y"]]},
- {g:"Traject",id:"meeneem",t:"Meeneemregeling",c:[["meeneemregeling","y"]]},
- {g:"Traject",id:"bankg",t:"Bankgarantie via de bank",c:[["bankgarantie","y"]]},
- {g:"Traject",id:"middel",t:"Rentemiddeling",c:[["rentemiddeling","y"]]},
- {g:"Traject",id:"autor",t:"Automatisch lagere rente (LTV)",c:[["rente_auto_verlaging","y"]]},
-];
-const pfSel=new Set();
-const pfRk=t=>{t=(t||"").toLowerCase().trim();if(/^(ja|mogelijk|toegestaan)\b/.test(t))return "J";
-  if(/^(nee|niet|geen|uitgesloten|onbekend|n\.?v\.?t)\b/.test(t))return /[;,(]\s*(wel|ja|maar wel)\b|\bwel (een|via|met|mogelijk|de|het)?\s*\w*hypotheek/.test(t)?"W":"N";return "W";};
-function pfLtvMax(l){const v=(l.criteria||{}).max_ltv;if(!v)return null;const ns=((v.short||"")+" "+(v.value||"")).match(/(\d{2,3}(?:[.,]\d)?)\s*%/g)||[];
-  const xs=ns.map(x=>parseFloat(x.replace(",","."))).filter(x=>x>=50&&x<=125);return xs.length?Math.max(...xs):null;}
-function hasNo(l){const ltv=+$("#pfLtv").value||0;if(ltv){const m=pfLtvMax(l);if(m!=null&&m<ltv)return true;}return PF.filter(x=>pfSel.has(x.id)).some(x=>x.c.some(([k,m])=>{const v=(l.criteria||{})[k];return m==="y"&&v&&pfRk(v.short)==="N";}));}
-function pfRender(){
-  const strict=!$("#pfUnk").checked, ltv=+$("#pfLtv").value||0;
-  const checks=[];PF.filter(x=>pfSel.has(x.id)).forEach(x=>x.c.forEach(([k,m])=>{if(CRIT.find(c=>c.key===k)&&!checks.some(c=>c.k===k))checks.push({k,m,t:x.t});}));
-  try{const ps=[...pfSel];if(ltv)ps.push("ltv"+ltv);setHashParam("p",ps.join(","));}catch(e){}
-  if(!checks.length&&!ltv){$("#pfOut").innerHTML=`<div class="card hit"><span class="meta">Kies hierboven één of meer kenmerken van je klant.</span></div>`;$("#pfCmp").href="#t=vergelijk";return;}
-  const res=[];let hidden=0,hidU=0;
-  LENDERS.filter(l=>!l.reference&&Object.keys(l.criteria||{}).length).forEach(l=>{let ok=true,j=0,u=0;const rows=[];
-    if(ltv){const m=pfLtvMax(l);if(m!=null&&m<ltv)ok=false;else if(m==null){u++;if(strict)ok=false;}else j++;rows.push({lab:"Financiering t/m "+ltv+"%",v:(l.criteria||{}).max_ltv,st:m==null?"U":"J"});}
-    checks.forEach(c=>{const v=(l.criteria||{})[c.k];const lab=(CRIT.find(x=>x.key===c.k)||{}).label;
-      if(!v){if(c.m==="y"){u++;if(strict)ok=false;}rows.push({lab,v:null,st:"U"});return;}
-      const r=c.m==="y"?pfRk(v.short):"I";
-      if(r==="N"){ok=false;return;} if(r==="J")j++;
-      rows.push({lab,v,st:r});});
-    if(ok)res.push({l,j,u,rows});else if(rows.length&&!rows.some(r=>r.st==="N")&&u&&strict&&!hasNo(l))hidU++;else hidden++;});
-  res.sort((a,b)=>a.u-b.u||b.j-a.j||a.l.lender.localeCompare(b.l.lender));
-  const keys=checks.map(c=>c.k).concat(ltv?["max_ltv"]:[]);
-  $("#pfCmp").href="#t=vergelijk&l="+res.map(x=>x.l.slug).join(",")+"&v="+keys.join(",");
-  $("#pfOut").innerHTML=`<div class="meta" style="margin:0 0 8px"><b>${res.length}</b> geldverstrekker(s) passen bij dit profiel${hidden?` · ${hidden} vallen af op een "Nee"`:""}${hidU?` · ${hidU} met een punt dat niet in de bronnen staat (verborgen)`:""}. Volgorde: minst onbekend, meeste "Ja".</div>`+
-    (res.length?res.map(x=>`<div class="pfl"><div class="hd">${x.l.logo?`<img src="${x.l.logo}" alt="">`:""}<b><a href="#" data-open="${x.l.slug}">${esc(x.l.lender)}</a></b>${x.l.portal&&x.l.portal.url?`<a class="meta" href="${esc(x.l.portal.url)}" target="_blank" rel="noopener">adviseursportaal ↗</a>`:""}<span class="sc">${x.u?`<span class="uk">${x.u} onbekend</span>`:`<span class="ok">✓ alles positief</span>`}</span></div>`+
-      x.rows.map(r=>`<div class="rw"><div class="lab">${esc(r.lab||"")}</div><div>${r.v?`<b class="${r.st==="J"?"ok":""}">${esc(r.v.short||"")}</b> – ${esc(r.v.value)}<div class="sources">${srcHTML(x.l,r.v.sources[0])}</div>`:`<span class="uk">Niet gevonden in de bronnen – navragen bij de geldverstrekker.</span>`}</div></div>`).join("")+`</div>`).join("")
-     :`<div class="card hit"><b>Geen geldverstrekker past op alle punten.</b> <span class="meta">Haal een kenmerk weg, of vink aan dat ook geldverstrekkers met onbekende punten getoond mogen worden.</span></div>`)+
-    `<div class="fnote" style="margin-top:8px"><b>Let op (AFM/compliance):</b> indicatieve selectie op basis van samenvattingen van gepubliceerd acceptatiebeleid; geen advies en geen acceptatiegarantie. Controleer per geldverstrekker de bronpassage en de actuele acceptatiegids. "Financiering t/m %" is afgeleid uit de samenvatting (hoogste genoemde percentage, vaak met voorwaarden zoals NHG of energiebesparende voorzieningen).</div>`;
-  qFill($("#pfOut"),true);
+/* ---------- klantprofiel: alle kenmerken op één scherm, zelfde beoordeling als de keuzehulp ---------- */
+const PFG={doel:"Doel",nhg:"NHG",ink:"Inkomen",var:"Variabel inkomen",schuld:"Klant en financiële situatie",fam:"Familie en starters",pand:"Woning",proc:"Product en traject"};
+function pfSync(){
+  $$("#pfGroups .chip").forEach(b=>{const on=(khAns[b.dataset.q]||[]).includes(b.dataset.v);b.setAttribute("aria-pressed",on);});
+  $("#pfLtv").value=khNum.p&&[80,90,95,100,106].includes(khNum.p)?String(khNum.p):"";
+  $("#pfAge").value=khNum.a||"";
+  const sel=khSel().length+(khLtv()!=null?1:0)+(khNum.a?1:0);
+  if(!sel){$("#pfResult").innerHTML=`<div class="card hit"><span class="meta">Klik hierboven op één of meer kenmerken van je klant. Je ziet direct per geldverstrekker of het past, met reden en bron.</span></div>`;return;}
+  khResult(true,"pf");
 }
 function pfInit(){
-  const gs=[...new Set(PF.map(x=>x.g))];
-  $("#pfGroups").innerHTML=gs.map(g=>`<h4>${esc(g)}</h4><div class="chips">${PF.filter(x=>x.g===g).map(x=>`<button type="button" class="chip" data-pf="${x.id}" aria-pressed="false">${esc(x.t)}</button>`).join("")}</div>`).join("");
-  $$("#pfGroups .chip").forEach(b=>b.onclick=()=>{const id=b.dataset.pf;if(pfSel.has(id))pfSel.delete(id);else pfSel.add(id);b.setAttribute("aria-pressed",pfSel.has(id));pfRender();});
-  ["#pfLtv","#pfUnk"].forEach(i=>$(i).onchange=pfRender);
-  $("#pfReset").onclick=()=>{pfSel.clear();$$("#pfGroups .chip").forEach(b=>b.setAttribute("aria-pressed","false"));$("#pfLtv").value="";$("#pfUnk").checked=false;pfRender();};
-  try{const h=new URLSearchParams(location.hash.slice(1)).get("p");if(h)h.split(",").forEach(x=>{if(/^ltv\d+$/.test(x))$("#pfLtv").value=x.slice(3);else if(PF.some(y=>y.id===x))pfSel.add(x);});}catch(e){}
-  $$("#pfGroups .chip").forEach(b=>b.setAttribute("aria-pressed",pfSel.has(b.dataset.pf)));
-  pfRender();
+  $("#pfGroups").innerHTML=KH.map(st=>{const os=st.opts.filter(o=>o[2].length);if(!os.length)return "";
+    return `<h4>${esc(PFG[st.id]||st.q)}${st.type==="one"?` <span class="meta" style="font-weight:400">(één keuze)</span>`:""}</h4><div class="chips">${os.map(([v,l])=>`<button type="button" class="chip" data-q="${st.id}" data-v="${v}" aria-pressed="false">${esc(l)}</button>`).join("")}</div>`;}).join("");
+  $$("#pfGroups .chip").forEach(b=>b.onclick=()=>{const q=b.dataset.q,v=b.dataset.v,st=KH.find(x=>x.id===q);let a=khAns[q]||[];
+    if(a.includes(v))a=a.filter(x=>x!==v);else a=st.type==="one"?[v]:a.concat(v);khAns[q]=a;
+    pfSync();});
+  $("#pfLtv").onchange=()=>{khNum.p=+$("#pfLtv").value||0;if(khNum.p){khNum.w=khNum.h=0;}pfSync();};
+  $("#pfAge").oninput=()=>{khNum.a=parseInt($("#pfAge").value.replace(/[^\d]/g,""),10)||0;pfSync();};
+  $("#pfReset").onclick=()=>{Object.keys(khAns).forEach(k=>delete khAns[k]);khNum.w=khNum.h=khNum.a=khNum.p=0;khOnlyOk=false;khI=0;khRender();$("#khResult").innerHTML="";history.replaceState(null,"","#t=profiel");pfSync();};
+  pfSync();
 }
 
 window.addEventListener("error",e=>{try{const o=document.getElementById("askOut");if(o&&!o.innerHTML)o.innerHTML=`<div class="card hit"><span class="meta">Scriptfout: ${esc(String(e.message||""))} (${esc(String(e.lineno||""))})</span></div>`;}catch(x){}});
@@ -1605,7 +1567,7 @@ dgInit();
 khRender();
 initHome(); initMarkt();
 function route(){try{const h=new URLSearchParams(location.hash.slice(1));const gv=h.get("gv"),t=h.get("t");
-  if(gv&&L[gv]){openLender(gv);} else if(h.get("l")||h.get("v")){if(h.get("l")){selected.clear();h.get("l").split(",").forEach(x=>{if(L[x])selected.add(x);});renderChips();renderMatrix();}goTab("vergelijk");} else if(t==="keuzehulp"&&(h.get("kh")||h.get("w")||h.get("a"))){goTab("keuzehulp");khLoad(h);} else if(t){goTab(t);}}catch(e){}}
+  if(gv&&L[gv]){openLender(gv);} else if(h.get("l")||h.get("v")){if(h.get("l")){selected.clear();h.get("l").split(",").forEach(x=>{if(L[x])selected.add(x);});renderChips();renderMatrix();}goTab("vergelijk");} else if(t==="keuzehulp"&&(h.get("kh")||h.get("w")||h.get("a"))){goTab("keuzehulp");khLoad(h);} else if(t==="profiel"&&(h.get("kh")||h.get("ltv")||h.get("a"))){khLoad(h);goTab("profiel");pfSync();} else if(t){goTab(t);}}catch(e){}}
 route(); window.addEventListener("hashchange",route);
 initRates();
 if(!CORPUS_B64){$("nav button[data-tab=zoeken]").remove();$("#tab-zoeken").remove();}
