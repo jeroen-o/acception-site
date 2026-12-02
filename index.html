@@ -52,6 +52,7 @@ nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav button{background:transparent;border:0;color:#d7e2ef;padding:8px 12px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
 nav button[aria-selected="true"]{background:#fff;color:var(--navy)}
 nav button:hover:not([aria-selected="true"]){background:rgba(255,255,255,.1)}
+nav a.navlink{display:inline-block;color:#d7e2ef;padding:8px 12px;border-radius:8px;font-weight:600;text-decoration:none}nav a.navlink:hover{background:rgba(255,255,255,.1)}
 main{max-width:1400px;margin:0 auto;padding:16px}
 .notice{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:var(--ink);border-radius:6px;padding:10px 14px;font-size:13px;margin-bottom:14px}
 .notice b{color:var(--warn)}
@@ -210,7 +211,7 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
   .hwrap{padding:10px 12px;gap:8px}
   .tag{display:none}
   nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-  nav button{white-space:nowrap;padding:7px 10px;font-size:14px}
+  nav button{white-space:nowrap;padding:7px 10px;font-size:14px}nav a.navlink{white-space:nowrap;padding:7px 10px;font-size:14px}
   main{padding:12px}
   .toolbar{padding:10px}
   .toolbar>*{flex:1 1 100%}
@@ -324,7 +325,7 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
       <button role="tab" data-tab="rentes" aria-selected="false">Rentes</button>
       <button role="tab" data-tab="rentedg" aria-selected="false">Rentes per doelgroep</button>
       <button role="tab" data-tab="rentewb" aria-selected="false">Woonboot-rentes</button>
-      <button role="tab" data-tab="orv" aria-selected="false">ORV &amp; AOV</button>
+      <a class="navlink" href="/orv-aov/">ORV &amp; AOV</a>
       <button role="tab" data-tab="markt" aria-selected="false">Marktcijfers</button>
       <button role="tab" data-tab="bronnen" aria-selected="false">Bronnenlijst</button>
     </nav>
@@ -760,7 +761,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "LMQ4sKkrtswkqz3KuQ6FSw==", "i": "hmcFB97issJ8TQLE", "c": "J5wV7gv3Z+MQ2tHsJ1118+Kb", "n": 150000};
+const PWCHK={"s": "8yIWCG4gJkQGit/1ttduAw==", "i": "tuKlEfXeQW3K6l0G", "c": "O7FQYLc+TzbRvvVw+hqpG9dJ", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -926,7 +927,7 @@ function renderRateDetails(){
 
 /* ---------- home ---------- */
 const nl=(v,d=0)=>Number(v).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
-function goTab(t){const b=$(`nav button[data-tab="${t}"]`);if(b)b.click();window.scrollTo(0,0);}
+function goTab(t){if(t==="orv"){location.href="/orv-aov/";return;}const b=$(`nav button[data-tab="${t}"]`);if(b)b.click();window.scrollTo(0,0);}
 function openLender(slug){goTab("verstrekkers");showProfile(slug);}
 const SYN={
  pgb:["pgb","persoonsgebonden budget","persoonsgebonden","zorgbudget","pgb inkomen","pgb-inkomen","zorgverlener pgb"],
@@ -1082,7 +1083,7 @@ function hl(txt,rest){let h=esc(txt);qterms(rest).forEach(w=>{h=h.replace(new Re
 const ROUTES=[
  {w:["rente","rentes","hypotheekrente","laagste rente","actuele rente","rentestand","rentetabel","rentelijst"],tab:"rentes",txt:"Actuele rentes per rentevaste periode en risicoklasse"},
  {w:["woonboot rente","woonbootrente","rente woonboot","woonboot rentes"],tab:"rentewb",txt:"Woonboot-rentes"},
- {w:["orv","orv","overlijdensrisicoverzekering","arbeidsongeschiktheidsverzekering","woonlastenverzekering"],href:"/orv-aov/",tab:"orv",txt:"ORV & AOV vergelijken"},
+ {w:["orv","orv","overlijdensrisicoverzekering","arbeidsongeschiktheidsverzekering","woonlastenverzekering"],href:"/orv-aov/",txt:"ORV & AOV vergelijken"},
  {w:["leidraad","afm leidraad","leidraad hypotheekadvisering"],href:"/leidraad/",txt:"AFM Leidraad Hypotheekadvisering"},
  {w:["starter","starters","koopstart","eerste woning","eerste huis"],href:"/starters/",txt:"Starters: voorwaarden per geldverstrekker"},
  {w:["doorstromer","doorstromers","volgende woning"],href:"/doorstromers/",txt:"Doorstromers: voorwaarden per geldverstrekker"},
@@ -1401,7 +1402,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="272a10f49f60";
+const BUILDVER="4eae879a9e7b";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
