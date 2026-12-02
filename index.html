@@ -234,6 +234,20 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
 .pf-sum{margin-top:4px}.pf-sumrow{display:flex;flex-wrap:wrap;gap:6px}
 .pf-chip{font-size:13px;padding:5px 10px;border-radius:6px;background:#eef3f8;border:1px solid var(--line)}.pf-chip.pf-n{background:var(--orange-soft);border-color:var(--accent-ink)}
 .pf-note{margin-top:6px;font-size:13px;background:var(--warn-soft);border-left:4px solid var(--orange);padding:6px 10px;border-radius:4px}
+
+.kh-sortm{display:none;align-items:center;gap:6px;font-weight:600;font-size:13.5px}.kh-sortm select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;max-width:60vw}
+@media (max-width:700px){
+ .kh-nav{flex-wrap:wrap}.kh-nav>span{display:none}.kh-nav .btn{flex:1 1 40%;padding:10px}.kh-nav .btn.primary{flex:1 1 100%;order:-1}
+ .kh-sortm{display:flex}
+ .kh-tab thead{display:none}
+ .kh-tab,.kh-tab tbody,.kh-tab tr,.kh-tab td{display:block;width:auto}
+ .kh-tab tr{border-bottom:3px solid var(--line);padding:10px 0}
+ .kh-tab td{border:0;padding:3px 12px;white-space:normal!important;min-width:0!important}
+ .kh-tab td:first-child{display:none}
+ .kh-tab td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+ .kh-tab td.khscore::before{display:inline;margin-right:6px}
+ .kh-why{max-width:none}
+}
 #dgTable th.dgs{cursor:pointer;user-select:none;white-space:nowrap}#dgTable th.dgs:hover{background:var(--orange-soft)}
 .kh-tab th.khs{cursor:pointer;user-select:none;white-space:nowrap}.kh-tab th.khs:hover{background:var(--orange-soft)}.khar{color:#f28c00;font-weight:900}
 .kh-i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:italic 700 12px Georgia,serif;cursor:pointer;padding:0;vertical-align:1px;margin-left:4px}
@@ -840,7 +854,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Z+XpgKJezwmPOTPkhgCPOg==", "i": "+6yHoxuwab7VTaVp", "c": "IKpJcy9DeYK0lJUMZJOm6Yq9", "n": 150000};
+const PWCHK={"s": "VD+jwU18eywCaV69GUaSyQ==", "i": "QDsnqhuhuNvCrQ2C", "c": "oYV3HXgnPpESJkFAigV0qGj6", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1448,6 +1462,7 @@ function khResult(quiet,P){P=P||"kh";const RS="#"+P+"Result";
   <div class="card hit"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b>${fit.length} van ${all.length} geldverstrekkers zonder ✕</b><span class="meta">op ${cols.length} punt${cols.length===1?"":"en"}: ${esc(ans.join(" · "))}</span></div>
   <div class="meta" style="margin-top:6px">${Object.entries(STL).map(([k,[i,t]])=>`<span class="st ${k}">${i}</span>${t}`).join(" &nbsp; ")}</div>
   <div class="kh-acts"><label class="kh-tg"><input type="checkbox" id="${P}Only" ${khOnlyOk?"checked":""}> Toon alleen geldverstrekkers zonder ✕</label><span style="flex:1"></span>
+  <label class="kh-sortm">Sorteer <select id="${P}SortM"><option value="score" ${khSortCol==="score"?"selected":""}>Score</option><option value="name" ${khSortCol==="name"?"selected":""}>Naam</option>${cols.map((c,i)=>`<option value="${i}" ${khSortCol===i?"selected":""}>${esc(c.label)}</option>`).join("")}</select></label>
   <button class="btn small" id="${P}Link">Kopieer link</button><button class="btn small" id="${P}Print">Afdrukken / PDF</button><button class="btn small" id="${P}Open">Open in vergelijking</button><button class="btn small" id="${P}Swap">${P==="pf"?"Open in keuzehulp":"Open als klantprofiel"}</button><button class="btn small" id="${P}Restart">Opnieuw</button></div></div>
   <div class="card kh-infobox" id="${P}InfoBox" hidden><b>Hoe werkt de score?</b>
   <p>Per geldverstrekker tellen we hoe de gekozen punten uitvallen: <span class="st ok">✓</span> past volgens de bron, <span class="st no">✕</span> niet mogelijk volgens de bron, <span class="st q">?</span> kan onder voorwaarden (lees de bron) en <span class="st na">–</span> de bron zegt er niets over. Ingevulde bedragen tellen mee als extra punten (maximale LTV, leeftijd).</p>
@@ -1455,12 +1470,13 @@ function khResult(quiet,P){P=P||"kh";const RS="#"+P+"Result";
   <p>Klik op een kolomkop om te sorteren: op naam, op score, of op één gekozen punt (eerst ✓, dan ?, –, ✕). Nogmaals klikken draait de volgorde om. Klik op een cel voor de letterlijke bronpassage.</p></div>
   <div class="card" style="margin-top:10px;overflow:auto"><table class="docs rtable kh-tab"><thead><tr><th>#</th><th class="khs" data-c="name" title="Sorteer op naam">Geldverstrekker<span class="khar">${khSortCol==="name"?(khSortDir===1?" ▲":" ▼"):""}</span></th><th class="khs" data-c="score" title="Sorteer op score">Score<span class="khar">${khSortCol==="score"?(khSortDir===1?" ▲":" ▼"):""}</span> <button type="button" class="kh-i" id="${P}Info" aria-label="Uitleg score" aria-expanded="false">i</button></th>${cols.map((c,i)=>`<th class="khs" data-c="${i}" title="Sorteer op dit punt: eerst ✓, dan ?, –, ✕">${esc(c.label)}<span class="khar">${khSortCol===i?(khSortDir===1?" ▲":" ▼"):""}</span></th>`).join("")}</tr></thead><tbody>`+
   (ls.length?ls.map((x,i)=>{const why=x.cs.map((c,j)=>c.s==="no"?`${cols[j].label}: ${c.r||"niet mogelijk"}`:"").filter(Boolean);
-    return `<tr class="${x.no?"kh-x":""}"><td>${i+1}</td><td><b>${esc(x.l.lender)}</b>${x.chk?` <span class="khchk" title="Status beoordeeld op basis van de bron">gecontroleerd</span>`:""}${x.l.portal?.url?`<div><a class="plink" href="${esc(x.l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}${why.length?`<div class="kh-why">✕ ${esc(why.join(" · "))}</div>`:""}</td><td class="khscore"><span class="st ok">${x.ok}</span><span class="st no">${x.no}</span><span class="st q">${x.q}</span><span class="st na">${x.na}</span></td>`+
-    x.cs.map(c=>c.k?`<td data-s="${x.l.slug}" data-k="${c.k}" class="kh-c"><span class="st ${c.s}">${STL[c.s][0]}</span>${esc(c.r||"")}<span class="more" aria-hidden="true">▸</span></td>`:`<td class="kh-c"><span class="st ${c.s}">${STL[c.s][0]}</span>${esc(c.r||"")}</td>`).join("")+`</tr>`;}).join("")
+    return `<tr class="${x.no?"kh-x":""}"><td>${i+1}</td><td><b>${esc(x.l.lender)}</b>${x.chk?` <span class="khchk" title="Status beoordeeld op basis van de bron">gecontroleerd</span>`:""}${x.l.portal?.url?`<div><a class="plink" href="${esc(x.l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}${why.length?`<div class="kh-why">✕ ${esc(why.join(" · "))}</div>`:""}</td><td class="khscore" data-l="Score"><span class="st ok">${x.ok}</span><span class="st no">${x.no}</span><span class="st q">${x.q}</span><span class="st na">${x.na}</span></td>`+
+    x.cs.map((c,j)=>c.k?`<td data-s="${x.l.slug}" data-k="${c.k}" class="kh-c" data-l="${esc(cols[j].label)}"><span class="st ${c.s}">${STL[c.s][0]}</span>${esc(c.r||"")}<span class="more" aria-hidden="true">▸</span></td>`:`<td class="kh-c" data-l="${esc(cols[j].label)}"><span class="st ${c.s}">${STL[c.s][0]}</span>${esc(c.r||"")}</td>`).join("")+`</tr>`;}).join("")
    :`<tr><td colspan="${cols.length+3}">Geen geldverstrekker zonder ✕. Zet het filter uit om alle uitkomsten te zien.</td></tr>`)+`</tbody></table></div>`;
   $(RS).innerHTML=h;
   $$(RS+" td[data-k]").forEach(td=>td.onclick=()=>showCell(td.dataset.s,td.dataset.k));
   $("#"+P+"Only").onchange=e=>{khOnlyOk=e.target.checked;khResult(true,P);history.replaceState(null,"",khHash(P));};
+  $("#"+P+"SortM").onchange=e=>{const v=e.target.value;khSortCol=/^\d+$/.test(v)?+v:v;khSortDir=1;khResult(true,P);};
   $$(RS+" th.khs").forEach(th=>th.onclick=e=>{if(e.target.closest(".kh-i"))return;const c=th.dataset.c,v=/^\d+$/.test(c)?+c:c;if(khSortCol===v)khSortDir=-khSortDir;else{khSortCol=v;khSortDir=1;}khResult(true,P);});
   {const b=$("#"+P+"Info"),box=$("#"+P+"InfoBox");b.onclick=e=>{e.stopPropagation();khInfoOpen=!khInfoOpen;box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);if(khInfoOpen)box.scrollIntoView({block:"nearest"});};box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);}
   $("#"+P+"Restart").onclick=()=>{Object.keys(khAns).forEach(k=>delete khAns[k]);khNum.w=khNum.h=khNum.a=khNum.p=0;khOnlyOk=false;khI=0;khRender();$("#khResult").innerHTML="";if(P==="pf"){$("#pfForm").reset();pfAges={a:0,b:0};history.replaceState(null,"","#t=profiel");pfSync();}else{history.replaceState(null,"","#t=keuzehulp");khTop();}};
@@ -1587,7 +1603,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="7c86cd6bd9a2";
+const BUILDVER="7abf317836e5";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
