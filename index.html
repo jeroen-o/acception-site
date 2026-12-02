@@ -526,6 +526,7 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
       <div class="pf-row">
         <fieldset class="pf-box"><legend>Persoonlijke en financiële situatie</legend>
           <label>Situatie<select name="sit"><option value="">– kies –</option><option value="starter">Starter (eerste woning)</option><option value="door">Doorstromer (heeft al een woning)</option><option value="scheiding">Echtscheiding / partner uitkopen</option><option value="senior">Senior (overwaarde of verhuizen)</option></select></label>
+          <a class="pf-pw" href="https://www.draagplicht.nl/fiscaal-paspoort-3-77" target="_blank" rel="noopener">Fiscaal Paspoort op draagplicht.nl ↗</a><div class="meta" style="font-size:12px;margin:-4px 0 8px">Stappenplan (Wet IB 2001): eigenwoningreserve, overgangsrecht, aflossingsstand en draagplicht bij samen kopen.</div>
           <div class="pf-checks"><label><input type="checkbox" name="bkr"> BKR-registratie</label><label><input type="checkbox" name="studie"> Studieschuld</label><label><input type="checkbox" name="lease"> Private lease</label><label><input type="checkbox" name="ouders"> Schenking, lening of borg van ouders</label><label><input type="checkbox" name="starterslening"> Starterslening</label></div>
         </fieldset>
         <fieldset class="pf-box"><legend>Woning</legend>
@@ -856,7 +857,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "1rssUdANhlSv/kjpky/+8w==", "i": "7i7bE4/fQU+GXDGY", "c": "MlntO+zmad8PsmrEqXiR+wAk", "n": 150000};
+const PWCHK={"s": "4YlNPmIK6VRd0mNFEdpaxQ==", "i": "HmSFeo0Ddhaf9XXE", "c": "TneJ9UMNNz58Xe9Q7U6KY2JT", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1202,6 +1203,7 @@ const ROUTES=[
  {w:["verduurzaming","verduurzamen","energiebesparende maatregelen","energiebesparing","106%","groene hypotheek"],href:"/verduurzaming/",txt:"Verduurzaming: per geldverstrekker"},
  {w:["bouwdepot","bouwdepots","verbouwingsdepot","verduurzamingsdepot"],href:"/bouwdepot/",txt:"Bouwdepot: per geldverstrekker"},
  {w:["losse overbrugging","losse overbruggingshypotheek","losse overbruggingslening","losse overbruggingskrediet","zelfstandige overbrugging","zelfstandige overbruggingshypotheek","aparte overbrugging","overbrugging zonder hypotheek","overbrugging bij andere bank","overbrugging andere geldverstrekker"],href:"/overbrugging/jens/",txt:"Losse (zelfstandige) overbruggingshypotheek: kan bij Jens Hypotheken",extra:` · <a href="/overbrugging/#losse">Uitleg op de overbruggingspagina →</a>`},
+ {w:["draagplicht","draagplichtovereenkomst","fiscaal paspoort","eigenwoningreserve","eigen woning reserve","overgangsrecht","bijleenregeling","vergoedingsrecht","aflossingsstand","eigenwoningschuld"],href:"https://www.draagplicht.nl/fiscaal-paspoort-3-77",txt:"Fiscaal Paspoort (draagplicht.nl): stappenplan eigenwoningreserve, overgangsrecht, aflossingsstand en draagplicht",extra:` <span class="meta">– externe tool, opent op draagplicht.nl</span>`},
  {w:["brondata","procesversneller","stukken vervallen","welke stukken vervallen","stukkenoverzicht"],href:"/brondata/",txt:"Brondata: welke stukken vervallen per geldverstrekker (Procesversneller)"},
  {w:["overbrugging","overbruggingskrediet","overbruggingslening","overbruggingshypotheek"],href:"/overbrugging/",txt:"Overbruggingskrediet: per geldverstrekker"},
  {w:["hulp van ouders", "ouders helpen", "schenking", "leen schenk", "leenschenk", "familiehypotheek", "familiebank"],href:"/hulp-van-ouders/",txt:"Hulp van ouders: per geldverstrekker"},
@@ -1229,7 +1231,7 @@ const ROUTES=[
  {w:["klantprofiel","profiel","welke bank past","welke geldverstrekker past","past bij mijn klant"],tab:"profiel",txt:"Klantprofiel: geldverstrekkers die op alle punten passen"},
 ];
 function routeHTML(n){return ROUTES.filter(r=>r.w.some(w=>n.includes(" "+norm(w).trim()+" "))).map(r=>`<div class="card hit"><b>${esc(r.txt)}</b> `+
-  (r.href?`<a href="${r.href}">Open de pagina →</a>`:"")+(r.href&&r.tab?" · ":"")+(r.tab?`<a href="#t=${r.tab}" data-tabgo="${r.tab}">Open het tabblad →</a>`:"")+(r.extra||"")+`</div>`).join("");}
+  (r.href?`<a href="${r.href}"${/^https?:/.test(r.href)?` target="_blank" rel="noopener"`:""}>${/^https?:/.test(r.href)?"Open ↗":"Open de pagina →"}</a>`:"")+(r.href&&r.tab?" · ":"")+(r.tab?`<a href="#t=${r.tab}" data-tabgo="${r.tab}">Open het tabblad →</a>`:"")+(r.extra||"")+`</div>`).join("");}
 function ask(ev,opts){try{return askInner(ev,opts);}catch(err){const o=document.getElementById("askOut");
   if(o)o.innerHTML=`<div class="card hit"><b>Er ging iets mis bij het zoeken.</b> <span class="meta">${esc(String(err&&err.message||err))} – ververs de pagina en probeer het opnieuw. Werkt het dan nog niet, stuur ons deze melding.</span></div>`;
   try{o.scrollIntoView({block:"start"});}catch(e){}}}
@@ -1609,7 +1611,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="28c1f533fc12";
+const BUILDVER="be1bfe1c278b";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
@@ -1647,6 +1649,7 @@ function pfSummary(D){const out=[],ink={vast:"vast contract",flex:"tijdelijk / f
   if(D.partner&&D.b_ink&&["uitkering","geen"].includes(D.b_ink)||["uitkering","geen"].includes(D.a_ink))notes.push("Inkomen uit een uitkering of geen inkomen: geen aparte voorwaarde in de keuzehulp – lees ‘Overig inkomen’ bij de geldverstrekker.");
   if(["appartement","bedrijf","monument"].includes(D.type))notes.push({appartement:"Appartement: let op eisen aan de VvE (bijv. actieve VvE, onderhoudsplan) – zie ‘Soorten onderpand’ bij de geldverstrekker.",bedrijf:"Woning met winkel- of bedrijfsruimte: veel geldverstrekkers stellen eisen aan het woongedeelte – zie ‘Soorten onderpand’ bij de geldverstrekker.",monument:"Monument: soms aanvullende eisen aan taxatie of bouwkundige keuring – zie ‘Soorten onderpand’ en ‘Taxatie’ bij de geldverstrekker."}[D.type]);
   if(D.label&&/^A/.test(D.label))notes.push(`Energielabel ${D.label}: sommige geldverstrekkers geven energielabelkorting of een hogere maximale financiering – zie Rentes en ‘Maximale financiering’.`);
+  if(D.partner||D.sit==="door"||D.sit==="scheiding")notes.push("Samen kopen, doorstromen of scheiden: leg de fiscale positie vast (eigenwoningreserve, overgangsrecht, aflossingsstand, draagplicht) – bijvoorbeeld met het Fiscaal Paspoort op draagplicht.nl.");
   if(D.sit==="starter"&&!D.nhg)notes.push("Starter zonder NHG gekozen: veel geldverstrekkers hebben met NHG een hogere maximale financiering of een starterslening alleen met NHG.");
   const n=khSel().length;
   $("#pfSum").innerHTML=(out.length||n?`<div class="pf-sumrow">${out.join("")}<span class="pf-chip pf-n"><b>${n}</b> voorwaarde${n===1?"":"n"} afgeleid uit het profiel</span></div>`:"")+notes.map(t=>`<div class="pf-note">${esc(t)}</div>`).join("");}
