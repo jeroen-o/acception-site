@@ -254,6 +254,7 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
 .kh-i[aria-expanded="true"]{background:var(--navy);color:#fff}
 .kh-infobox{margin-top:10px;padding:12px 16px;border-left:4px solid var(--orange);font-size:13.5px}.kh-infobox p{margin:6px 0 0}
 
+.sup ol,.sup ul{margin:6px 0 4px 20px;padding:0}.sup li{margin:3px 0}
 .st{display:inline-block;min-width:20px;text-align:center;font-weight:800;border-radius:4px;padding:0 4px;margin-right:4px}
 .st.ok{color:var(--ok);background:var(--ok-soft)}
 .st.no{color:var(--bad);background:var(--bad-soft)}
@@ -857,7 +858,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "rlTctaCtHwGXwvUul6x6TQ==", "i": "MasiCSKeRxs1ct2J", "c": "ZjVuMbsOSz3vedpDkmgkoujV", "n": 150000};
+const PWCHK={"s": "yideUqHYxF3Pb+FCGXrHPg==", "i": "qn7JRhitDPtXhMG3", "c": "a46Zw4L++7ZqjbYf3IDbac6H", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1093,14 +1094,14 @@ const SYN_ADD={
  tweede_woning:["2e woning","2e huis","tweede huis","vakantiehuis","verhuurhypotheek","beleggingspand","buy to let","btl","airbnb"],
  boetevrij_aflossen:["boete","boeterente","vervroegd aflossen","aflossingsboete"],
  renteverlenging:["rente verlengen","renteherziening","einde rentevast"],
- borgtocht_ouders:["borgstelling","leen schenk","leenschenk","familiehypotheek","kinderen helpen","ouders helpen"],
- onderpand_types:["woonwagen","tiny house","tiny houses","chalet","stacaravan","rijksmonument","gemeentelijk monument","vve","bedrijfswoning","woon werkpand","agrarisch"],
+ borgtocht_ouders:["borgstelling","leen schenk","leenschenk","familiehypotheek","kinderen helpen","ouders helpen","lening ouders","lening van ouders","lenen van ouders","onderhandse lening","familielening"],
+ onderpand_types:["woonwagen","tiny house","tiny houses","chalet","stacaravan","rijksmonument","gemeentelijk monument","vve","bedrijfswoning","woon werkpand","agrarisch","koopgarant","koopstart","koopconstructie","koopconstructies","maatschappelijk gebonden eigendom"],
  oversluiten:["echtscheiding","gescheiden","scheiding","ex partner","partner uitkopen","overwaarde"],
  nhg:["kostengrens","nhg grens"],
  verzekeringen:["overlijdensrisicoverzekering","opstalverzekering"],
- inkomen_overig:["kinderalimentatie","inkomen uit buitenland","buitenlands","wia","wao","bijstand","lijfrente","vermogen"],
+ inkomen_overig:["kinderalimentatie","inkomen uit buitenland","buitenlands","wia","wao","bijstand","lijfrente","vermogen","werken in duitsland","werken in belgie","werken in het buitenland","grensarbeider","grenswerker","buitenlandse werkgever","duitsland","belgie"],
  bkr:["bkr registratie","kredietregistratie","negatieve registratie","achterstandscode","doorlopend krediet","persoonlijke lening"],
- rentemiddeling:["rentemiddelen","rente middelen"],
+ rentemiddeling:["rentemiddelen","rente middelen","rentemiddeling"],
  ort:["ort toeslag"],
  leeftijd_looptijd:["senioren","gepensioneerd","gepensioneerde"],
  nationaliteit:["kennismigrant","30% regeling"],
@@ -1208,11 +1209,11 @@ const ROUTES=[
  {w:["offerte geldigheid","geldigheid offerte","offertegeldigheid","offerte geldig","hoe lang is de offerte geldig","renteaanbod geldig","offerte verlengen","verlenging offerte"],href:"/offerte-geldigheid/",txt:"Offerte geldigheid: per geldverstrekker"},
  {w:["brondata","procesversneller","stukken vervallen","welke stukken vervallen","stukkenoverzicht"],href:"/brondata/",txt:"Brondata: welke stukken vervallen per geldverstrekker (Procesversneller)"},
  {w:["overbrugging","overbruggingskrediet","overbruggingslening","overbruggingshypotheek"],href:"/overbrugging/",txt:"Overbruggingskrediet: per geldverstrekker"},
- {w:["hulp van ouders", "ouders helpen", "schenking", "leen schenk", "leenschenk", "familiehypotheek", "familiebank"],href:"/hulp-van-ouders/",txt:"Hulp van ouders: per geldverstrekker"},
+ {w:["hulp van ouders", "ouders helpen", "schenking", "leen schenk", "leenschenk", "familiehypotheek", "familiebank", "lening ouders", "lening van ouders", "lenen van ouders", "onderhandse lening", "familielening"],href:"/hulp-van-ouders/",txt:"Hulp van ouders: per geldverstrekker"},
  {w:["flexibel inkomen", "tijdelijk contract", "flexwerker", "flexwerk", "oproepkracht", "uitzendkracht", "perspectiefverklaring", "arbeidsmarktscan"],href:"/flexibel-inkomen/",txt:"Flexibel inkomen: per geldverstrekker"},
  {w:["variabel inkomen", "onregelmatig inkomen", "overwerk", "onregelmatigheidstoeslag", "dertiende maand", "13e maand", "provisie"],href:"/variabel-inkomen/",txt:"Variabel inkomen: per geldverstrekker"},
  {w:["expat", "expats", "verblijfsvergunning", "nationaliteit", "kennismigrant", "buitenlandse nationaliteit"],href:"/expats/",txt:"Expats en nationaliteit: per geldverstrekker"},
- {w:["boetevrij aflossen", "boetevrij", "extra aflossen", "boeterente", "rentemiddeling"],href:"/boetevrij-aflossen/",txt:"Boetevrij aflossen: per geldverstrekker"},
+ {w:["boetevrij aflossen", "boetevrij", "extra aflossen", "boeterente"],href:"/boetevrij-aflossen/",txt:"Boetevrij aflossen: per geldverstrekker"},
  {w:["taxatie", "desktoptaxatie", "taxatierapport", "calcasa", "modeltaxatie"],href:"/taxatie/",txt:"Taxatie: per geldverstrekker"},
  {w:["fundering", "funderingsrisico", "funderingsherstel", "houten palen", "bouwkundige keuring"],href:"/fundering/",txt:"Fundering: per geldverstrekker"},
  {w:["pensioen als inkomen", "pensioeninkomen", "partneralimentatie", "alimentatie als inkomen"],href:"/pensioen-en-alimentatie/",txt:"Pensioen en alimentatie: per geldverstrekker"},
@@ -1223,6 +1224,7 @@ const ROUTES=[
  {w:["30% regeling","30%-regeling","30 procent regeling","dertig procent","30% ruling"],href:"/30-procentregeling/",txt:"30%-regeling (expats): per geldverstrekker"},
  {w:["woonboot","woonboten","woonark","woonarken","woonschip"],href:"/woonboten/",tab:"rentewb",txt:"Woonboten: wie financiert wel en niet · woonboot-rentes"},
  {w:["marktcijfers","hdn","marktaandeel"],tab:"markt",txt:"HDN-marktcijfers"},
+ {w:["nhg grens","nhg-grens","kostengrens","nhg kostengrens","kostengrens nhg","grens nhg","nhg maximum","maximale nhg","nhg bedrag"],href:"/nhg/",txt:"NHG Voorwaarden & Normen: kostengrens en normen (en wijzigingen 2027)"},
  {w:["nhg 2027","nhg-grens 2027","nhg grens 2027","nieuwe nhg","voorwaarden en normen 2027","v&n 2027"],href:"/nhg-2027/",txt:"NHG Voorwaarden & Normen 2027 – wijzigingen"},
  {w:["pgb","persoonsgebonden budget","pgb inkomen"],href:"/pgb-inkomen/",txt:"Pagina PGB-inkomen"},
  {w:["bkr","eva","vis","cki","codering","coderingen","bkr codering","bkr coderingen","bijzonderheidscode","bijzonderheidscodering","kredietregistratie","herstelcode","a codering","a1","a2","a3","a4","a5","code 1","code 2","code 3","code 4","code 5","code a","code h","bkr code","bkr codes","mijn kredietregistratie","verificatie identificatie systeem","externe verwijzings applicatie"],href:"/bkr/",txt:"BKR-coderingen, termijnen, EVA en VIS",extra:`<div class="meta" style="margin-top:6px"><b>A</b> achterstand · <b>H</b> herstel · <b>1</b> aflossingsregeling · <b>2</b> opeising · <b>3</b> afboeking ≥ € 250 · <b>4</b> onbereikbaar · <b>5</b> preventieve betaalregeling hypotheek · combinaties mogelijk · verwijdering meestal 5 jaar na einddatum of herstel (Algemeen Reglement CKI 20-11-2026, art. 12–14). EVA = fraudepreventiesysteem NVB/VFN; VIS = controle identiteitsbewijs.</div>`},
@@ -1235,14 +1237,34 @@ const ROUTES=[
 {const M=DATA.offmax,r=ROUTES.find(x=>x.href==="/offerte-geldigheid/");
  if(M&&r){const ls=Object.entries(M.lijst).filter(([s])=>L[s]).sort((a,b)=>((b[1].bb||0)-(a[1].bb||0))||((b[1].nb||0)-(a[1].nb||0)));
   r.extra=`<ol style="margin:8px 0 0 18px;padding:0">${ls.slice(0,6).map(([s,v])=>`<li><b>${esc(L[s].lender)}</b>: ${v.bb!=null?v.bb+" mnd bestaande bouw":""}${v.nb!=null?", "+v.nb+" mnd nieuwbouw":""} <span class="meta">– ${esc(v.r)}</span> <a href="/offerte-geldigheid/${s}/">bron ▸</a></li>`).join("")}</ol><div class="meta" style="margin-top:4px">Afgeleid uit ‘Geldigheid offerte’; begrippen verschillen per geldverstrekker. Controleer de bron.</div>`;}}
-function routeHTML(n){return ROUTES.filter(r=>r.w.some(w=>n.includes(" "+norm(w).trim()+" "))).map(r=>`<div class="card hit"><b>${esc(r.txt)}</b> `+
+/* superlatieven: direct antwoord met top 5 (rente, maximale financiering) */
+/* criterium → antwoordoptie van de keuzehulp (alleen als precies één optie op dit criterium steunt) */
+let C2O=null;function khOptFor(k,qn){if(k==="tweede_woning")return / (verhuur|verhuren|belegg|buy to let|btl|box ?3) /.test(qn||"")?"verhuur":"tweede";if(!C2O){C2O={};const cnt={};KH.forEach(st=>st.opts.forEach(o=>o[2].forEach(c=>{cnt[c]=(cnt[c]||0)+1;C2O[c]=o[0];})));Object.keys(cnt).forEach(c=>{if(cnt[c]>1||c==="doelgroep")delete C2O[c];});}return C2O[k]||null;}
+function supHTML(q){const n=" "+norm(q)+" ";if(!/ (laagste|goedkoopste|scherpste|beste|hoogste|meeste|maximale|max) /.test(n))return "";
+  let h="";
+  if(/ rente| tarief/.test(n)&&/ (laagste|goedkoopste|scherpste|beste) /.test(n)){
+    const ym=n.match(/ (\d{1,2}) ?jaar/),years=/ variabel/.test(n)?0:ym?+ym[1]:10;
+    const lm=n.match(/ (\d{2,3}) ?(%|procent)/),ltv=/ nhg /.test(n)?"NHG":lm?lm[1]:"NHG",av=/aflossingsvrij/.test(n);
+    const best=[];RATES.forEach(r=>{let b=null;(r.tables||[]).forEach(t=>{const txt=t.product+" "+(t.variant||"")+" "+r.lender;if(t.niche||NICHE.test(txt)||/verduurzam|groen|energiebespaar|duurzaamheids/i.test(txt))return;if(av!==isAV(t))return;
+      const x=dgLookup(t,years,ltv,false);if(x&&(!b||x.rate<b.rate))b={...x,t};});if(b)best.push({r,...b});});
+    best.sort((a,b)=>a.rate-b.rate||a.r.lender.localeCompare(b.r.lender));
+    if(best.length)h+=`<div class="card hit sup"><b>Laagste rente ${years?years+" jaar vast":"variabel"} · ${ltv==="NHG"?"met NHG":"t/m "+ltv+"% marktwaarde"} · ${av?"aflossingsvrij":"annuïtair/lineair"}</b>${ltv==="NHG"&&!/ nhg /.test(n)?` <span class="meta">(geen risicoklasse genoemd: NHG getoond; noem bv. ‘90%’ voor een andere klasse)</span>`:""}
+      <ol>${best.slice(0,5).map(x=>`<li><b>${esc(x.r.lender)}</b> ${pct(x.rate)} <span class="meta">· ${esc(x.t.product)}${x.col?" · "+esc(x.col):""}${x.t.ingangsdatum?" · geldig vanaf "+esc(fdate(x.t.ingangsdatum)):""}</span></li>`).join("")}</ol>
+      <div class="meta">Standaardproducten (zonder verduurzamings- of groene leningdelen); basisrentes zoals in de bron, zonder voorwaardelijke kortingen tenzij vermeld; indicatief, alleen de offerte is bindend. <a href="#t=rentes" data-tabgo="rentes">Alle rentes ▸</a></div></div>`;}
+  if(/ (financiering|ltv|lenen|financieren|hypotheek) /.test(n)&&/ (hoogste|meeste|maximale|max) /.test(n)&&!/ rente/.test(n)){
+    const ls=LENDERS.filter(l=>!l.reference&&KHD[l.slug]&&KHD[l.slug].max_ltv).map(l=>({l,v:KHD[l.slug].max_ltv,z:KHD[l.slug].max_ltv_zonder_nhg,r:KHD[l.slug].max_ltv_r}));
+    if(ls.length){const g={};ls.forEach(x=>(g[x.v]=g[x.v]||[]).push(x));const vs=Object.keys(g).map(Number).sort((a,b)=>b-a);
+      h+=`<div class="card hit sup"><b>Maximale financiering (standaard, % van de marktwaarde)</b><ul>${vs.map(v=>`<li><b>${v}%</b>: ${g[v].sort((a,b)=>a.l.lender.localeCompare(b.l.lender)).map(x=>`<a href="/${x.l.slug}/" data-open="${x.l.slug}">${esc(x.l.lender)}</a>${x.z?` <span class="meta">(zonder NHG ${x.z}%)</span>`:""}`).join(", ")}</li>`).join("")}</ul>
+      <div class="meta">Standaardmaximum voor een eigen woning; met energiebesparende voorzieningen (EBV/EBB) is vaak meer mogelijk – zie de voorwaarde ‘Maximale financiering’ hieronder.</div></div>`;}}
+  return h;}
+function routeHTML(n){const RSKIP=/meeneem|verhuis|middel|bedenktijd|dagrente|offerterente|rente meenemen|renteverleng|renteherzien|einde rentevast/.test(n);return ROUTES.filter(r=>!(RSKIP&&r.tab==="rentes"&&!/rentes|rentetabel|rentelijst|laagste|actuele rente/.test(n))&&r.w.some(w=>n.includes(" "+norm(w).trim()+" "))).map(r=>`<div class="card hit"><b>${esc(r.txt)}</b> `+
   (r.href?`<a href="${r.href}"${/^https?:/.test(r.href)?` target="_blank" rel="noopener"`:""}>${/^https?:/.test(r.href)?"Open ↗":"Open de pagina →"}</a>`:"")+(r.href&&r.tab?" · ":"")+(r.tab?`<a href="#t=${r.tab}" data-tabgo="${r.tab}">Open het tabblad →</a>`:"")+(r.extra||"")+`</div>`).join("");}
 function ask(ev,opts){try{return askInner(ev,opts);}catch(err){const o=document.getElementById("askOut");
   if(o)o.innerHTML=`<div class="card hit"><b>Er ging iets mis bij het zoeken.</b> <span class="meta">${esc(String(err&&err.message||err))} – ververs de pagina en probeer het opnieuw. Werkt het dan nog niet, stuur ons deze melding.</span></div>`;
   try{o.scrollIntoView({block:"start"});}catch(e){}}}
 function askInner(ev,opts){opts=opts||{};
   const q=$("#askQ").value.trim(); if(!q){$("#askOut").innerHTML="";return;}
-  const {lenders,crit,rest}=askParse(q); let rh=routeHTML(norm(q));
+  const {lenders,crit,rest}=askParse(q); let rh=supHTML(q)+routeHTML(norm(q));
   for(const [ck,tp,nm] of [["offerte_geldigheid","offerte-geldigheid","Offerte geldigheid"],["brondata","brondata","Brondata"],["erfpacht","erfpacht","Erfpacht"],["studieschuld","studieschuld","Studieschuld"],["bkr","bkr","BKR"],["inkomen_ondernemer","ondernemers","Ondernemers"],["ivo","ondernemers","Ondernemers"],["starterslening","starters","Starters"],["woonboot","woonboten","Woonboten"],["pgb","pgb-inkomen","PGB-inkomen"],["kangoeroe","kangoeroewoning","Kangoeroewoning"],["gastouder","gastouder","Gastouder"],["dertig","30-procentregeling","30%-regeling"],["tijdverhuur","tijdelijke-verhuur","Tijdelijke verhuur"],["overbrugging","overbrugging","Overbrugging"],["bouwdepot_looptijd","bouwdepot","Bouwdepot"],["bouwdepot_rente","bouwdepot","Bouwdepot"],["bouwdepot","bouwdepot","Bouwdepot"],["verduurzaming","verduurzaming","Verduurzaming"],["oversluiten","oversluiten","Oversluiten"],["borgtocht_ouders","hulp-van-ouders","Hulp van ouders"],["inkomen_loondienst","flexibel-inkomen","Flexibel inkomen"],["ibl","flexibel-inkomen","Flexibel inkomen"],["perspectiefverklaring","flexibel-inkomen","Flexibel inkomen"],["arbeidsmarktscan","flexibel-inkomen","Flexibel inkomen"],["onregelmatig_inkomen","variabel-inkomen","Variabel inkomen"],["overwerk","variabel-inkomen","Variabel inkomen"],["ort","variabel-inkomen","Variabel inkomen"],["dertiende_maand","variabel-inkomen","Variabel inkomen"],["provisie_inkomen","variabel-inkomen","Variabel inkomen"],["nationaliteit","expats","Expats en nationaliteit"],["boetevrij_aflossen","boetevrij-aflossen","Boetevrij aflossen"],["rentemiddeling","boetevrij-aflossen","Boetevrij aflossen"],["rente_auto_verlaging","boetevrij-aflossen","Boetevrij aflossen"],["rente_extra_aflossing","boetevrij-aflossen","Boetevrij aflossen"],["taxatie","taxatie","Taxatie"],["desktoptaxatie","taxatie","Taxatie"],["fundering","fundering","Fundering"],["bouwkundig","fundering","Fundering"],["pensioen_inkomen","pensioen-en-alimentatie","Pensioen en alimentatie"],["partneralimentatie","pensioen-en-alimentatie","Pensioen en alimentatie"],["pensioentoets","pensioen-en-alimentatie","Pensioen en alimentatie"],["offerte_geldigheid","offerte-en-kosten","Offerte en kosten"],["offerte_dagrente","offerte-en-kosten","Offerte en kosten"],["bereidstellingsprovisie","offerte-en-kosten","Offerte en kosten"],["annuleringskosten","offerte-en-kosten","Offerte en kosten"],["kosten","offerte-en-kosten","Offerte en kosten"],["bankgarantie","offerte-en-kosten","Offerte en kosten"],["starterslening","starterslening-en-private-lease","Starterslening en private lease"],["private_lease","starterslening-en-private-lease","Starterslening en private lease"],["scheiding","echtscheiding","Echtscheiding"],["partneralimentatie","echtscheiding","Echtscheiding"],["maatwerk_explain","maatwerk","Maatwerk"],["overrule","maatwerk","Maatwerk"]])if(crit.includes(ck)&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/"+tp+"/"+lenders[0]+"/"))rh=`<div class="card hit"><b>${nm} bij ${esc(L[lenders[0]].lender)}</b> <a href="/${tp}/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/\bsenior|gepensioneerd|\baow\b/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/senioren/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Senioren bij ${esc(L[lenders[0]].lender)}</b> <a href="/senioren/${lenders[0]}/">Open de pagina →</a></div>`+rh;
   if(/nieuwbouw|bouwdepot|bouwrente/.test(norm(q))&&lenders.length===1&&L[lenders[0]]&&!L[lenders[0]].reference&&!rh.includes("/nieuwbouw/"+lenders[0]+"/"))rh=`<div class="card hit"><b>Nieuwbouw bij ${esc(L[lenders[0]].lender)}</b> <a href="/nieuwbouw/${lenders[0]}/">Open de pagina →</a></div>`+rh;
@@ -1260,7 +1282,8 @@ function askInner(ev,opts){opts=opts||{};
   } else {
     let shown=0; crit.slice(0,4).forEach(k=>{const c=CRIT.find(x=>x.key===k);
       let ls=(lenders.length?lenders:LENDERS.map(l=>l.slug)).map(s=>L[s]).filter(l=>l.criteria&&l.criteria[k]);
-      {const rk=l=>{const t=(l.criteria[k].short||"").toLowerCase().trim();if(l.reference)return /^(nee|niet|geen)\b/.test(t)?2:9;
+      {const ko=khOptFor(k," "+norm(q)+" ");const rk=l=>{const t=(l.criteria[k].short||"").toLowerCase().trim();if(l.reference)return /^(nee|niet|geen)\b/.test(t)?2:9;
+        if(ko&&KHD[l.slug]&&KHD[l.slug].opties&&KHD[l.slug].opties[ko]){const st=KHD[l.slug].opties[ko].s;return st==="ok"?0:st==="no"?2:1;}
         if(k==="woonboot")return t.startsWith("ja")?0:t.startsWith("onder")?1:t.startsWith("mogelijk")?3:2;
         return /^(ja|mogelijk|toegestaan)\b/.test(t)?0:/^(nee|niet|geen|uitgesloten|onbekend|n\.?v\.?t)\b/.test(t)?(/[;,(]\s*(wel|ja|maar wel)\b|\bwel (een|via|met|mogelijk|de|het)?\s*\w*hypotheek/.test(t)?1:2):1;};
        const stw=qterms(rest);
@@ -1616,7 +1639,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="82c51aec4267";
+const BUILDVER="7516305383c3";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
