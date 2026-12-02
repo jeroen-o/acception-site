@@ -951,7 +951,27 @@ function viewApi(){
   return el("div",{},buildTableRaw(cols,API),vragenCard(),el("div",{class:"card",style:"margin-top:16px"},el("h2",{text:"Open punten en tegenstrijdigheden"}),el("ul",{},OPEN.map(t=>el("li",{text:t})))));
 }
 function buildTableRaw(cols,rows){const f=filterTxt,w=onlyWarn;filterTxt="";onlyWarn=false;const t=buildTable(cols,rows);filterTxt=f;onlyWarn=w;return t;}
-function viewSrc(){
+/* ---------- wachtwoordslot op Bronnen (zelfde slot en wachtwoord als acception.nl; token wordt bij het bouwen ingevuld) ---------- */
+async function accKey(pw,s,n){const e=new TextEncoder();const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+ const k=await crypto.subtle.importKey("raw",e.encode(pw),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt:b(s),iterations:n,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);}
+async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));const k=await accKey(pw,o.s,o.n);
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
+function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
+const ORVPWCHK={"s": "wI43LlidZIlPqNGr7N3TPQ==", "i": "VmTueu7qBohcbmZu", "c": "zGjsHYlaVaVBQBgQ8LPYX36y", "n": 150000}; /*__ORVPWCHK__*/
+let orvOpen=false;try{orvOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
+function viewSrcLocked(){
+  const err=el("p",{class:"mute",style:"color:var(--no);min-height:1.2em"});
+  const inp=el("input",{type:"password",placeholder:"Wachtwoord","aria-label":"Wachtwoord",autocomplete:"off",style:"padding:10px 12px;border:2px solid #1d2632;border-radius:6px;font:inherit;font-size:16px;min-width:0;flex:1 1 220px"});
+  const f=el("form",{style:"display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"},inp,el("button",{class:"btn",type:"submit",text:"Ontgrendel"}));
+  f.addEventListener("submit",async e=>{e.preventDefault();const pw=accNorm(inp.value);
+    try{if(!ORVPWCHK)throw 0;if(await accDec(pw,ORVPWCHK)!=="ok")throw 0;orvOpen=true;try{sessionStorage.setItem("acc_pw",pw);}catch(x){}render();}
+    catch(x){err.textContent=ORVPWCHK?"Onjuist wachtwoord.":"Het slot is in deze omgeving niet beschikbaar.";}});
+  setTimeout(()=>inp.focus(),30);
+  return el("div",{class:"card"},el("h2",{text:"Bronnen"}),el("p",{text:"De bronnenlijst (alle documenten, herkomst en de linkcontrole) is afgeschermd. Vul het wachtwoord in om hem te bekijken."}),f,err);
+}
+function viewSrc(){if(!orvOpen)return viewSrcLocked();return viewSrcOpen();}
+function viewSrcOpen(){
   const names={TAF:"TAF",BNP:"BNP Paribas Cardif",CL:"Credit Life",DZ:"Dazure",AC:"Achmea",ALZ:"Allianz",NN:"Nationale-Nederlanden"};
   const tb=el("tbody",{},Object.entries(SRC).map(([k,s])=>el("tr",{},el("th",{class:"k",text:k+" · "+names[s[0]]}),el("td",{text:s[1]}),el("td",{class:"na"},s[3]||(s[2]==="aangeleverd"?"Aangeleverd per e-mail 12-11-2026":"Opgehaald van "+s[2]+" op 12-11-2026"),...(s[4]?[" · ",el("a",{href:s[4],target:"_blank",rel:"noopener",style:"word-break:break-all",text:s[4]})]:[])))));
   return el("div",{},el("div",{class:"tblwrap"},el("table",{},el("thead",{},el("tr",{},["Code · aanbieder","Document","Herkomst"].map(h=>el("th",{text:h})))),tb)),
