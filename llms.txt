@@ -52,6 +52,7 @@
 - [Jens Hypotheek – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/jens/): Voorwaarden en acceptatiecriteria van Jens Hypotheek op Acception (afgeschermd).
 - [Kangoeroewoning en mantelzorgwoning: welke geldverstrekkers financieren het?](https://acception.nl/kangoeroewoning/): Welke geldverstrekkers een kangoeroe- of mantelzorgwoning financieren (twee huishoudens op één perceel, bijvoorbeeld ouders en kind) en onder welke voorwaa
 - [Knab – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/knab/): Voorwaarden en acceptatiecriteria van Knab op Acception (afgeschermd).
+- [Levenslange rente: welke geldverstrekkers bieden rente vast tot het einde?](https://acception.nl/levenslange-rente/): Welke geldverstrekkers bieden een levenslange rente (rente vast tot het einde van de looptijd), voor welk product en tegen welke rente – uit de rentelijste
 - [Lloyds Bank – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/lloyds/): Voorwaarden en acceptatiecriteria van Lloyds Bank op Acception (afgeschermd).
 - [Maatwerk en explain: hoe wijkt elke geldverstrekker af van de normen?](https://acception.nl/maatwerk/): Welke geldverstrekkers maatwerk bieden op basis van art. 4 lid 1 Trhk (explain), wanneer ze afwijken van hun eigen beleid (overrule), hoe ze omgaan met woo
 - [Merius Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/merius/): Voorwaarden en acceptatiecriteria van Merius Hypotheken op Acception (afgeschermd).
@@ -88,7 +89,7 @@
 - [Woonboot hypotheekrente: actuele rentes voor een woonboot](https://acception.nl/woonboot-rentes/): Actuele hypotheekrente voor een woonboot: Orange Credit Woonboothypotheek (rentelijst 5-11-2026) en een berekende Rabobank-indicatie, met opslagen, kortingen en bron.
 
 ## Per onderwerp per geldverstrekker
-Er zijn 1370 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
+Er zijn 1407 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
 - [30%-regeling bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/30-procentregeling/abn-amro-overwaarde/)
 - [30%-regeling bij ABN AMRO: Ja, gebruteerd voor resterende duur](https://acception.nl/30-procentregeling/abn-amro/)
 - [30%-regeling bij Allianz Hypotheek](https://acception.nl/30-procentregeling/allianz/)
