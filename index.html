@@ -189,12 +189,14 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
 .kh-head h2{margin:0;color:var(--navy);font-size:20px}
 .kh-bar{height:6px;background:var(--line-2);border-radius:4px;margin:10px 0 16px;overflow:hidden}
 .kh-bar span{display:block;height:100%;background:var(--orange);transition:width .2s}
-.kh-q{font-size:18px;font-weight:700;margin:0 0 4px}
+.kh-q{font-size:17px;font-weight:700;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.kh-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;display:grid;place-items:center}
+.kh-blk{padding:14px 0;border-top:1px solid var(--line-2)}.kh-blk:first-child{border-top:0;padding-top:0}
 .kh-hint{color:var(--muted);font-size:13.5px;margin:0 0 12px}
 .kh-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .kh-opt{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--card)}
 .kh-opt:hover{border-color:var(--navy-2)}
-.kh-opt input{accent-color:var(--accent-ink);width:17px;height:17px;margin:0}
+.kh-opt input{accent-color:var(--accent-ink);width:17px;height:17px;margin:0;flex:0 0 17px}
 .kh-opt.on{border-color:var(--accent-ink);background:var(--orange-soft)}
 .kh-nav{display:flex;gap:8px;margin-top:18px}
 .st{display:inline-block;min-width:20px;text-align:center;font-weight:800;border-radius:4px;padding:0 4px;margin-right:4px}
@@ -761,7 +763,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "4BocotDdyhaXiWnlheBeMA==", "i": "ho+loIZIKRKKITNc", "c": "o9invijd29JEz+ZOVeEl9Diw", "n": 150000};
+const PWCHK={"s": "7xBLgaZh8dQCM9Je4apaLA==", "i": "OrHav0zdxqj4W3d7", "c": "xjT1V8gCMH0yKE2cY6XcY+Sq", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1276,23 +1278,36 @@ const KH=[
  {id:"pand",q:"Is er iets bijzonders aan de woning?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["erfpacht","Erfpacht",["erfpacht"]],["fundering","Funderingsrisico / oudere woning",["fundering","bouwkundig"]],["woonboot","Woonboot",["woonboot","onderpand_types"]],["verbouw","Verbouwing (bouwdepot)",["bouwdepot_looptijd","bouwdepot_rente"]],["duurzaam","Verduurzamen",["verduurzaming"]],["desktop","Desktoptaxatie gewenst",["desktoptaxatie"]]]},
  {id:"proc",q:"Wat is verder belangrijk?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["overbrug","Overbruggingskrediet nodig",["overbrugging"]],["aflossen","Veel boetevrij kunnen aflossen",["boetevrij_aflossen"]],["meenemen","Hypotheek later kunnen meenemen",["meeneemregeling"]],["dagrente","Dagrente bij passeren",["offerte_dagrente"]],["middeling","Rentemiddeling",["rentemiddeling"]],["eo","Execution only",["execution_only"]],["av","Aflossingsvrij deel",["aflossingsvrij_max"]]]}
 ];
-const khAns={}; let khI=0;
+const khAns={}; let khI=0; const KHP=4; const khPages=Math.ceil(KH.length/KHP);
 function khStatus(c){if(!c)return "na";const t=((c.short||"")+" | "+(c.value||"")).toLowerCase(), sh=(c.short||"").toLowerCase().trim();
   if(/^(nee|niet|geen)\b/.test(sh)||/niet mogelijk|niet toegestaan|uitgesloten|niet geaccepteerd|wordt niet geaccepteerd|accepteren (we )?geen|niet in behandeling/.test(sh)) return "no";
   if(/^ja\b/.test(sh)||/\b(mogelijk|toegestaan|geaccepteerd|telt mee|telt volledig|wordt meegenomen)\b/.test(sh)) return "ok";
   if(/^(nee|niet)\b/.test(t)) return "no";
   return "q";}
 const STL={ok:["✓","past (volgens samenvatting)"],no:["✕","lijkt niet mogelijk"],q:["?","voorwaarden – lees bron"],na:["–","waarschijnlijk niet – informatie is niet bekend"]};
+function khLive(){const keys=khKeys();if(!keys.length)return "";
+  const n=LENDERS.filter(l=>!l.reference),ok=n.filter(l=>keys.every(x=>khStatus(l.criteria?.[x.k])!=="no")).length;
+  return ` · <b>${ok} van ${n.length}</b> geldverstrekkers zonder ✕ op ${keys.length} voorwaarde${keys.length===1?"":"n"}`;}
+function khProgress(n){$("#khProg").innerHTML=`Pagina ${khI+1} van ${khPages} · vragen ${khI*KHP+1}–${khI*KHP+n} van ${KH.length}`+khLive();}
 function khRender(){
-  const st=KH[khI]; $("#khProg").textContent=`Vraag ${khI+1} van ${KH.length}`; $("#khBarFill").style.width=((khI)/KH.length*100)+"%";
-  const sel=khAns[st.id]||[];
-  $("#khStep").innerHTML=`<p class="kh-q">${esc(st.q)}</p>${st.hint?`<p class="kh-hint">${esc(st.hint)}</p>`:`<p class="kh-hint">Kies één antwoord.</p>`}<div class="kh-opts">${st.opts.map(([v,l])=>`<label class="kh-opt${sel.includes(v)?" on":""}"><input type="${st.type==="one"?"radio":"checkbox"}" name="kh_${st.id}" value="${v}" ${sel.includes(v)?"checked":""}>${esc(l)}</label>`).join("")}</div>`;
-  $$("#khStep input").forEach(i=>i.onchange=()=>{khAns[st.id]=$$(`#khStep input:checked`).map(x=>x.value);$$("#khStep .kh-opt").forEach(o=>o.classList.toggle("on",o.querySelector("input").checked));});
-  $("#khPrev").disabled=khI===0; $("#khNext").textContent=khI===KH.length-1?"Toon resultaat ✓":"Volgende →";
+  const qs=KH.slice(khI*KHP,khI*KHP+KHP);
+  khProgress(qs.length);
+  $("#khBarFill").style.width=(khI/khPages*100)+"%";
+  $("#khStep").innerHTML=qs.map((st,n)=>{const sel=khAns[st.id]||[];return `<div class="kh-blk"><p class="kh-q"><span class="kh-n">${khI*KHP+n+1}</span>${esc(st.q)}</p>${st.hint?`<p class="kh-hint">${esc(st.hint)}</p>`:`<p class="kh-hint">Kies één antwoord (nogmaals klikken wist het).</p>`}<div class="kh-opts">${st.opts.map(([v,l])=>`<label class="kh-opt${sel.includes(v)?" on":""}"><input type="${st.type==="one"?"radio":"checkbox"}" name="kh_${st.id}" data-q="${st.id}" value="${v}" ${sel.includes(v)?"checked":""}>${esc(l)}</label>`).join("")}</div></div>`;}).join("");
+  const upd=i=>{const q=i.dataset.q;khAns[q]=$$(`#khStep input[data-q="${q}"]:checked`).map(x=>x.value);
+    $$("#khStep .kh-opt").forEach(o=>o.classList.toggle("on",o.querySelector("input").checked));
+    khProgress(qs.length);if($("#khResult").innerHTML)khResult();};
+  $$("#khStep input").forEach(i=>{
+    if(i.type==="radio"){if(i.checked)i.dataset.was="1";
+      i.onclick=()=>{if(i.dataset.was==="1"){i.checked=false;i.dataset.was="";}else{$$(`#khStep input[name="${i.name}"]`).forEach(x=>x.dataset.was="");i.dataset.was="1";}upd(i);};}
+    else i.onchange=()=>upd(i);});
+  $("#khPrev").disabled=khI===0; $("#khNext").textContent=khI===khPages-1?"Toon resultaat ✓":"Volgende →";
+  $("#khSkip").textContent=khI===khPages-1?"Wis deze pagina":"Pagina overslaan";
 }
-$("#khPrev").onclick=()=>{if(khI>0){khI--;khRender();}};
-$("#khNext").onclick=()=>{if(khI<KH.length-1){khI++;khRender();}else{$("#khBarFill").style.width="100%";khResult();}};
-$("#khSkip").onclick=()=>{khAns[KH[khI].id]=[];if(khI<KH.length-1){khI++;khRender();}else khResult();};
+const khTop=()=>{const t=$("#tab-keuzehulp");if(t)t.scrollIntoView({block:"start"});};
+$("#khPrev").onclick=()=>{if(khI>0){khI--;khRender();khTop();}};
+$("#khNext").onclick=()=>{if(khI<khPages-1){khI++;khRender();khTop();}else{$("#khBarFill").style.width="100%";khResult();const r=$("#khResult");if(r)r.scrollIntoView({block:"start"});}};
+$("#khSkip").onclick=()=>{KH.slice(khI*KHP,khI*KHP+KHP).forEach(st=>khAns[st.id]=[]);if(khI<khPages-1){khI++;khRender();khTop();}else{khRender();$("#khResult").innerHTML="";}};
 function khKeys(){const out=[];KH.forEach(st=>(khAns[st.id]||[]).forEach(v=>{const o=st.opts.find(x=>x[0]===v);o[2].forEach(k=>{if(!out.some(x=>x.k===k))out.push({k,why:o[1]});});}));return out;}
 function khResult(){
   const keys=khKeys();
@@ -1402,7 +1417,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="daa4073a7097";
+const BUILDVER="c716b26f81d1";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
