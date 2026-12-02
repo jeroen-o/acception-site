@@ -675,8 +675,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"><div class="dhead"><div><h3 id="dTitle"></h3><div class="meta" id="dSub"></div></div><button class="x" id="dClose" aria-label="Sluiten">×</button></div><div class="dbody" id="dBody"></div></dialog>
 
-<script src="/data.js?v=e6d5b900be"></script>
-<script>window.QV="e6d5b900be";</script>
+<script src="/data.js?v=736c4ce1e9"></script>
+<script>window.QV="736c4ce1e9";</script>
 <script>
 const DATA = window.ACCEPTION_DATA;
 const CORPUS_B64 = "";
@@ -865,7 +865,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "HR8vOxfdacxftIGDgAlOVQ==", "i": "RSio3a9dbDWVgsEX", "c": "bfrVGdSNE3GodVT2GnlyDq3R", "n": 150000};
+const PWCHK={"s": "gxDQw56jHWZEVMIpSzICwA==", "i": "KObPjozUFmEV4KgS", "c": "oTnjpGmc7+06MbZ2hO1izeud", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1244,7 +1244,7 @@ const ROUTES=[
 ];
 {const M=DATA.offmax,r=ROUTES.find(x=>x.href==="/offerte-geldigheid/");
  if(M&&r){const ls=Object.entries(M.lijst).filter(([s])=>L[s]).sort((a,b)=>((b[1].bb||0)-(a[1].bb||0))||((b[1].nb||0)-(a[1].nb||0)));
-  r.extra=`<ol style="margin:8px 0 0 18px;padding:0">${ls.slice(0,6).map(([s,v])=>`<li><b>${esc(L[s].lender)}</b>: ${v.bb!=null?v.bb+" mnd bestaande bouw":""}${v.nb!=null?", "+v.nb+" mnd nieuwbouw":""} <span class="meta">– ${esc(v.r)}</span> <a href="/offerte-geldigheid/${s}/">bron ▸</a></li>`).join("")}</ol><div class="meta" style="margin-top:4px">Afgeleid uit ‘Geldigheid offerte’; begrippen verschillen per geldverstrekker. Controleer de bron.</div>`;}}
+  r.extra=`<ol style="margin:8px 0 0 18px;padding:0">${ls.slice(0,6).map(([s,v])=>`<li><b>${esc(L[s].lender)}</b>: ${v.bb!=null?v.bb+" mnd bestaande bouw":""}${v.nb!=null?", "+v.nb+" mnd nieuwbouw":""}${v.w?` <span title="Afwijkende termijn" style="display:inline-block;background:#f28c00;color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;font-size:11px;font-weight:900">!</span>`:""} <span class="meta">– ${esc(v.r)}</span>${v.w?`<div class="meta" style="color:#9a5b00"><b>! Let op:</b> ${esc(v.w)}</div>`:""} <a href="/offerte-geldigheid/${s}/">bron ▸</a></li>`).join("")}</ol><div class="meta" style="margin-top:4px">Afgeleid uit ‘Geldigheid offerte’; begrippen verschillen per geldverstrekker. Controleer de bron.</div>`;}}
 /* superlatieven: direct antwoord met top 5 (rente, maximale financiering) */
 /* criterium → antwoordoptie van de keuzehulp (alleen als precies één optie op dit criterium steunt) */
 let C2O=null;function khOptFor(k,qn){if(k==="tweede_woning")return / (verhuur|verhuren|belegg|buy to let|btl|box ?3) /.test(qn||"")?"verhuur":"tweede";if(!C2O){C2O={};const cnt={};KH.forEach(st=>st.opts.forEach(o=>o[2].forEach(c=>{cnt[c]=(cnt[c]||0)+1;C2O[c]=o[0];})));Object.keys(cnt).forEach(c=>{if(cnt[c]>1||c==="doelgroep")delete C2O[c];});}return C2O[k]||null;}
@@ -1658,7 +1658,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="2314833bbaf9";
+const BUILDVER="63729a4ab983";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
