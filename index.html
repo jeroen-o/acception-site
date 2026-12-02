@@ -854,7 +854,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "VD+jwU18eywCaV69GUaSyQ==", "i": "QDsnqhuhuNvCrQ2C", "c": "oYV3HXgnPpESJkFAigV0qGj6", "n": 150000};
+const PWCHK={"s": "Qie5aGBIcRTHhVkj+VgEWg==", "i": "H/Z1iHQoAR1SjFjF", "c": "kpGEDk+PIg0vb+MkYSjH3irl", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1197,6 +1197,7 @@ const ROUTES=[
  {w:["oversluiten","hypotheek oversluiten","intern oversluiten","extern oversluiten","verhogen hypotheek","consumptief"],href:"/oversluiten/",txt:"Oversluiten en verhogen: per geldverstrekker"},
  {w:["verduurzaming","verduurzamen","energiebesparende maatregelen","energiebesparing","106%","groene hypotheek"],href:"/verduurzaming/",txt:"Verduurzaming: per geldverstrekker"},
  {w:["bouwdepot","bouwdepots","verbouwingsdepot","verduurzamingsdepot"],href:"/bouwdepot/",txt:"Bouwdepot: per geldverstrekker"},
+ {w:["losse overbrugging","losse overbruggingshypotheek","losse overbruggingslening","losse overbruggingskrediet","zelfstandige overbrugging","zelfstandige overbruggingshypotheek","aparte overbrugging","overbrugging zonder hypotheek","overbrugging bij andere bank","overbrugging andere geldverstrekker"],href:"/overbrugging/jens/",txt:"Losse (zelfstandige) overbruggingshypotheek: kan bij Jens Hypotheken",extra:` · <a href="/overbrugging/#losse">Uitleg op de overbruggingspagina →</a>`},
  {w:["overbrugging","overbruggingskrediet","overbruggingslening","overbruggingshypotheek"],href:"/overbrugging/",txt:"Overbruggingskrediet: per geldverstrekker"},
  {w:["hulp van ouders", "ouders helpen", "schenking", "leen schenk", "leenschenk", "familiehypotheek", "familiebank"],href:"/hulp-van-ouders/",txt:"Hulp van ouders: per geldverstrekker"},
  {w:["flexibel inkomen", "tijdelijk contract", "flexwerker", "flexwerk", "oproepkracht", "uitzendkracht", "perspectiefverklaring", "arbeidsmarktscan"],href:"/flexibel-inkomen/",txt:"Flexibel inkomen: per geldverstrekker"},
@@ -1603,7 +1604,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="7abf317836e5";
+const BUILDVER="6c0a9d739606";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
