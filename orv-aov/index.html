@@ -178,6 +178,7 @@ nav button[aria-selected=true]{background:var(--bg);color:#001023}
 .tpc{border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:12px;background:#fff}
 .tpc h4{margin:0 0 2px;font-size:15px}.tpc .sub{font-size:12.5px;color:var(--mute);margin-bottom:6px}
 .tpc .tv{font-size:14px}.tpc.warn .tv::before{content:"⚠ ";color:var(--warn);font-weight:700}.tpc.na .tv{color:var(--mute);font-style:italic}
+.feat.pop{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.feat.pop .fc{padding:14px}.feat.pop h3{font-size:15px}
 .crumb{font-size:13px;color:var(--mute);margin:0 0 4px}
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding:18px}}
 @media (max-width:700px){.ask,.topicpick{flex-direction:column;align-items:stretch}.topicpick>.btn,.ask .btn{align-self:stretch;padding:12px}.htag{display:none}}
@@ -1056,6 +1057,16 @@ function jumpRow(tab,label){cur=tab;gq="";syncQ();filterTxt="";onlyWarn=false;re
   if(th){th.parentElement.scrollIntoView({block:"center"});th.parentElement.classList.add("flash");setTimeout(()=>th.parentElement.classList.remove("flash"),2200);}}
 function viewStart(){
   const host=el("div",{});
+  const POP=[["orv","Alleen gezondheidsverklaring t/m","heart","Tot welk bedrag geen medische keuring nodig is"],["orv","Maximale eindleeftijd","aow","Tot welke leeftijd de ORV kan lopen"],
+    ["orv","Niet-rokerskorting","leaf","Wanneer telt de klant als niet-roker"],["orv","Zelfdoding","alert","Wachttermijnen en euthanasie"],
+    ["orv","Voortzetting na echtscheiding","divorce","Polis splitsen of voortzetten na scheiding"],["orv","Verpanding","key","Verpanden aan de geldverstrekker"],
+    ["orv","Voorlopige dekking","certificate","Dekking tijdens de aanvraag"],["wl","Eigen risico / wachttijd","calculate","Wanneer de woonlastenuitkering start"],
+    ["wl","Psychische klachten","heart","Dekking bij burn-out en psychische klachten"],["wl","Uitkeringsduur WW","walker","Hoe lang de woonlastenuitkering bij werkloosheid loopt"],
+    ["wl","Fiscale behandeling","euro","Aftrekbaarheid van premie en uitkering"],["ond","Beroepsklassen en beroepenlijst","company","Beroepsklassen voor ondernemers-AOV"],
+    ["ond","Zwangerschap en bevalling","baby","Uitkering rond zwangerschap"],["ond","Eigen risicoperiode","scale","Eigen risico bij de AOV voor ondernemers"]];
+  const popT=[];POP.forEach(([k,l,ic,p])=>{const set=TSET.find(t=>t[0]===k)[2];const idx=set.rows.findIndex(r=>r.length>1&&r[0]===l);if(idx>=0)popT.push([k,idx,l,ic,p,TSET.find(t=>t[0]===k)[1]]);});
+  host.append(el("h2",{class:"sect",text:"Veelgezochte onderwerpen"}),el("div",{class:"feat pop"},popT.map(([k,idx,l,ic,p,tn])=>el("button",{class:"fc",type:"button",onclick:()=>{tpSel=[k,idx];tpProv="";$("#tpT").value=k+"|"+idx;$("#tpA").value="";gq="";syncQ();cur="tp";render();const v=$("#view");if(v)v.scrollIntoView({block:"start"});}},
+    el("div",{class:"ic"},el("img",{src:"https://acception.nl/img/ic/"+ic+".svg",alt:"",width:"20",height:"20"})),el("h3",{text:l}),el("p",{text:tn+" · "+p})))));
   host.append(el("h2",{class:"sect",text:"Wat vind je in de vergelijker?"}));
   const F=[["orv","orv","Overlijdensrisico (ORV)","Acceptatiegrenzen, dekking, premie en beheer van alle ORV's naast elkaar, met sterrenbeoordeling."],
     ["wl","house-check","Woonlasten bij AO en WW","Maandlastbeschermers en de Hypotheek Aflos Verzekering: wachttijden, uitkering, uitsluitingen."],
