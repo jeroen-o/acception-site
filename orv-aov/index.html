@@ -181,6 +181,7 @@ nav button[aria-selected=true]{background:var(--bg);color:#001023}
 .feat.pop{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.feat.pop .fc{padding:14px}.feat.pop h3{font-size:15px}
 .provs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.prov{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:#001023}.prov:hover,.prov:focus{border-color:#001023;box-shadow:0 2px 8px rgba(0,16,35,.08)}.prov .pl{height:44px;display:flex;align-items:center}.prov img{max-width:130px;object-fit:contain}
 .thlogo{height:24px;margin-bottom:4px}.thlogo img{max-width:120px;object-fit:contain}.tplogo{height:30px;margin-bottom:6px}.tplogo img{max-width:150px;object-fit:contain}
+.hcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.hc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;font:inherit;background:#fff;border:2px solid #001023;border-radius:8px;padding:12px 14px;cursor:pointer;color:#001023}.hc:hover,.hc:focus{background:#fff8d6;border-color:#8d7100}.hc .hci{grid-row:1/3;width:34px;height:38px;background:#ffcd00;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font-weight:900;font-size:16px}.hc b{font-size:16px}.hc b::after{content:" \25B8";color:#f28c00;font-weight:900}.hc span:last-child{font-size:13px;color:var(--mute)}@media (max-width:700px){.hcta{grid-template-columns:1fr}}
 .crumb{font-size:13px;color:var(--mute);margin:0 0 4px}
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding:18px}}
 @media (max-width:700px){.ask,.topicpick{flex-direction:column;align-items:stretch}.topicpick>.btn,.ask .btn{align-self:stretch;padding:12px}.htag{display:none}}
@@ -208,6 +209,7 @@ footer{background:#000;color:#c9ced6;padding:28px 16px 30px;margin-top:24px}foot
         <label class="tpw"><span>Aanbieder ORV / AOV</span><select id="tpA" aria-label="Kies een aanbieder (optioneel)"><option value="">Alle aanbieders</option></select></label>
         <button class="btn primary" type="submit">Open</button>
       </form>
+      <div class="hcta"><button type="button" class="hc" data-go="kz"><span class="hci">?</span><b>Keuzehulp</b><span>Welke producten sluiten aan op de wensen van de klant?</span></button><button type="button" class="hc" data-go="chk"><span class="hci">👤</span><b>Klantprofiel</b><span>Vul de klantgegevens in en zie welke acceptatiegrenzen knellen.</span></button></div>
       <div class="chips" id="hChips"></div>
       <p class="mute" style="margin:12px 0 0">Peildatum 12 november 2026 (TAF: antwoorden 27 en 30 november 2026 verwerkt; Dazure: 20 november 2026; Dazure Lastenbeschermer: 23 november 2026; Achmea: 23 november 2026; Allianz: 23 november 2026; Nationale-Nederlanden: 24 november 2026).</p>
     </div>
@@ -474,7 +476,7 @@ const OPEN=[
  "Allianz AOV: aanvangs- en eindleeftijd, minimum- en maximumbedragen, keuzes voor drempel, eigen risico en indexering, kortingen en de medische grens van € 110.000 staan alleen in de vergelijking 'De AOV's van Allianz' (die 'geeft geen rechten') en op de website, niet in de voorwaarden AAOV21 en SAOV21.",
  "Allianz AOV: psychische klachten worden niet genoemd; door de eis van een medisch objectief vast te stellen en meetbare stoornis (art. 3.3) is onduidelijk of en wanneer psychische klachten tot uitkering leiden.",
  "Allianz AOV: het document 'Voorlopige dekking AOV' en de Allianz-beroepenlijst (beroepsklassen 1 t/m 5) zijn niet ontvangen; welke beroepen als 'fysiek zwaar' gelden (aanvangsleeftijd 55) staat niet in de stukken. Ook betaaltermijnen en poliskosten ontbreken.",
- "Allianz AOV: de AOV's voor zelfstandigen staan in het tabblad Ondernemers (en in de Klantcheck), niet in de tabbladen Woonlasten en Inkomen (die gaan over werknemers) en niet in de Productvergelijker.",
+ "Allianz AOV: de AOV's voor zelfstandigen staan in het tabblad Ondernemers (en in het Klantprofiel), niet in de tabbladen Woonlasten en Inkomen (die gaan over werknemers) en niet in de Productvergelijker.",
  "Nationale-Nederlanden ORV: niets ontvangen (map leeg). Alle gegevens komen uit openbare pdf's en webpagina's van nn.nl, opgehaald op 24-11-2026. adviseur.nn.nl is alleen na inloggen te zien; een productkaart, acceptatierichtlijnen voor adviseurs, tarieven en API-documentatie ontbreken.",
  "Nationale-Nederlanden ORV: leeftijd (minimaal 18, verzekerde maximaal 75), looptijd (minimaal 5 jaar), bedragen (€ 9.250 / € 18.500 tot € 5.000.000), keuringsgrenzen en verkorte premieduur staan alleen op de website en in de brochure, niet in de voorwaarden 2429. Een maximale aanvangsleeftijd staat nergens; de tabel medische acceptatie loopt t/m 65 jaar.",
  "Nationale-Nederlanden ORV: de website zegt dat de voorlopige ongevallendekking geldt voor verzekerden van 18 t/m 50 jaar en stopt bij een verhoogde premie uit de gezondheidsverklaring; de voorwaarden voorlopige dekking (3292-40.2601) dekken ook verzekerden vanaf 51 jaar zodra hun gezondheidsverklaring is geaccepteerd, en noemen de verhoogde premie niet als stopgrond.",
@@ -786,7 +788,7 @@ function viewCheck(){
     fld("Bruto maandinkomen","inkomen","eur"),fld("BMI (optioneel)","bmi"),
     fld("Werkloosheidsdekking gewenst","ww","sel",[["ja","Ja"],["nee","Nee"]])),
     el("p",{class:"mute",text:"Snelle voorselectie: welke producten passen binnen de harde acceptatiegrenzen voor deze klant? Medische acceptatie, beroep en de AOW-leeftijd zijn niet meegenomen. Geen acceptatietoezegging; de uitkomst ondersteunt uw advies en kan na afdrukken in het adviesdossier."})));
-  checkHost=el("div");host.append(checkHost,el("div",{class:"tools",style:"margin-top:14px"},el("button",{class:"btn alt",text:"Afdrukken",onclick:()=>printView("Klantcheck acceptatiegrenzen",checkHost)})));
+  checkHost=el("div");host.append(checkHost,el("div",{class:"tools",style:"margin-top:14px"},el("button",{class:"btn alt",text:"Afdrukken",onclick:()=>printView("Klantprofiel – acceptatiegrenzen",checkHost)})));
   drawCheck();return host;
 }
 
@@ -1078,7 +1080,7 @@ function viewStart(){
     ["ink","wallet","Inkomen bij AO","WIA-aanvullingen en inkomensbeschermers voor werknemers."],
     ["ond","company","Ondernemers","Arbeidsongeschiktheidsverzekeringen voor zelfstandigen: TAF en Allianz."],
     ["kz","questionnaire","Keuzehulp","Beantwoord vragen over de klant en zie welke producten aansluiten."],
-    ["chk","target","Klantcheck","Vul leeftijd, looptijd en bedragen in en zie direct welke acceptatiegrenzen knellen."],
+    ["chk","target","Klantprofiel","Vul leeftijd, looptijd, dienstverband en bedragen van de klant in en zie direct welke acceptatiegrenzen knellen."],
     ["pv","compare","Productvergelijker","Producten per soort naast elkaar met aandachtspunten."],
     ["api","calculate","Tarieven & API","Hoe je aan premies komt: rekentools, API's en open vragen aan de verzekeraars."],
     ["doc","library","Documenten","Alle polisvoorwaarden, productkaarten en informatiebladen met versie."],
@@ -1120,6 +1122,7 @@ function initStart(){
   const go=()=>{if(!T.value&&!A.value){T.focus();return;}tpSel=T.value?[T.value.split("|")[0],+T.value.split("|")[1]]:null;tpProv=A.value;gq="";syncQ();cur="tp";render();
     const v=$("#view");if(v)v.scrollIntoView({block:"start"});};
   $("#tpForm").addEventListener("submit",go);
+  document.querySelectorAll(".hcta .hc").forEach(b=>b.addEventListener("click",()=>{cur=b.dataset.go;gq="";syncQ();render();window.scrollTo(0,0);}));
   T.addEventListener("change",()=>{if(T.value||A.value)go();});A.addEventListener("change",()=>{if(A.value||T.value)go();});
   $("#hForm").addEventListener("submit",()=>{gq=$("#hq").value;syncQ();render();});
   $("#hq").addEventListener("input",e=>{gq=e.target.value;$("#gq").value=gq;$("#gx").hidden=!gq;render();});
@@ -1129,7 +1132,7 @@ function initStart(){
 }
 
 /* ---------- Navigatie ---------- */
-const TABS=[["start","Start",viewStart],["orv","ORV",()=>viewCat("orv")],["wl","Woonlasten / AO",()=>viewCat("wl")],["ink","Inkomen",()=>viewCat("ink")],["ond","Ondernemers",viewOnd],["kz","Keuzehulp",viewKZ],["chk","Klantcheck",viewCheck],["pv","Productvergelijker",viewPV],["api","Tarieven & API",viewApi],["doc","Documenten",viewDocs],["src","Bronnen",viewSrc]];
+const TABS=[["start","Start",viewStart],["kz","Keuzehulp",viewKZ],["chk","Klantprofiel",viewCheck],["orv","ORV",()=>viewCat("orv")],["wl","Woonlasten / AO",()=>viewCat("wl")],["ink","Inkomen",()=>viewCat("ink")],["ond","Ondernemers",viewOnd],["pv","Productvergelijker",viewPV],["api","Tarieven & API",viewApi],["doc","Documenten",viewDocs],["src","Bronnen",viewSrc]];
 const XTABS={tp:viewTopic};
 let cur="start";
 function render(){
