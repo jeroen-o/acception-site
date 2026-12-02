@@ -673,8 +673,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"><div class="dhead"><div><h3 id="dTitle"></h3><div class="meta" id="dSub"></div></div><button class="x" id="dClose" aria-label="Sluiten">×</button></div><div class="dbody" id="dBody"></div></dialog>
 
-<script src="/data.js?v=836a7d63eb"></script>
-<script>window.QV="836a7d63eb";</script>
+<script src="/data.js?v=02c305b0d9"></script>
+<script>window.QV="02c305b0d9";</script>
 <script>
 const DATA = window.ACCEPTION_DATA;
 const CORPUS_B64 = "";
@@ -857,7 +857,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "2hGkZn4/CdYZ0+swFVNt8Q==", "i": "3McvYyXRhgugeCzo", "c": "jvphleIKkOFMAGQD55x+4FK1", "n": 150000};
+const PWCHK={"s": "+bLfHqSUa0ZuEd0BolYdng==", "i": "RI4PCWb9UQAOqb9L", "c": "FjUNff/C7OHVo9tEc3lr6Gfb", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1042,7 +1042,7 @@ const SYN={
  aflosvormen:["aflosvorm","annuïteit","annuitair","annuïtair","lineair","bankspaar"],
  aflossingsvrij_max:["aflossingsvrij"],
  rentevastperioden:["rentevast","rentevaste periode","variabele rente"],
- offerte_geldigheid:["offerte","renteaanbod","geldigheid","geldig"],
+ offerte_geldigheid:["offerte","renteaanbod","geldigheid","geldig","geldigheidsduur","offerte verlengen","verlenging offerte","offertetermijn"],
  boetevrij_aflossen:["boetevrij","extra aflossen","vergoeding"],
  meeneemregeling:["meenemen","meeneem","verhuisregeling","verhuizen"],
  renteverlenging:["rentemiddeling","renteverlenging","verlengen rente","rentedaling"],
@@ -1204,6 +1204,7 @@ const ROUTES=[
  {w:["bouwdepot","bouwdepots","verbouwingsdepot","verduurzamingsdepot"],href:"/bouwdepot/",txt:"Bouwdepot: per geldverstrekker"},
  {w:["losse overbrugging","losse overbruggingshypotheek","losse overbruggingslening","losse overbruggingskrediet","zelfstandige overbrugging","zelfstandige overbruggingshypotheek","aparte overbrugging","overbrugging zonder hypotheek","overbrugging bij andere bank","overbrugging andere geldverstrekker"],href:"/overbrugging/jens/",txt:"Losse (zelfstandige) overbruggingshypotheek: kan bij Jens Hypotheken",extra:` · <a href="/overbrugging/#losse">Uitleg op de overbruggingspagina →</a>`},
  {w:["draagplicht","draagplichtovereenkomst","fiscaal paspoort","eigenwoningreserve","eigen woning reserve","overgangsrecht","bijleenregeling","vergoedingsrecht","aflossingsstand","eigenwoningschuld"],href:"https://www.draagplicht.nl/fiscaal-paspoort-3-77",txt:"Fiscaal Paspoort (draagplicht.nl): stappenplan eigenwoningreserve, overgangsrecht, aflossingsstand en draagplicht",extra:` <span class="meta">– externe tool, opent op draagplicht.nl</span>`},
+ {w:["langste offerte","langst geldig","langste geldigheid","langste geldigheidsduur","offerte langst","offerte het langst","langste verlenging","langst verlengen","geldigheidsduur offerte","offerte geldigheidsduur","offerte langer geldig","geldigheid na verlenging","langste renteaanbod"],href:"/offerte-en-kosten/#langst",txt:"Ranglijst: langste geldigheid van de offerte inclusief verlenging (bestaande bouw en nieuwbouw)"},
  {w:["brondata","procesversneller","stukken vervallen","welke stukken vervallen","stukkenoverzicht"],href:"/brondata/",txt:"Brondata: welke stukken vervallen per geldverstrekker (Procesversneller)"},
  {w:["overbrugging","overbruggingskrediet","overbruggingslening","overbruggingshypotheek"],href:"/overbrugging/",txt:"Overbruggingskrediet: per geldverstrekker"},
  {w:["hulp van ouders", "ouders helpen", "schenking", "leen schenk", "leenschenk", "familiehypotheek", "familiebank"],href:"/hulp-van-ouders/",txt:"Hulp van ouders: per geldverstrekker"},
@@ -1230,6 +1231,9 @@ const ROUTES=[
  {w:["1 jaar cijfers","een jaar cijfers","startende ondernemer","starter zzp","zzp starter","korter dan 3 jaar"],href:"/zzp-1-jaar-cijfers/",txt:"Pagina Zzp met 1 jaar cijfers"},
  {w:["klantprofiel","profiel","welke bank past","welke geldverstrekker past","past bij mijn klant"],tab:"profiel",txt:"Klantprofiel: geldverstrekkers die op alle punten passen"},
 ];
+{const M=DATA.offmax,r=ROUTES.find(x=>x.href==="/offerte-en-kosten/#langst");
+ if(M&&r){const ls=Object.entries(M.lijst).filter(([s])=>L[s]).sort((a,b)=>((b[1].bb||0)-(a[1].bb||0))||((b[1].nb||0)-(a[1].nb||0)));
+  r.extra=`<ol style="margin:8px 0 0 18px;padding:0">${ls.slice(0,6).map(([s,v])=>`<li><b>${esc(L[s].lender)}</b>: ${v.bb!=null?v.bb+" mnd bestaande bouw":""}${v.nb!=null?", "+v.nb+" mnd nieuwbouw":""} <span class="meta">– ${esc(v.r)}</span> <a href="/offerte-en-kosten/${s}/">bron ▸</a></li>`).join("")}</ol><div class="meta" style="margin-top:4px">Afgeleid uit ‘Geldigheid offerte’; begrippen verschillen per geldverstrekker. Controleer de bron.</div>`;}}
 function routeHTML(n){return ROUTES.filter(r=>r.w.some(w=>n.includes(" "+norm(w).trim()+" "))).map(r=>`<div class="card hit"><b>${esc(r.txt)}</b> `+
   (r.href?`<a href="${r.href}"${/^https?:/.test(r.href)?` target="_blank" rel="noopener"`:""}>${/^https?:/.test(r.href)?"Open ↗":"Open de pagina →"}</a>`:"")+(r.href&&r.tab?" · ":"")+(r.tab?`<a href="#t=${r.tab}" data-tabgo="${r.tab}">Open het tabblad →</a>`:"")+(r.extra||"")+`</div>`).join("");}
 function ask(ev,opts){try{return askInner(ev,opts);}catch(err){const o=document.getElementById("askOut");
@@ -1611,7 +1615,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="0b768403d59f";
+const BUILDVER="d20a97636fdf";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
