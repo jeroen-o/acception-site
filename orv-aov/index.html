@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<title>ORV- en AOV-vergelijker — TAF, BNP Paribas Cardif, Credit Life, Dazure, Achmea, Allianz, Nationale-Nederlanden</title>
+<title>ORV- en AOV-vergelijker | Acception — TAF, BNP Paribas Cardif, Credit Life, Dazure, Achmea, Allianz, Nationale-Nederlanden</title>
 <style>
 :root{
   --navy:#1D2632; --navy2:#2c3a4d; --accent:#FFCD00; --bg:#f3f5f9; --card:#fff; --line:#d9dfe9;
@@ -134,21 +134,86 @@ ul.pvl{margin:0;padding-left:18px}ul.pvl li{margin-bottom:12px}.pvc{font-size:13
   .src{white-space:normal}
 }
 @media (max-width:420px){.grid{grid-template-columns:1fr}}
+
+/* ---------- Acception-stijl (startpagina, kop) ---------- */
+@font-face{font-family:Metropolis;src:url(/fonts/Metropolis-Regular.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:Metropolis;src:url(/fonts/Metropolis-SemiBold.otf) format('opentype');font-weight:600;font-display:swap}@font-face{font-family:Metropolis;src:url(/fonts/Metropolis-Bold.otf) format('opentype');font-weight:700 800;font-display:swap}
+body{font-family:Metropolis,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+header{background:#001023;border-bottom:0;padding:12px 16px 0;box-shadow:0 2px 10px rgba(0,16,35,.25)}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:#fff;text-decoration:none}
+.htag{color:#c9d6e6;font-size:13px}
+.hhome{margin-left:auto;background:#ffcd00;color:#001023;font-weight:800;font-size:14px;text-decoration:none;border-radius:6px;padding:5px 12px}
+header .gs{margin:0 0 10px}
+header .gs input{border-radius:6px}
+nav button{border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:#001023}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;padding:28px;background:linear-gradient(135deg,#fff 0%,#fff 60%,#fff5c2 100%);border:1px solid var(--line);border-radius:8px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,16,35,.05),0 6px 18px rgba(0,16,35,.06)}
+.hero h1{margin:0 0 10px;font-size:clamp(22px,3vw,32px);line-height:1.2;color:#001023}
+.hero p.lead{margin:0 0 16px;color:var(--mute);font-size:15.5px;max-width:62ch}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border:2px solid #1d2632;border-radius:6px;min-width:0;background:#fff}
+.btn.primary{background:#ffcd00;color:#000;border:1px solid #8d7100;min-width:104px;font-size:15px}
+.tplabel{display:block;font-size:13px;font-weight:700;margin:14px 0 0;color:#001023}
+.topicpick{display:flex;gap:8px;margin-top:8px;align-items:stretch}
+.topicpick .tpw{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}
+.topicpick .tpw>span{font-size:13px;font-weight:800;color:#001023;text-transform:uppercase;letter-spacing:.04em}
+.topicpick select{width:100%;font:inherit;font-size:16px;font-weight:700;line-height:1.3;min-height:50px;padding:12px 40px 12px 14px;border:2px solid #1d2632;border-radius:6px;background:#fff8d6 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%279%27%3E%3Cpath d=%27M1 1l6 6 6-6%27 fill=%27none%27 stroke=%27%23f28c00%27 stroke-width=%273%27/%3E%3C/svg%3E") no-repeat right 14px center;color:#001023;-webkit-text-fill-color:#001023;-webkit-appearance:none;appearance:none;opacity:1;cursor:pointer}
+.topicpick select:focus{outline:3px solid #ffcd00;outline-offset:1px}
+.topicpick>.btn{align-self:flex-end;min-height:50px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:#001023}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
+.stat .v{font-size:28px;font-weight:800;color:#001023;line-height:1.1}
+.stat .l{font-size:12.5px;color:var(--mute)}
+.sect{margin:22px 0 12px;font-size:20px;color:#001023}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.feat .fc{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:16px;cursor:pointer;border-radius:0;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px);position:relative;text-align:left;font:inherit;color:inherit}
+.feat .fc:hover,.feat .fc:focus{border-color:#001023}
+.feat .ic{width:34px;height:38px;background:#ffcd00;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;margin-bottom:6px}.feat .ic img{width:20px;height:20px;display:block}
+.feat h3{margin:6px 0 4px;font-size:16px;color:#001023}.feat p{margin:0;color:var(--mute);font-size:13.5px}
+.feat h3::after{content:" \25B8";color:#f28c00;font-weight:900;font-size:1.2em}
+.tpres{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:10px}
+.tpc{border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.tpc h4{margin:0 0 2px;font-size:15px}.tpc .sub{font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.tpc .tv{font-size:14px}.tpc.warn .tv::before{content:"⚠ ";color:var(--warn);font-weight:700}.tpc.na .tv{color:var(--mute);font-style:italic}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:18px}}
+@media (max-width:700px){.ask,.topicpick{flex-direction:column;align-items:stretch}.topicpick>.btn,.ask .btn{align-self:stretch;padding:12px}.htag{display:none}}
+footer{background:#000;color:#c9ced6;padding:28px 16px 30px;margin-top:24px}footer a{color:#fff}.pby{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:12.5px}.pby img{height:34px;width:auto;display:block}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a href="https://acception.nl/" style="display:inline-block;background:#ffcd00;color:#001023;font-weight:800;font-size:14px;text-decoration:none;border-radius:6px;padding:3px 12px;margin-bottom:8px">⌂ Home</a>
-  <h1>ORV- en AOV-vergelijker</h1>
-  <p><b style="color:#FFCD00">Goed voor de klant, goed voor de adviseur.</b> Voorwaarden en acceptatiegrenzen van TAF, BNP Paribas Cardif, Credit Life, Dazure, Achmea, Allianz en Nationale-Nederlanden naast elkaar — peildatum 12 november 2026 (TAF: antwoorden 27 en 30 november 2026 verwerkt; Dazure: 20 november 2026; Dazure Lastenbeschermer: 23 november 2026; Achmea: 23 november 2026; Allianz: 23 november 2026; Nationale-Nederlanden: 24 november 2026)</p>
-  <div class="gs"><input id="gq" type="search" placeholder="Zoek in de vergelijker en in alle polisvoorwaarden, bijv. zelfdoding, opzegging, 35%…" aria-label="Zoeken in alles" autocomplete="off"><button id="gx" type="button" aria-label="Zoekopdracht wissen" hidden>×</button></div>
+  <div class="hrow"><a class="logo" href="https://acception.nl/"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d2632" stroke="rgba(255,255,255,.22)" stroke-width="2"/><path d="M17 50 L32 13 L47 50" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 37.5 L28.5 44 L45 27" fill="none" stroke="#ffcd00" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Acception</a><span class="htag">ORV- en AOV-vergelijker · voorwaarden en acceptatiegrenzen met bron</span><a class="hhome" href="https://acception.nl/">⌂ Home</a></div>
+  <div class="gs" id="gsTop"><input id="gq" type="search" placeholder="Zoek in de vergelijker en in alle polisvoorwaarden, bijv. zelfdoding, opzegging, 35%…" aria-label="Zoeken in alles" autocomplete="off"><button id="gx" type="button" aria-label="Zoekopdracht wissen" hidden>×</button></div>
   <nav id="nav" role="tablist"></nav>
 </div></header>
 <main><div class="wrap">
+  <section class="hero" id="hero" hidden>
+    <div>
+      <h1>Alle ORV- en AOV-voorwaarden op één plek. Altijd met bron.</h1>
+      <p class="lead"><b>Goed voor de klant, goed voor de adviseur.</b> Voorwaarden en acceptatiegrenzen van overlijdensrisico-, woonlasten- en arbeidsongeschiktheidsverzekeringen van TAF, BNP Paribas Cardif, Credit Life, Dazure, Achmea, Allianz en Nationale-Nederlanden naast elkaar. Bij elk antwoord zie je uit welk document het komt.</p>
+      <form class="ask" id="hForm" onsubmit="return false" role="search">
+        <input type="search" id="hq" enterkeyhint="search" autocomplete="off" placeholder="Zoek in alle voorwaarden, bv. ‘zelfdoding’ of ‘wachttijd’" aria-label="Zoek in alle ORV- en AOV-voorwaarden">
+        <button class="btn primary" type="submit">Zoek</button>
+      </form>
+      <div class="tplabel">Of kies direct een onderwerp en aanbieder</div>
+      <form class="topicpick" id="tpForm" onsubmit="return false" aria-label="Zoek op onderwerp en aanbieder">
+        <label class="tpw"><span>Onderwerp ORV / AOV</span><select id="tpT" aria-label="Kies een onderwerp"><option value="">Kies een onderwerp</option></select></label>
+        <label class="tpw"><span>Aanbieder ORV / AOV</span><select id="tpA" aria-label="Kies een aanbieder (optioneel)"><option value="">Alle aanbieders</option></select></label>
+        <button class="btn primary" type="submit">Open</button>
+      </form>
+      <div class="chips" id="hChips"></div>
+      <p class="mute" style="margin:12px 0 0">Peildatum 12 november 2026 (TAF: antwoorden 27 en 30 november 2026 verwerkt; Dazure: 20 november 2026; Dazure Lastenbeschermer: 23 november 2026; Achmea: 23 november 2026; Allianz: 23 november 2026; Nationale-Nederlanden: 24 november 2026).</p>
+    </div>
+    <div class="hstats" id="hStats"></div>
+  </section>
   <div class="notice"><b>Voor de adviseur:</b> dit hulpmiddel ondersteunt uw advies en vervangt het niet. U beoordeelt zelf of een product past bij de situatie van uw klant. Het vergelijkt voorwaarden en acceptatiegrenzen, geen premies: die haalt u uit de rekentool of premie-API van de aanbieder. De actuele polisvoorwaarden zijn leidend. Niet bedoeld om ongewijzigd aan de klant te verstrekken.</div>
   <div id="view"></div>
 </div></main>
-<footer><div class="wrap">Samengesteld uit: e-mails TAF, BNP Paribas Cardif en Credit Life d.d. 12-11-2026 met bijlagen, aangevuld met productkaarten en polisvoorwaarden via de links in de stukken (getest en opgehaald 12-11-2026). Huisstijl: kleuren overgenomen uit de aangeleverde productvergelijker. Geen externe API's; gegevens worden niet opgeslagen. Dazure Lastenbeschermer bijgewerkt naar IBKB04 (2026-07) en productkaart 04-06-2026 (23-11-2026). Allianz ORV en AOV (Absoluut, Summum) toegevoegd (23-11-2026). Nationale-Nederlanden ORV toegevoegd uit openbare stukken van nn.nl (24-11-2026). Antwoorden van TAF (e-mails 27-11-2026 en 30-11-2026) verwerkt (30-11-2026).</div></footer>
+<footer><div class="wrap"><div class="pby"><span>Mogelijk gemaakt door</span><a href="https://verzekeringhypotheek.blinqx.tech/" target="_blank" rel="noopener"><img src="https://acception.nl/img/blinqx-vh-wit.png" alt="Blinqx Verzekering &amp; Hypotheek" height="34"></a></div><p>Samengesteld uit: e-mails TAF, BNP Paribas Cardif en Credit Life d.d. 12-11-2026 met bijlagen, aangevuld met productkaarten en polisvoorwaarden via de links in de stukken (getest en opgehaald 12-11-2026). Huisstijl: kleuren overgenomen uit de aangeleverde productvergelijker. Geen externe API's; gegevens worden niet opgeslagen. Dazure Lastenbeschermer bijgewerkt naar IBKB04 (2026-07) en productkaart 04-06-2026 (23-11-2026). Allianz ORV en AOV (Absoluut, Summum) toegevoegd (23-11-2026). Nationale-Nederlanden ORV toegevoegd uit openbare stukken van nn.nl (24-11-2026). Antwoorden van TAF (e-mails 27-11-2026 en 30-11-2026) verwerkt (30-11-2026).</p><p><a href="https://acception.nl/">⌂ Acception home</a> · <a href="https://verzekeringhypotheek.blinqx.tech/algemene-leveringsvoorwaarden-en-verwerkersovereenkomsten" target="_blank" rel="noopener">Algemene leveringsvoorwaarden en verwerkersovereenkomsten</a></p></div></footer>
 
 <script type="application/json" id="docdata">[{"a": "taf", "t": "Productkaart TAF Overlijdensrisicoverzekeringen", "v": "TAF-PK-ORV-20260301-a", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Personal ORV — BNP Paribas Cardif", "v": "BNP ORV 06-2023", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Special ORV — BNP Paribas Cardif", "v": "BNPS ORV 06-2023", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Personal ORV — Chubb Life", "v": "CH ORV 03-2025", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Personal ORV — iptiQ", "v": "IPT ORV 09-2024", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Personal ORV — Quantum Leben", "v": "QL ORV 10-2023", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Personal ORV — Zurich Eurolife", "v": "ZEL ORV 01-2026", "p": []}, {"a": "taf", "t": "Productkaart TAF Maandlastbeschermer", "v": "TAF-PK-MLB-20250804-a", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Maandlastbeschermer — Quantum Leben", "v": "QL MLB 12-2022", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Maandlastbeschermer — iptiQ", "v": "IPT MLB 01-2025", "p": []}, {"a": "taf", "t": "Beroepenlijst met beperkingen Maandlastbeschermer", "v": "TAF-LBBAO-MLB-20180710-a", "p": []}, {"a": "taf", "t": "Productkaart TAF Inkomensbeschermer", "v": "TAF-PK-TIB-20250804-a", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Inkomensbeschermer — iptiQ", "v": "IPT TIB 01-2025", "p": []}, {"a": "taf", "t": "API-documentatie Premium Calculator (PrC)", "v": "v0.9.12.0", "p": []}, {"a": "taf", "t": "API-documentatie Application Form Validator (AFV)", "v": "v1.0.12; test-token verwijderd", "p": []}, {"a": "bnp", "t": "Polisvoorwaarden Hypotheek Aflosverzekering", "v": "BNP HA 05-2026", "p": []}, {"a": "bnp", "t": "Productspecs Hypotheek Aflos Verzekering (tabblad Specs TAFHAV)", "v": "juni 2026", "p": []}, {"a": "bnp", "t": "Verzekeringsvoorwaarden Hypotheek Aflos Verzekering (oude versie, run-off)", "v": "HAV1221", "p": []}, {"a": "bnp", "t": "Verzekeringskaart Hypotheek Aflos Verzekering", "v": "versie 5, 11-02-2022", "p": []}, {"a": "bnp", "t": "Functionele beschrijving PremieServer+ HAVQuotation", "v": "v5.01", "p": []}, {"a": "cl", "t": "Voorwaarden Credit Life Overlijdensrisicoverzekering", "v": "202311", "p": []}, {"a": "cl", "t": "Informatieblad Credit Life Overlijdensrisicoverzekering", "v": "v3.0, 01-04-2022", "p": []}, {"a": "cl", "t": "Voorwaarden Credit Life Woonlastenverzekering", "v": "202405", "p": []}, {"a": "cl", "t": "Informatieblad Credit Life Woonlastenverzekering", "v": "v4.0, 01-05-2024", "p": []}, {"a": "cl", "t": "Voorwaarden Credit Life Inkomensgarantie", "v": "202502", "p": []}, {"a": "cl", "t": "Informatieblad Credit Life Inkomensgarantie", "v": "v8.0, 01-02-2025", "p": []}, {"a": "cl", "t": "Voorwaarden Credit Life ArbeidsongeschiktheidsRisicoVerzekering (ARV)", "v": "202110; van creditlife.nl", "p": []}, {"a": "cl", "t": "Informatieblad Credit Life ArbeidsongeschiktheidsRisicoVerzekering (ARV)", "v": "v2.0, 01-04-2022; van creditlife.nl", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Special ORV — Chubb Life", "v": "CHS ORV 03-2025", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Special ORV — iptiQ", "v": "IPTS ORV 09-2024", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Special ORV — Quantum Leben", "v": "QLS ORV 10-2023", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Special ORV — Zurich Eurolife", "v": "ZELS ORV 01-2026", "p": []}, {"a": "taf", "t": "Aanvullende voorwaarden premievrijstelling bij arbeidsongeschiktheid — Chubb Life", "v": "ACE-PVA 03-2020", "p": []}, {"a": "taf", "t": "Aanvullende voorwaarden premievrijstelling bij arbeidsongeschiktheid — iptiQ", "v": "IPT-PVA 09-2016", "p": []}, {"a": "taf", "t": "Aanvullende voorwaarden premievrijstelling bij arbeidsongeschiktheid — Quantum Leben", "v": "QL-PVA 12-2013", "p": []}, {"a": "taf", "t": "Productkaart TAF GoedGezekerd AOV (ondernemers)", "v": "TAF-PK-GG-AOV-20250804-a", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF GoedGezekerd AOV — Quantum Leben (ondernemers)", "v": "QL GG 06-2020", "p": []}, {"a": "taf", "t": "Productkaart TAF Maandlastbeschermer Zelfstandige", "v": "TAF-PK-MLBZ-20250804-a", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF Maandlastbeschermer Zelfstandige — Quantum Leben", "v": "QL MLBZ 02-2022", "p": []}, {"a": "taf", "t": "Beroepenlijst GoedGezekerd AOV en Maandlastbeschermer Zelfstandige", "v": "TAF-LB-GG_MLBZ-20250602-a", "p": []}, {"a": "taf", "t": "Productkaart TAF InkomenZeker AOV (ondernemers)", "v": "TAF-PK-IZ-AOV-20261013-a", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF InkomenZeker AOV — Quantum Leben", "v": "QL IZ 05-2023", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF InkomenZeker AOV — iptiQ", "v": "IPT IZ 11-2023", "p": []}, {"a": "taf", "t": "Beroepenlijst InkomenZeker AOV — Quantum Leben", "v": "TAF-LB-IZ-QL-20250602-a", "p": []}, {"a": "taf", "t": "Beroepenlijst InkomenZeker AOV — iptiQ", "v": "TAF-LB-IPT_IZ-20250603-a", "p": []}, {"a": "taf", "t": "Polisvoorwaarden TAF BasisGezekerd AOV — iptiQ (ondernemers)", "v": "IPT BG 09-2017", "p": []}, {"a": "dz", "t": "Productkaart GoedIdee Overlijdensrisicoverzekering", "v": "V01 27-08-2026", "p": []}, {"a": "dz", "t": "Voorwaarden GoedIdee Overlijdensrisicoverzekering (Allianz)", "v": "GIDALL-V01 27-08-2026", "p": []}, {"a": "dz", "t": "Productkaart GoedIdee Light Overlijdensrisicoverzekering", "v": "V01 27-08-2026", "p": []}, {"a": "dz", "t": "Voorwaarden GoedIdee Light Overlijdensrisicoverzekering (Allianz)", "v": "zie document", "p": []}, {"a": "dz", "t": "Productkaart GewoonIdee Hypotheek ORV powered by Allianz", "v": "11-06-2025", "p": []}, {"a": "dz", "t": "Voorwaarden GewoonIdee Hypotheek ORV powered by Allianz", "v": "GEHYA", "p": []}, {"a": "dz", "t": "Productkaart GewoonIdee Hypotheek ORV powered by Goudse", "v": "zie document", "p": []}, {"a": "dz", "t": "Voorwaarden GewoonIdee Hypotheek ORV powered by Goudse", "v": "GEHY", "p": []}, {"a": "dz", "t": "Overzicht medische waarborgen Allianz", "v": "2026-09", "p": []}, {"a": "dz", "t": "Overzicht medische waarborgen Allianz GoedIdee, gelijkblijvende dekking", "v": "03-09-2026", "p": []}, {"a": "dz", "t": "Overzicht medische waarborgen Allianz GoedIdee, dalende dekking", "v": "09-2026", "p": []}, {"a": "dz", "t": "Overzicht medische waarborgen Goudse (GEHY)", "v": "2025-01", "p": []}, {"a": "dz", "t": "Productkaart Dazure Lastenbeschermer AO-WW", "v": "04-06-2026, aangeleverd 23-11-2026 (vervangt de eerdere ongedateerde productkaart van dazure.nl)", "p": []}, {"a": "dz", "t": "Polisvoorwaarden Dazure Lastenbeschermer AO-WW IBKB04", "v": "IBKB04 2026-07, aangeleverd 23-11-2026 (vervangt de pdf met bestandsnaam IBKB03 2025-06)", "p": []}, {"a": "dz", "t": "Verzekeringskaart Dazure Lastenbeschermer AO-WW", "v": "van dazure.nl", "p": []}, {"a": "dz", "t": "Productpagina Dazure Lastenbeschermer AO-WW (dazure.nl)", "v": "webtekst 20-11-2026", "p": []}, {"a": "dz", "t": "Productkaart Dazure Krediet ORV", "v": "11-06-2025", "p": []}, {"a": "dz", "t": "Voorwaarden Dazure Krediet Overlijdensrisicoverzekering", "v": "van dazure.nl", "p": []}, {"a": "dz", "t": "Verzekeringskaart Dazure Krediet ORV", "v": "van dazure.nl", "p": []}, {"a": "dz", "t": "Productpagina Dazure Beleg & Bescherm (dazure.nl)", "v": "webtekst 20-11-2026", "p": []}, {"a": "dz", "t": "Uitleg Beleg & Bescherm voor adviseurs (nnek-kennis.nl)", "v": "webtekst 20-11-2026", "p": []}, {"a": "ac", "t": "Informatiedocument voor adviseurs: Centraal Beheer Overlijdensrisicoverzekering", "v": "aangeleverd 23-11-2026", "p": []}, {"a": "ac", "t": "Productvoorwaarden Overlijdensrisicoverzekering Centraal Beheer", "v": "ORV25 CB, geldig vanaf 11-03-2025", "p": []}, {"a": "ac", "t": "Voorwaarden Overlijdensrisicoverzekering FBTO", "v": "ORV25 FBTO, geldig vanaf 11-03-2025", "p": []}, {"a": "ac", "t": "Productvoorwaarden Overlijdensrisicoverzekering Interpolis", "v": "1IRV25, geldig vanaf 11-03-2025; van interpolis.nl", "p": []}, {"a": "alz", "t": "Productkaart Allianz Overlijdensrisicoverzekering", "v": "400082-95-12 (acceptatierichtlijnen voor adviseurs), aangeleverd 23-11-2026", "p": []}, {"a": "alz", "t": "Voorwaarden Allianz Overlijdensrisicoverzekering", "v": "RV2606 met clausuleblad terrorismedekking TD1512 (L3586.66), aangeleverd 23-11-2026", "p": []}, {"a": "alz", "t": "Verzekeringsvoorwaarden Allianz Absoluut Arbeidsongeschiktheidsverzekering", "v": "AAOV21 (1300162-153), aangeleverd 23-11-2026", "p": []}, {"a": "alz", "t": "Verzekeringsvoorwaarden Allianz Summum Arbeidsongeschiktheidsverzekering", "v": "SAOV21 (1300162-159), aangeleverd 23-11-2026", "p": []}, {"a": "alz", "t": "De AOV's van Allianz, een vergelijking (Absoluut en Summum)", "v": "1300162-161-05, aangeleverd 23-11-2026", "p": []}, {"a": "nn", "t": "Voorwaarden Overlijdensrisicoverzekering Nationale-Nederlanden", "v": "Voorwaarden nummer 2429, artikel 3293-40.2609, september 2026; van nn.nl", "p": []}, {"a": "nn", "t": "Voorwaarden voorlopige dekking overlijdensrisicoverzekering Nationale-Nederlanden", "v": "artikel 3292-40.2601, januari 2026; van nn.nl", "p": []}, {"a": "nn", "t": "Brochure Overlijdensrisicoverzekering Nationale-Nederlanden", "v": "3329-40.2601; van nn.nl", "p": []}, {"a": "nn", "t": "Dienstenwijzer Overlijdensrisicoverzekering Nationale-Nederlanden", "v": "3347-40.2504, uitgave januari 2024; van nn.nl", "p": []}, {"a": "nn", "t": "Stroomschema medische acceptatie overlijdensrisicoverzekering Nationale-Nederlanden", "v": "3993-40.2107; van nn.nl", "p": []}]</script>
 <script>
@@ -971,7 +1036,7 @@ function viewSearch(){
   return host;
 }
 function goHit(h){
-  gq="";$("#gq").value="";$("#gx").hidden=true;cur=h.tab;if(h.tab==="kz")kzCur=h.pv;else if(h.pv==="dz")dzOpen=true;else if(h.pv==="ac")acOpen=true;else if(h.pv)pvCur=h.pv;filterTxt="";onlyWarn=false;
+  gq="";syncQ();cur=h.tab;if(h.tab==="kz")kzCur=h.pv;else if(h.pv==="dz")dzOpen=true;else if(h.pv==="ac")acOpen=true;else if(h.pv)pvCur=h.pv;filterTxt="";onlyWarn=false;
   if(h.tab==="doc"){docCur=h.doc;docJump=h.chunk;render();const e=document.getElementById("dp-"+h.chunk);if(e)e.scrollIntoView({block:"center"});return;}
   render();
   const d=$("#view details.wijzer");if(d&&h.place.includes("Advieswijzer"))d.open=true;
@@ -981,16 +1046,85 @@ function goHit(h){
   if(th){target.classList.add("flash");setTimeout(()=>target.classList.remove("flash"),2200);}
 }
 
+/* ---------- Startpagina, onderwerp en aanbieder ---------- */
+const AORD=["taf","bnp","cl","dz","ac","alz","nn"];
+const TSET=[["orv","ORV",CATS.orv],["wl","Woonlasten / AO",CATS.wl],["ink","Inkomen bij AO",CATS.ink],["ond","AOV ondernemers",OND]];
+let tpSel=null,tpProv="";
+function topicRow(k,idx){const set=TSET.find(t=>t[0]===k)[2];let g="";for(let i=0;i<=idx;i++)if(set.rows[i].length===1)g=set.rows[i][0];return {set,row:set.rows[idx],group:g};}
+function jumpRow(tab,label){cur=tab;gq="";syncQ();filterTxt="";onlyWarn=false;render();
+  const th=[...document.querySelectorAll("#view th.k")].find(x=>x.textContent===label);
+  if(th){th.parentElement.scrollIntoView({block:"center"});th.parentElement.classList.add("flash");setTimeout(()=>th.parentElement.classList.remove("flash"),2200);}}
+function viewStart(){
+  const host=el("div",{});
+  host.append(el("h2",{class:"sect",text:"Wat vind je in de vergelijker?"}));
+  const F=[["orv","orv","Overlijdensrisico (ORV)","Acceptatiegrenzen, dekking, premie en beheer van alle ORV's naast elkaar, met sterrenbeoordeling."],
+    ["wl","house-check","Woonlasten bij AO en WW","Maandlastbeschermers en de Hypotheek Aflos Verzekering: wachttijden, uitkering, uitsluitingen."],
+    ["ink","wallet","Inkomen bij AO","WIA-aanvullingen en inkomensbeschermers voor werknemers."],
+    ["ond","company","Ondernemers","Arbeidsongeschiktheidsverzekeringen voor zelfstandigen: TAF en Allianz."],
+    ["kz","questionnaire","Keuzehulp","Beantwoord vragen over de klant en zie welke producten aansluiten."],
+    ["chk","target","Klantcheck","Vul leeftijd, looptijd en bedragen in en zie direct welke acceptatiegrenzen knellen."],
+    ["pv","compare","Productvergelijker","Producten per soort naast elkaar met aandachtspunten."],
+    ["api","calculate","Tarieven & API","Hoe je aan premies komt: rekentools, API's en open vragen aan de verzekeraars."],
+    ["doc","library","Documenten","Alle polisvoorwaarden, productkaarten en informatiebladen met versie."],
+    ["src","search","Bronnen","Elke bron met versie en herkomst, plus de linkcontrole."]];
+  host.append(el("div",{class:"feat"},F.map(([t,ic,h,p])=>el("button",{class:"fc",type:"button",onclick:()=>{cur=t;render();window.scrollTo(0,0);}},el("div",{class:"ic"},el("img",{src:"https://acception.nl/img/ic/"+ic+".svg",alt:"",width:"20",height:"20"})),el("h3",{text:h}),el("p",{text:p})))));
+  return host;
+}
+function provCols(set,prov){return set.cols.map((c,i)=>[c,i]).filter(([c])=>!prov||c[2]===prov);}
+function viewTopic(){
+  const host=el("div",{});
+  if(!tpSel){ // alleen aanbieder
+    host.append(el("div",{class:"card"},el("p",{class:"crumb",text:"Aanbieder"}),el("h2",{},el("span",{class:"pv",style:"background:"+PCOL[tpProv]}),ANAME[tpProv]),
+      el("p",{class:"mute",text:"Alle voorwaarden van "+ANAME[tpProv]+" per soort verzekering. Kies hierboven een onderwerp om alleen dat kenmerk te zien."})));
+    let n=0;
+    TSET.forEach(([k,name,set])=>{const pc=provCols(set,tpProv);if(!pc.length)return;n++;
+      const rows=set.rows.map(r=>r.length===1?r:[r[0],...pc.map(([c,i])=>r[i+1])]);
+      host.append(el("h3",{text:name}),buildTableRaw(pc.map(x=>x[0]),rows),el("p",{},el("button",{class:"btn alt",type:"button",text:"Open "+name+" met alle aanbieders ▸",onclick:()=>{cur=k;render();window.scrollTo(0,0);}})));});
+    if(tpProv==="dz"||tpProv==="ac")host.append(el("p",{class:"mute",text:"Meer detail per product of merk staat onderaan het tabblad ORV."}));
+    if(!n)host.append(el("p",{class:"mute",text:"Geen producten van deze aanbieder in de vergelijking."}));
+    return host;
+  }
+  const [k,idx]=tpSel,{set,row,group}=topicRow(k,idx),tname=TSET.find(t=>t[0]===k)[1];
+  const pc=provCols(set,tpProv);
+  host.append(el("div",{class:"card"},el("p",{class:"crumb",text:tname+" › "+group}),el("h2",{text:row[0]}),
+    el("p",{class:"mute",text:tpProv?"Alleen "+ANAME[tpProv]+". Kies ‘Alle aanbieders’ om alle producten te zien.":"Alle aanbieders. Het label bij elk antwoord verwijst naar de bron (tabblad Bronnen)."}),
+    pc.length?el("div",{class:"tpres"},pc.map(([c,i])=>{const v=row[i+1]||["—"];const d=el("div",{class:"tpc"+(v[2]==="w"?" warn":v[2]==="n"?" na":""),style:"border-top-color:"+PCOL[c[2]]});
+      const tv=el("div",{class:"tv"},v[0]);if(v[1])tv.append(" ",srcTag(v[1]));d.append(el("h4",{},el("span",{class:"pv",style:"background:"+PCOL[c[2]]}),c[0]),el("div",{class:"sub",text:c[1]}),tv);return d;}))
+      :el("p",{class:"mute",text:ANAME[tpProv]+" heeft geen product in ‘"+tname+"’. Kies een andere aanbieder of ‘Alle aanbieders’."}),
+    el("p",{style:"margin:12px 0 0"},el("button",{class:"btn alt",type:"button",text:"Bekijk in de volledige vergelijking ▸",onclick:()=>jumpRow(k,row[0])}))));
+  return host;
+}
+function syncQ(){$("#gq").value=gq;$("#hq").value=gq;$("#gx").hidden=!gq;}
+function initStart(){
+  const T=$("#tpT"),A=$("#tpA");
+  TSET.forEach(([k,name,set])=>{const og=el("optgroup",{label:name});set.rows.forEach((r,i)=>{if(r.length>1)og.append(el("option",{value:k+"|"+i,text:r[0]}));});T.append(og);});
+  AORD.forEach(a=>A.append(el("option",{value:a,text:ANAME[a]})));
+  const go=()=>{if(!T.value&&!A.value){T.focus();return;}tpSel=T.value?[T.value.split("|")[0],+T.value.split("|")[1]]:null;tpProv=A.value;gq="";syncQ();cur="tp";render();
+    const v=$("#view");if(v)v.scrollIntoView({block:"start"});};
+  $("#tpForm").addEventListener("submit",go);
+  T.addEventListener("change",()=>{if(T.value||A.value)go();});A.addEventListener("change",()=>{if(A.value||T.value)go();});
+  $("#hForm").addEventListener("submit",()=>{gq=$("#hq").value;syncQ();render();});
+  $("#hq").addEventListener("input",e=>{gq=e.target.value;$("#gq").value=gq;$("#gx").hidden=!gq;render();});
+  ["Zelfdoding","Voorlopige dekking","Wachttijd","Premievrijstelling","Verpanding","Echtscheiding","Opzegging","Terrorisme"].forEach(x=>$("#hChips").append(el("button",{class:"chip",type:"button",text:x,onclick:()=>{gq=x;syncQ();render();}})));
+  const prods=new Set(),nC=TSET.reduce((a,[k,n,set])=>{set.cols.forEach(c=>prods.add(c[0]));return a+set.rows.filter(r=>r.length>1).reduce((b,r)=>b+r.slice(1).filter(c=>c&&c[0]&&c[0]!==NG&&c[2]!=="n").length,0);},0);
+  $("#hStats").replaceChildren(...[[AORD.length,"aanbieders"],[prods.size,"producten naast elkaar"],[nC,"voorwaarden met bron"],[DOCS.length,"documenten"]].map(([v,l])=>el("div",{class:"stat"},el("div",{class:"v",text:v.toLocaleString("nl-NL")}),el("div",{class:"l",text:l}))));
+}
+
 /* ---------- Navigatie ---------- */
-const TABS=[["orv","ORV",()=>viewCat("orv")],["wl","Woonlasten / AO",()=>viewCat("wl")],["ink","Inkomen",()=>viewCat("ink")],["ond","Ondernemers",viewOnd],["kz","Keuzehulp",viewKZ],["chk","Klantcheck",viewCheck],["pv","Productvergelijker",viewPV],["api","Tarieven & API",viewApi],["doc","Documenten",viewDocs],["src","Bronnen",viewSrc]];
-let cur="orv";
+const TABS=[["start","Start",viewStart],["orv","ORV",()=>viewCat("orv")],["wl","Woonlasten / AO",()=>viewCat("wl")],["ink","Inkomen",()=>viewCat("ink")],["ond","Ondernemers",viewOnd],["kz","Keuzehulp",viewKZ],["chk","Klantcheck",viewCheck],["pv","Productvergelijker",viewPV],["api","Tarieven & API",viewApi],["doc","Documenten",viewDocs],["src","Bronnen",viewSrc]];
+const XTABS={tp:viewTopic};
+let cur="start";
 function render(){
   const searching=gq.trim().length>=2;
-  $("#nav").replaceChildren(...TABS.map(t=>el("button",{role:"tab","aria-selected":String(!searching&&t[0]===cur),text:t[1],onclick:()=>{cur=t[0];gq="";$("#gq").value="";$("#gx").hidden=true;render();}})));
-  $("#view").replaceChildren(searching?viewSearch():TABS.find(t=>t[0]===cur)[2]());
+  const start=cur==="start"||(cur==="tp");
+  $("#hero").hidden=!start;$("#gsTop").hidden=start;
+  $("#nav").replaceChildren(...TABS.map(t=>el("button",{role:"tab","aria-selected":String(!searching&&t[0]===cur),text:t[1],onclick:()=>{cur=t[0];gq="";syncQ();render();}})));
+  const t=TABS.find(t=>t[0]===cur);
+  $("#view").replaceChildren(searching?viewSearch():t?t[2]():XTABS[cur]());
 }
-$("#gq").addEventListener("input",e=>{gq=e.target.value;$("#gx").hidden=!gq;render();});
-$("#gx").addEventListener("click",()=>{gq="";$("#gq").value="";$("#gx").hidden=true;render();$("#gq").focus();});
+$("#gq").addEventListener("input",e=>{gq=e.target.value;$("#hq").value=gq;$("#gx").hidden=!gq;render();});
+$("#gx").addEventListener("click",()=>{gq="";syncQ();render();$("#gq").focus();});
+initStart();
 render();
 </script>
 </body>
