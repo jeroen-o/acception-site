@@ -854,7 +854,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Qie5aGBIcRTHhVkj+VgEWg==", "i": "H/Z1iHQoAR1SjFjF", "c": "kpGEDk+PIg0vb+MkYSjH3irl", "n": 150000};
+const PWCHK={"s": "toJqrehSHKDPUUHy/cQ5eg==", "i": "8zEFCvGZzUlPejWw", "c": "29vPEyeKAV6WQZQvLKzu1LNS", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1283,7 +1283,7 @@ function initHome(){
   const nDocs=LENDERS.reduce((a,l)=>a+(l.documents||[]).length,0);
   const nRates=RATES.reduce((a,r)=>a+(r.tables||[]).reduce((b,t)=>b+t.rows.reduce((c,x)=>c+x.rates.filter(v=>v!=null).length,0),0),0);
   $("#heroStats").innerHTML=[[LENDERS.filter(l=>!l.reference).length,"geldverstrekkers"],[nCrit,"voorwaarden met bron"],[nDocs,"documenten"],[nRates,"rentes"]].map(([v,l])=>`<div class="stat"><div class="v">${nl(v)}</div><div class="l">${l}</div></div>`).join("");
-  const ex=["Hoe weegt MUNT een studieschuld mee?","Welke geldverstrekkers accepteren erfpacht?","ZZP bij Knab","Woonboot financieren","Expats bij ING","Overbruggingskrediet Rabobank"];
+  const ex=["Hoe weegt MUNT een studieschuld mee?","Welke geldverstrekkers accepteren erfpacht?","ZZP bij Knab","Woonboot financieren","Expats bij ING","Overbruggingskrediet Rabobank","Losse overbrugging"];
   {const TP=[["aflossingsvrij","Aflossingsvrij"],["bkr","BKR"],["box3-beleggers","Box 3-beleggers / verhuur"],["bouwdepot","Bouwdepot"],["30-procentregeling","30%-regeling (expats)"],["doorstromers","Doorstromers"],["echtscheiding","Echtscheiding"],["erfpacht","Erfpacht"],["gastouder","Gastouder"],["kangoeroewoning","Kangoeroewoning"],["maatwerk","Maatwerk en explain"],["nhg-per-geldverstrekker","NHG"],["nieuwbouw","Nieuwbouw"],["ondernemers","Ondernemers / zzp"],["overbrugging","Overbrugging"],["oversluiten","Oversluiten"],["pgb-inkomen","PGB-inkomen"],["senioren","Senioren"],["starters","Starters"],["studieschuld","Studieschuld"],["tijdelijke-verhuur","Tijdelijke verhuur"],["tweede-woning","Tweede woning"],["verduurzaming","Verduurzaming"],["verzilveren","Verzilveren"],["woonboten","Woonboten"],["hulp-van-ouders","Hulp van ouders"],["flexibel-inkomen","Flexibel inkomen"],["variabel-inkomen","Variabel inkomen"],["expats","Expats en nationaliteit"],["boetevrij-aflossen","Boetevrij aflossen"],["taxatie","Taxatie"],["fundering","Fundering"],["pensioen-en-alimentatie","Pensioen en alimentatie"],["offerte-en-kosten","Offerte en kosten"],["starterslening-en-private-lease","Starterslening en private lease"]].sort((a,b)=>a[1].localeCompare(b[1],"nl"));
    const LO=LENDERS.filter(l=>!l.reference).slice().sort((a,b)=>a.lender.localeCompare(b.lender,"nl")).map(l=>`<option value="${l.slug}">${esc(l.lender)}</option>`).join("");
    $$(".topicpick").forEach(f=>{const t=f.querySelector(".tpT"),l=f.querySelector(".tpL");
@@ -1604,7 +1604,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="6c0a9d739606";
+const BUILDVER="c3db500b58df";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
