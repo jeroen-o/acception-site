@@ -1062,8 +1062,6 @@ function jumpRow(tab,label){cur=tab;gq="";syncQ();filterTxt="";onlyWarn=false;re
   if(th){th.parentElement.scrollIntoView({block:"center"});th.parentElement.classList.add("flash");setTimeout(()=>th.parentElement.classList.remove("flash"),2200);}}
 function viewStart(){
   const host=el("div",{});
-  host.append(el("h2",{class:"sect",text:"Aanbieders"}),el("div",{class:"provs"},AORD.map(k=>el("button",{class:"prov",type:"button","aria-label":"Alle voorwaarden van "+ANAME[k],onclick:()=>{tpSel=null;tpProv=k;$("#tpT").value="";$("#tpA").value=k;gq="";syncQ();cur="tp";render();const v=$("#view");if(v)v.scrollIntoView({block:"start"});}},
-    el("div",{class:"pl"},logoImg(k,40)),el("span",{text:ANAME[k]})))));
   const POP=[["orv","Alleen gezondheidsverklaring t/m","heart","Tot welk bedrag geen medische keuring nodig is"],["orv","Maximale eindleeftijd","aow","Tot welke leeftijd de ORV kan lopen"],
     ["orv","Niet-rokerskorting","leaf","Wanneer telt de klant als niet-roker"],["orv","Zelfdoding","alert","Wachttermijnen en euthanasie"],
     ["orv","Voortzetting na echtscheiding","divorce","Polis splitsen of voortzetten na scheiding"],["orv","Verpanding","key","Verpanden aan de geldverstrekker"],
@@ -1086,6 +1084,8 @@ function viewStart(){
     ["doc","library","Documenten","Alle polisvoorwaarden, productkaarten en informatiebladen met versie."],
     ["src","search","Bronnen","Elke bron met versie en herkomst, plus de linkcontrole."]];
   host.append(el("div",{class:"feat"},F.map(([t,ic,h,p])=>el("button",{class:"fc",type:"button",onclick:()=>{cur=t;render();window.scrollTo(0,0);}},el("div",{class:"ic"},el("img",{src:"https://acception.nl/img/ic/"+ic+".svg",alt:"",width:"20",height:"20"})),el("h3",{text:h}),el("p",{text:p})))));
+  host.append(el("h2",{class:"sect",text:"Aanbieders"}),el("div",{class:"provs"},AORD.map(k=>el("button",{class:"prov",type:"button","aria-label":"Alle voorwaarden van "+ANAME[k],onclick:()=>{tpSel=null;tpProv=k;$("#tpT").value="";$("#tpA").value=k;gq="";syncQ();cur="tp";render();const v=$("#view");if(v)v.scrollIntoView({block:"start"});}},
+    el("div",{class:"pl"},logoImg(k,40)),el("span",{text:ANAME[k]})))));
   return host;
 }
 function provCols(set,prov){return set.cols.map((c,i)=>[c,i]).filter(([c])=>!prov||c[2]===prov);}
