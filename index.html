@@ -210,6 +210,10 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
 .kh-why{font-size:12px;color:var(--bad);margin-top:4px;max-width:260px}
 .kh-tab td.kh-c{white-space:normal;min-width:170px;font-size:13px}.kh-tab td[data-k]{cursor:pointer}
 .kh-tab tr.kh-x td{background:#fffafa}
+.kh-tab th.khs{cursor:pointer;user-select:none;white-space:nowrap}.kh-tab th.khs:hover{background:var(--orange-soft)}.khar{color:#f28c00;font-weight:900}
+.kh-i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:italic 700 12px Georgia,serif;cursor:pointer;padding:0;vertical-align:1px;margin-left:4px}
+.kh-i[aria-expanded="true"]{background:var(--navy);color:#fff}
+.kh-infobox{margin-top:10px;padding:12px 16px;border-left:4px solid var(--orange);font-size:13.5px}.kh-infobox p{margin:6px 0 0}
 
 .st{display:inline-block;min-width:20px;text-align:center;font-weight:800;border-radius:4px;padding:0 4px;margin-right:4px}
 .st.ok{color:var(--ok);background:var(--ok-soft)}
@@ -775,7 +779,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "FP1K9L0S3FvwS1SXJRmySQ==", "i": "K7lIrfzOiUqi0z66", "c": "ODeP4iznEG2QF6sfjct78O8s", "n": 150000};
+const PWCHK={"s": "vBQ+tzGMucpPbMTgJlbH9Q==", "i": "b6gxZ7DgV8E6M8Mj", "c": "Z3bVZZDjT3+oQAv6e9wxssDY", "n": 150000};
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
   d.innerHTML=`<form class="pwbox" autocomplete="off"><h3 style="margin:0 0 6px">Afgeschermd</h3><p class="meta" style="margin:0 0 10px">De voorwaarden per geldverstrekker zijn afgeschermd. Vul het wachtwoord in.</p><input type="password" class="q" placeholder="Wachtwoord" aria-label="Wachtwoord"><div class="pwe" style="color:#b00020;font-size:14px;min-height:1.2em;margin:6px 0"></div><button class="btn primary" type="submit">Openen</button> <button class="btn s" type="button" data-x>Annuleren</button></form>`;
@@ -1291,7 +1295,7 @@ const KH=[
  {id:"proc",q:"Wat is verder belangrijk?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["overbrug","Overbruggingskrediet nodig",["overbrugging"]],["aflossen","Veel boetevrij kunnen aflossen",["boetevrij_aflossen"]],["meenemen","Hypotheek later kunnen meenemen",["meeneemregeling"]],["dagrente","Dagrente bij passeren",["offerte_dagrente"]],["middeling","Rentemiddeling",["rentemiddeling"]],["eo","Execution only",["execution_only"]],["av","Aflossingsvrij deel",["aflossingsvrij_max"]],["tijdverhuur","Woning tijdelijk verhuren",["tijdverhuur"]],["maatwerk","Maatwerk / explain nodig",["maatwerk_explain"]],["autoverlaging","Rente daalt automatisch bij lagere LTV",["rente_auto_verlaging"]],["bedenktijd","Rentebedenktijd",["rentebedenktijd"]],["bankgarantie","Bankgarantie",["bankgarantie"]]]}
 ];
 const KHPAGES=[["doel","nhg","ink","var"],["schuld","fam","pand","proc"],["bedragen"]];
-const khAns={}; const khNum={w:0,h:0,a:0}; let khI=0; let khOnlyOk=false; const khPages=KHPAGES.length;
+const khAns={}; const khNum={w:0,h:0,a:0}; let khI=0; let khOnlyOk=false; let khSortCol="score",khSortDir=1,khInfoOpen=false; const khPages=KHPAGES.length;
 const KHD=DATA.kh||{};
 function khStatus(c){if(!c)return "na";const t=((c.short||"")+" | "+(c.value||"")).toLowerCase(), sh=(c.short||"").toLowerCase().trim();
   if(/^(nee|niet|geen)\b/.test(sh)||/niet mogelijk|niet toegestaan|uitgesloten|niet geaccepteerd|wordt niet geaccepteerd|accepteren (we )?geen|niet in behandeling/.test(sh)) return "no";
@@ -1371,6 +1375,10 @@ function khResult(quiet){
   if(khNum.a>0)cols.push({label:`Leeftijd ${khNum.a}`,f:l=>khNumCells(l)[khLtv()!=null?1:0]});
   const all=LENDERS.filter(l=>!l.reference).map(l=>{const cs=cols.map(c=>c.f(l));const cnt=s=>cs.filter(x=>x.s===s).length;return {l,cs,ok:cnt("ok"),no:cnt("no"),q:cnt("q"),na:cnt("na"),chk:!!KHD[l.slug]};});
   all.sort((a,b)=>(a.no-b.no)||(b.ok-a.ok)||(a.q-b.q)||(a.na-b.na)||a.l.lender.localeCompare(b.l.lender));
+  {const SO={ok:0,q:1,na:2,no:3};const c=khSortCol,d=khSortDir;
+   if(c==="name")all.sort((a,b)=>d*a.l.lender.localeCompare(b.l.lender,"nl"));
+   else if(typeof c==="number"&&c<cols.length)all.sort((a,b)=>d*(SO[a.cs[c].s]-SO[b.cs[c].s])||(a.no-b.no)||(b.ok-a.ok)||a.l.lender.localeCompare(b.l.lender));
+   else if(c==="score"&&d===-1)all.reverse();}
   const fit=all.filter(x=>x.no===0),ls=khOnlyOk?fit:all;
   const keys=khKeys();
   const ans=sel.map(x=>x.label).concat(khLtv()!=null?[`marktwaarde ${nlEur(khNum.w)}, hypotheek ${nlEur(khNum.h)} (LTV ${nlp(khLtv())}%)`]:[]).concat(khNum.a?[`leeftijd ${khNum.a}`]:[]);
@@ -1380,7 +1388,11 @@ function khResult(quiet){
   <div class="meta" style="margin-top:6px">${Object.entries(STL).map(([k,[i,t]])=>`<span class="st ${k}">${i}</span>${t}`).join(" &nbsp; ")}</div>
   <div class="kh-acts"><label class="kh-tg"><input type="checkbox" id="khOnly" ${khOnlyOk?"checked":""}> Toon alleen geldverstrekkers zonder ✕</label><span style="flex:1"></span>
   <button class="btn small" id="khLink">Kopieer link</button><button class="btn small" id="khPrint">Afdrukken / PDF</button><button class="btn small" id="khOpen">Open in vergelijking</button><button class="btn small" id="khRestart">Opnieuw</button></div></div>
-  <div class="card" style="margin-top:10px;overflow:auto"><table class="docs rtable kh-tab"><thead><tr><th>#</th><th>Geldverstrekker</th><th>Score</th>${cols.map(c=>`<th>${esc(c.label)}</th>`).join("")}</tr></thead><tbody>`+
+  <div class="card kh-infobox" id="khInfoBox" hidden><b>Hoe werkt de score?</b>
+  <p>Per geldverstrekker tellen we hoe de gekozen punten uitvallen: <span class="st ok">✓</span> past volgens de bron, <span class="st no">✕</span> niet mogelijk volgens de bron, <span class="st q">?</span> kan onder voorwaarden (lees de bron) en <span class="st na">–</span> de bron zegt er niets over. Ingevulde bedragen tellen mee als extra punten (maximale LTV, leeftijd).</p>
+  <p>Standaard staat bovenaan wie de <b>minste ✕</b> heeft, daarna de <b>meeste ✓</b>, de minste ? en de minste –. De volgorde is dus geen rangorde van ‘beste’ geldverstrekker en geen advies: rente, kosten en service tellen niet mee.</p>
+  <p>Klik op een kolomkop om te sorteren: op naam, op score, of op één gekozen punt (eerst ✓, dan ?, –, ✕). Nogmaals klikken draait de volgorde om. Klik op een cel voor de letterlijke bronpassage.</p></div>
+  <div class="card" style="margin-top:10px;overflow:auto"><table class="docs rtable kh-tab"><thead><tr><th>#</th><th class="khs" data-c="name" title="Sorteer op naam">Geldverstrekker<span class="khar">${khSortCol==="name"?(khSortDir===1?" ▲":" ▼"):""}</span></th><th class="khs" data-c="score" title="Sorteer op score">Score<span class="khar">${khSortCol==="score"?(khSortDir===1?" ▲":" ▼"):""}</span> <button type="button" class="kh-i" id="khInfo" aria-label="Uitleg score" aria-expanded="false">i</button></th>${cols.map((c,i)=>`<th class="khs" data-c="${i}" title="Sorteer op dit punt: eerst ✓, dan ?, –, ✕">${esc(c.label)}<span class="khar">${khSortCol===i?(khSortDir===1?" ▲":" ▼"):""}</span></th>`).join("")}</tr></thead><tbody>`+
   (ls.length?ls.map((x,i)=>{const why=x.cs.map((c,j)=>c.s==="no"?`${cols[j].label}: ${c.r||"niet mogelijk"}`:"").filter(Boolean);
     return `<tr class="${x.no?"kh-x":""}"><td>${i+1}</td><td><b>${esc(x.l.lender)}</b>${x.chk?` <span class="khchk" title="Status beoordeeld op basis van de bron">gecontroleerd</span>`:""}${x.l.portal?.url?`<div><a class="plink" href="${esc(x.l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}${why.length?`<div class="kh-why">✕ ${esc(why.join(" · "))}</div>`:""}</td><td class="khscore"><span class="st ok">${x.ok}</span><span class="st no">${x.no}</span><span class="st q">${x.q}</span><span class="st na">${x.na}</span></td>`+
     x.cs.map(c=>c.k?`<td data-s="${x.l.slug}" data-k="${c.k}" class="kh-c"><span class="st ${c.s}">${STL[c.s][0]}</span>${esc(c.r||"")}<span class="more" aria-hidden="true">▸</span></td>`:`<td class="kh-c"><span class="st ${c.s}">${STL[c.s][0]}</span>${esc(c.r||"")}</td>`).join("")+`</tr>`;}).join("")
@@ -1388,6 +1400,8 @@ function khResult(quiet){
   $("#khResult").innerHTML=h;
   $$("#khResult td[data-k]").forEach(td=>td.onclick=()=>showCell(td.dataset.s,td.dataset.k));
   $("#khOnly").onchange=e=>{khOnlyOk=e.target.checked;khResult(true);history.replaceState(null,"",khHash());};
+  $$("#khResult th.khs").forEach(th=>th.onclick=e=>{if(e.target.closest(".kh-i"))return;const c=th.dataset.c,v=/^\d+$/.test(c)?+c:c;if(khSortCol===v)khSortDir=-khSortDir;else{khSortCol=v;khSortDir=1;}khResult(true);});
+  {const b=$("#khInfo"),box=$("#khInfoBox");b.onclick=e=>{e.stopPropagation();khInfoOpen=!khInfoOpen;box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);if(khInfoOpen)box.scrollIntoView({block:"nearest"});};box.hidden=!khInfoOpen;b.setAttribute("aria-expanded",khInfoOpen);}
   $("#khRestart").onclick=()=>{Object.keys(khAns).forEach(k=>delete khAns[k]);khNum.w=khNum.h=khNum.a=0;khOnlyOk=false;khI=0;khRender();$("#khResult").innerHTML="";history.replaceState(null,"","#t=keuzehulp");khTop();};
   $("#khLink").onclick=()=>{const u=location.origin+location.pathname+khHash();history.replaceState(null,"",khHash());
     const done=()=>{$("#khLink").textContent="Link gekopieerd ✓";setTimeout(()=>{const b=$("#khLink");if(b)b.textContent="Kopieer link";},2000);};
@@ -1502,7 +1516,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="d2635ae03dc0";
+const BUILDVER="bc81943ec112";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
