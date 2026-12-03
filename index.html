@@ -676,8 +676,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"><div class="dhead"><div><h3 id="dTitle"></h3><div class="meta" id="dSub"></div></div><button class="x" id="dClose" aria-label="Sluiten">×</button></div><div class="dbody" id="dBody"></div></dialog>
 
-<script src="/data.js?v=590628d32a"></script>
-<script>window.QV="590628d32a";</script>
+<script src="/data.js?v=3dbf6bef3e"></script>
+<script>window.QV="3dbf6bef3e";</script>
 <script>
 const DATA = window.ACCEPTION_DATA;
 const CORPUS_B64 = "";
@@ -866,7 +866,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "a37BM0Rrjci7yRdUSmNpgQ==", "i": "BUpNMmGcOadZTSa2", "c": "FQCcgCn9kM1eBJu3JAXcyfd1", "n": 150000};
+const PWCHK={"s": "2PVi74PoLVxx2vlQxwrYCA==", "i": "y169bUeWOgjxo5ea", "c": "treluKXfsquZtizld1+PokDl", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1181,7 +1181,8 @@ const SYN_ADD3={
  offerte_details:["tekentermijn","ingang offerte","offerte bij onverkochte woning","onverkochte woning","rente bij renteherziening"],
  overbrugging_details:["looptijd overbrugging","overbrugging onverkocht","overbrugging verkocht","overbrugging nieuwbouw","opbouwproduct"],
  bouwdepot_details:["restant bouwdepot","depot na keuring","bouwdepot uitbetalen","maanden rentevergoeding"],
- box3_lening:["box 3 lening","box3 lening","vrij besteedbaar","box 3 financiering","consumptief box 3"]
+ box3_lening:["box 3 lening","box3 lening","vrij besteedbaar","box 3 financiering","consumptief box 3"],
+ overwinst:["overwinst","niet uitgekeerde winst","niet-uitgekeerde winst","niet uitgekeerd dividend","niet-uitgekeerd dividend","ingehouden winst","winstreserve","winst in de bv","dividend dga","dga dividend","uitgekeerd dividend","dividend toetsinkomen"]
 };
 for(const k in SYN_ADD3) SYN[k]=[...new Set([...(SYN[k]||[]),...SYN_ADD3[k]])];
 const ALIAS={"abn-amro":["abn","abn amro","abnamro"],"asr":["asr","a.s.r."],"nn":["nn","nationale nederlanden","nationale-nederlanden"],"rabobank":["rabo","rabobank"],
@@ -1756,7 +1757,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="69eada1a6a0d";
+const BUILDVER="19d3bdf4267d";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
