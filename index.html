@@ -676,8 +676,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"><div class="dhead"><div><h3 id="dTitle"></h3><div class="meta" id="dSub"></div></div><button class="x" id="dClose" aria-label="Sluiten">×</button></div><div class="dbody" id="dBody"></div></dialog>
 
-<script src="/data.js?v=0d5a3543e6"></script>
-<script>window.QV="0d5a3543e6";</script>
+<script src="/data.js?v=d33a6f8e00"></script>
+<script>window.QV="d33a6f8e00";</script>
 <script>
 const DATA = window.ACCEPTION_DATA;
 const CORPUS_B64 = "";
@@ -866,7 +866,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "tevxWdXPV8JpYVEz2CVOoA==", "i": "YZgRZ8W3WtLjqwag", "c": "usfbhid4LPY5OH4QdZ/aKxZ7", "n": 150000};
+const PWCHK={"s": "K6dJvwgn4tDGbM0rhK4o/g==", "i": "oLGef4AqBQnUrCZM", "c": "E2L9ysokaKDYzDhsiJiMCmch", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1104,7 +1104,7 @@ const SYN_ADD={
  renteverlenging:["rente verlengen","renteherziening","einde rentevast"],
  borgtocht_ouders:["borgstelling","leen schenk","leenschenk","familiehypotheek","kinderen helpen","ouders helpen","lening ouders","lening van ouders","lenen van ouders","onderhandse lening","familielening"],
  onderpand_types:["woonwagen","tiny house","tiny houses","chalet","stacaravan","rijksmonument","gemeentelijk monument","vve","bedrijfswoning","woon werkpand","agrarisch","koopgarant","koopstart","koopconstructie","koopconstructies","maatschappelijk gebonden eigendom"],
- oversluiten:["echtscheiding","gescheiden","scheiding","ex partner","partner uitkopen","overwaarde"],
+ oversluiten:["overwaarde"],
  nhg:["kostengrens","nhg grens"],
  verzekeringen:["overlijdensrisicoverzekering","opstalverzekering"],
  inkomen_overig:["kinderalimentatie","inkomen uit buitenland","buitenlands","wia","wao","bijstand","lijfrente","vermogen","werken in duitsland","werken in belgie","werken in het buitenland","grensarbeider","grenswerker","buitenlandse werkgever","duitsland","belgie"],
@@ -1131,7 +1131,7 @@ const SYN_ADD2={
  bouwdepot:["zelfbouw","bouwkavel","kavel","in termijnen","termijnen opnemen","bouwtermijnen","casco"],
  bouwkundig:["asbest","asbestdak","bouwkundig rapport","bouwkundige staat"],
  taxatie:["executiewaarde","taxateur","taxatiewaarde","waarde na verbouwing","vrij op naam","von"],
- rente_auto_verlaging:["herwaardering","rente omlaag","lagere ltv","rente automatisch omlaag","lagere risicoklasse","rente daalt mee","woningwaarde gestegen"],
+ rente_auto_verlaging:["rente omlaag","lagere ltv","rente automatisch omlaag","lagere risicoklasse","rente daalt mee"],
  rente_extra_aflossing:["aflossen verlaagt de rente","extra aflossen verlaagt","rente lager na aflossen","rente omlaag na aflossen"],
  kosten:["advieskosten","advieskosten meefinancieren","taxatiekosten","notariskosten","afsluitprovisie","beheerkosten","maandelijkse kosten"],
  max_ltv:["kosten koper","kosten koper meefinancieren","financiert het hoogst","hoogste financiering","boven de woningwaarde"],
@@ -1140,7 +1140,6 @@ const SYN_ADD2={
  huisbankkorting:["betaalrekening","huisbank","korting betaalrekening","klantkorting","rentekorting"],
  maatwerk_explain:["afwijken van de leennormen","leennormen afwijken","afwijken leennormen","boven de leennormen","boven de norm","meer lenen dan de norm"],
  leeftijd_looptijd:["na pensioen","na de aow","na aow","pensioengerechtigd","pensioengerechtigde","aow leeftijd","aow gerechtigd","max leeftijd","maximale leeftijd"],
- oversluiten:["restschuld","restschuldfinanciering","restschuld meefinancieren","onder water","onderwater"],
  doelgroep:["voor wie","nieuwe hypotheken","nog nieuwe","doelgroep","welke klanten","wat voor klanten"],
  beoordeling:["wie zit achter","zit achter","eigenaar","van wie is","wie is de eigenaar","moederbedrijf","investeerder"],
  rentebedenktijd:["bedenktijd rente","rente bedenktijd","bedenktijd bij verlenging"],
@@ -1156,6 +1155,35 @@ const SYN_DEL={rentemiddeling:["middelen"],bkr:["registratie"],offerte_geldighei
 for(const k in SYN_DEL) if(SYN[k]) SYN[k]=SYN[k].filter(w=>!SYN_DEL[k].includes(w));
 for(const k in SYN_ADD) SYN[k]=[...new Set([...(SYN[k]||[]),...SYN_ADD[k]])];
 for(const k in SYN_ADD2) SYN[k]=[...new Set([...(SYN[k]||[]),...SYN_ADD2[k]])];
+/* verdieping (25 kenmerken, VERDIEPING.md) */
+const SYN_ADD3={
+ werkuren:["werkuren","uren per week","maximaal aantal uren","dga percentage","dienstverband familie","werken bij familie","familiebedrijf","werkgeversverklaring familie"],
+ ondernemer_details:["max hypotheek ondernemer","nhg zzp","nhg zzper","nhg 12 maanden","prognose ondernemer","onderbouwde prognose","ondernemer financiering"],
+ renteaftrek_toets:["vervallen renteaftrek","renteaftrek toets","einde renteaftrek","renteaftrek vervalt","renteaftrek eindigt"],
+ kredieten_toets:["aantal kredieten","kredieten aflossen","krediet aflossen uit hypotheek","kredieten in de toets","lopende kredieten"],
+ leencapaciteit_afwijking:["afwijken leencapaciteit","leencapaciteit oversluiten","oversluiten zonder toets","zuiver oversluiten nhg","boven leencapaciteit"],
+ meetekenen:["meetekenen","borgstelling derde","hoofdelijk aansprakelijk derde","vruchtgebruik","familie samen kopen","aankoop met familie","derde tekent mee"],
+ senioren_lasten:["werkelijke lasten","toets op werkelijke lasten","seniorenpropositie","financieringstekort"],
+ bijzondere_woningen:["bijzondere woning","woon winkelpand","winkelpand","woonboerderij","cpo","collectief particulier opdrachtgeverschap","prefab","houtskeletbouw","groninger akte","minimale waarde onderpand","actieve vve","eisen vve","bouw in eigen beheer"],
+ waardebepaling:["waardebepaling","woz beschikking","woz waarde","woz als taxatie","hybride taxatie"],
+ ebv_ruimte:["energiebespaarbudget","ebv","ebb","duurzaam leningdeel","extra leencapaciteit energie","energiebesparende voorzieningen"],
+ labelkorting:["labelkorting","energielabelkorting","energielabel korting","duurzaamheidskorting"],
+ extra_aflossen:["minimale extra aflossing","minimum extra aflossing","extra aflossen via incasso","stoppen met aflossen","aflossing stopzetten","lagere maandlast na aflossing","kortere looptijd na aflossing"],
+ boetevrij_situaties:["boetevrij bij verkoop","boetevrij bij overlijden","boetevrij bij executie","executie","gedwongen verkoop","orv uitkering aflossen"],
+ leningdelen:["leningdelen","aantal leningdelen","minimale leningdeel","rentesplitsing","omzetten aflosvorm","aflosvorm wijzigen"],
+ tweede_hypotheek:["tweede hypotheek","2e hypotheek","hogere inschrijving","hypothecaire inschrijving"],
+ restschuld:["restschuld","restschuldfinanciering","restschuld meefinancieren","onder water","onderwater"],
+ risicoklasse_waarde:["waardestijging","herwaardering","waardedaling","woningwaarde gestegen","woningwaarde gedaald"],
+ verhuis_details:["meeverhuizen","termijn verhuisregeling","verhuisregeling termijn","rente meenemen per leningdeel","verhuisregeling details"],
+ advies_verplicht:["advies verplicht","verplicht advies","adviesgesprek verplicht"],
+ salarisrekening:["salarisrekening","salaris storten","betaalrekening verplicht"],
+ woonlastenfaciliteit:["woonlastenfaciliteit","nhg woonlastenfaciliteit"],
+ offerte_details:["tekentermijn","ingang offerte","offerte bij onverkochte woning","onverkochte woning","rente bij renteherziening"],
+ overbrugging_details:["looptijd overbrugging","overbrugging onverkocht","overbrugging verkocht","overbrugging nieuwbouw","opbouwproduct"],
+ bouwdepot_details:["restant bouwdepot","depot na keuring","bouwdepot uitbetalen","maanden rentevergoeding"],
+ box3_lening:["box 3 lening","box3 lening","vrij besteedbaar","box 3 financiering","consumptief box 3"]
+};
+for(const k in SYN_ADD3) SYN[k]=[...new Set([...(SYN[k]||[]),...SYN_ADD3[k]])];
 const ALIAS={"abn-amro":["abn","abn amro","abnamro"],"asr":["asr","a.s.r."],"nn":["nn","nationale nederlanden","nationale-nederlanden"],"rabobank":["rabo","rabobank"],
  "holland-woont":["holland woont","hollandwoont"],"de-nederlandse":["de nederlandse","dnl"],"groene-hart":["groene hart"],"orange-credit":["orange credit","orange"],
  "sociohypotheek":["socio","sociohypotheek"],"centraal-beheer":["centraal beheer","achmea"],"lloyds":["lloyds"],"iqwoon":["iqwoon","iq woon"],"bijbouwe":["bijbouwe"],
@@ -1728,7 +1756,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="14b55e4eccb5";
+const BUILDVER="e576ef2a73af";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
