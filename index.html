@@ -465,6 +465,7 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
     <div class="grid feat">
       <a class="card" href="https://verzekeringhypotheek.blinqx.tech/oplossingen/adviescoach" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/ai.svg" alt="" width="22" height="22"></div><h3>Quinn AdviesCoach</h3><p>Een coach die meekijkt in het adviesdossier: signaleert tijdens het gesprek mogelijke fouten, jij oordeelt, en aan het eind ligt de adviessamenvatting klaar. Minder uitzoek- en herstelwerk. ↗</p></a>
       <a class="card" href="https://verzekeringhypotheek.blinqx.tech/oplossingen/eblinqx/hypotheek" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/mortgage.svg" alt="" width="22" height="22"></div><h3>eBlinqx Hypotheek</h3><p>Hypotheeksoftware van oriëntatie en inventarisatie tot advies, bemiddeling en actief beheer – in één dossier. ↗</p></a>
+      <a class="card" href="https://verzekeringhypotheek.blinqx.tech/oplossingen/eblinqx/crm" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/members.svg" alt="" width="22" height="22"></div><h3>eBlinqx Connect CRM</h3><p>Klantprocessen en klantdata op één plek, met workflows en reminders. Met Connect: digitale handtekening, telefoniekoppeling, videobellen en schermdelen. ↗</p></a>
       <a class="card" href="https://verzekeringhypotheek.blinqx.tech/partners/rekentools-voor-op-de-website" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/calculate.svg" alt="" width="22" height="22"></div><h3>Rekentools voor je website</h3><p>Laat bezoekers op je eigen website rentes vergelijken en berekenen. ↗</p></a>
     </div>
 
@@ -866,7 +867,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "2PVi74PoLVxx2vlQxwrYCA==", "i": "y169bUeWOgjxo5ea", "c": "treluKXfsquZtizld1+PokDl", "n": 150000};
+const PWCHK={"s": "ppdVVdZrxB/vFZhYm8Yz6A==", "i": "clULGSgonhHl1kBY", "c": "ertfQLR6E6ul+5zzATp/kmJj", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1757,7 +1758,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="19d3bdf4267d";
+const BUILDVER="7df1de872c45";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
