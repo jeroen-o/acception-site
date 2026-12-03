@@ -448,7 +448,7 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
       <a class="card" href="/flexibel-inkomen/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/contract.svg" alt="" width="22" height="22"></div><h3>Flexibel inkomen</h3><p>Tijdelijk contract, flexwerk, IBL, perspectiefverklaring en arbeidsmarktscan – per geldverstrekker met bron.</p></a>
       <a class="card" href="/variabel-inkomen/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/euro.svg" alt="" width="22" height="22"></div><h3>Variabel inkomen</h3><p>Overwerk, onregelmatigheidstoeslag, dertiende maand en provisie – per geldverstrekker met bron.</p></a>
       <a class="card" href="/expats/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/language.svg" alt="" width="22" height="22"></div><h3>Expats en nationaliteit</h3><p>Nationaliteit, verblijfsvergunning, kennismigrant en buitenlands inkomen – per geldverstrekker met bron.</p></a>
-      <a class="card" href="/verhuisregeling/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/key.svg" alt="" width="22" height="22"></div><h3>Verhuisregeling</h3><p>Huidige rente en voorwaarden meenemen naar een volgende woning – per geldverstrekker met bron.</p></a>
+      <a class="card" href="/verhuisregeling/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/key.svg" alt="" width="22" height="22"></div><h3>Verhuisregeling</h3><p>Huidige rente meenemen naar een volgende woning – per geldverstrekker met bron.</p></a>
       <a class="card" href="/boetevrij-aflossen/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/money-bag.svg" alt="" width="22" height="22"></div><h3>Boetevrij aflossen</h3><p>Boetevrij extra aflossen, rentemiddeling en rente automatisch omlaag – per geldverstrekker met bron.</p></a>
       <a class="card" href="/taxatie/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/house-report.svg" alt="" width="22" height="22"></div><h3>Taxatie</h3><p>Taxatierapport, (Calcasa) desktoptaxatie, grenzen en geldigheid – per geldverstrekker met bron.</p></a>
       <a class="card" href="/fundering/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/house-check.svg" alt="" width="22" height="22"></div><h3>Fundering</h3><p>Funderingsrisico, houten palen, funderingsherstel en bouwkundige keuring – per geldverstrekker met bron.</p></a>
@@ -866,7 +866,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "2BGEviEWw+aLX4MmSUvGeg==", "i": "iYy2VprrBqIp8k5h", "c": "PaVP09rO8FqFzCW73zaZ3qc+", "n": 150000};
+const PWCHK={"s": "dfAzqVi7FOiqZUXabFN3yw==", "i": "ca2bpLbGxHPR+HaE", "c": "e261+t33h9l26t+MmCqzjJXG", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1258,7 +1258,7 @@ const ROUTES=[
  {w:["flexibel inkomen", "tijdelijk contract", "flexwerker", "flexwerk", "oproepkracht", "uitzendkracht", "perspectiefverklaring", "arbeidsmarktscan"],href:"/flexibel-inkomen/",txt:"Flexibel inkomen: per geldverstrekker"},
  {w:["variabel inkomen", "onregelmatig inkomen", "overwerk", "onregelmatigheidstoeslag", "dertiende maand", "13e maand", "provisie"],href:"/variabel-inkomen/",txt:"Variabel inkomen: per geldverstrekker"},
  {w:["expat", "expats", "verblijfsvergunning", "nationaliteit", "kennismigrant", "buitenlandse nationaliteit"],href:"/expats/",txt:"Expats en nationaliteit: per geldverstrekker"},
- {w:["verhuisregeling","verhuisregelingen","meeneemregeling","rente meenemen","hypotheek meenemen","rente meenemen naar nieuwe woning","voorwaarden meenemen"],href:"/verhuisregeling/",txt:"Verhuisregeling: rente en voorwaarden meenemen naar een volgende woning, per geldverstrekker"},
+ {w:["verhuisregeling","verhuisregelingen","meeneemregeling","rente meenemen","hypotheek meenemen","rente meenemen naar nieuwe woning","voorwaarden meenemen"],href:"/verhuisregeling/",txt:"Verhuisregeling: huidige rente meenemen naar een volgende woning, per geldverstrekker"},
  {w:["boetevrij aflossen", "boetevrij", "extra aflossen", "boeterente"],href:"/boetevrij-aflossen/",txt:"Boetevrij aflossen: per geldverstrekker"},
  {w:["taxatie", "desktoptaxatie", "taxatierapport", "calcasa", "modeltaxatie"],href:"/taxatie/",txt:"Taxatie: per geldverstrekker"},
  {w:["fundering", "funderingsrisico", "funderingsherstel", "houten palen", "bouwkundige keuring"],href:"/fundering/",txt:"Fundering: per geldverstrekker"},
@@ -1728,7 +1728,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="d3739bf9d147";
+const BUILDVER="3718f0ce39bb";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
