@@ -85,11 +85,12 @@
 - [Variabel inkomen: overwerk, ORT, 13e maand en provisie per geldverstrekker](https://acception.nl/variabel-inkomen/): Hoe geldverstrekkers variabel inkomen meetellen: overwerk, onregelmatigheidstoeslag (ORT), dertiende maand, provisie, bonus en toekomstige loonstijging. Pe
 - [Venn Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/venn/): Voorwaarden en acceptatiecriteria van Venn Hypotheken op Acception (afgeschermd).
 - [Verduurzamen: extra lenen, energielabelkorting en bouwdepot per geldverstrekker](https://acception.nl/verduurzaming/): Wat geldverstrekkers bieden om een woning te verduurzamen: extra lenen voor energiebesparende maatregelen (tot 106% van de marktwaarde), energielabelkortin
+- [Verhuisregeling: kun je je huidige rente en voorwaarden meenemen naar een volgende woning?](https://acception.nl/verhuisregeling/): Kun je je huidige rente en voorwaarden meenemen naar een volgende woning? Per geldverstrekker: of er een verhuisregeling (meeneemregeling) is, voor welk be
 - [Vista Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/vista/): Voorwaarden en acceptatiecriteria van Vista Hypotheken op Acception (afgeschermd).
 - [Woonboot hypotheekrente: actuele rentes voor een woonboot](https://acception.nl/woonboot-rentes/): Actuele hypotheekrente voor een woonboot: Orange Credit Woonboothypotheek (rentelijst 2-12-2026) en een berekende Rabobank-indicatie, met opslagen, kortingen en bron.
 
 ## Per onderwerp per geldverstrekker
-Er zijn 1407 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
+Er zijn 1444 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
 - [30%-regeling bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/30-procentregeling/abn-amro-overwaarde/)
 - [30%-regeling bij ABN AMRO: Ja, gebruteerd voor resterende duur](https://acception.nl/30-procentregeling/abn-amro/)
 - [30%-regeling bij Allianz Hypotheek](https://acception.nl/30-procentregeling/allianz/)
