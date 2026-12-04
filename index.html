@@ -89,9 +89,9 @@ table.matrix{border-collapse:separate;border-spacing:0;width:max-content;min-wid
 .matrix td:hover{background:var(--line-2)}
 .matrix td.empty{color:var(--muted);cursor:default}
 .matrix td.empty:hover{background:transparent}
-.cell-short{font-weight:600}
-.cell-long{color:var(--muted);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.src-ind{display:inline-block;margin-top:3px;font-size:11px;color:var(--navy-2);background:var(--line-2);border-radius:4px;padding:0 5px}
+.cell-short{font-weight:600}.matrix .cell-short{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;min-height:2.7em;hyphens:auto;overflow-wrap:anywhere}
+.cell-long{color:var(--muted);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.matrix .cell-long{line-height:1.4;height:4.2em;margin-top:2px;overflow-wrap:anywhere}
+.src-ind{display:inline-block;margin-top:3px;font-size:11px;color:var(--navy-2);background:var(--line-2);border-radius:4px;padding:0 5px}.matrix .src-ind{display:block;width:fit-content;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .lcard{padding:14px;cursor:pointer}
 .lcard h3{margin:0 0 4px;font-size:17px}
@@ -122,7 +122,7 @@ details.card summary{cursor:pointer}
 details>summary::after{content:"\25B6\00a0lees\00a0meer";color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap;margin-left:6px}details[open]>summary::after{content:"\25BC\00a0minder"}
 .more{color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap;margin-left:6px}.more::after{content:"\00a0lees\00a0meer"}
 .ctx{background:#f7f9fc;border-left:3px solid #f28c00;border-radius:4px;padding:8px 10px;margin:6px 0}.ctxh{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}.ctxt{font-size:13.5px;line-height:1.5}.ctxt mark{background:var(--mark)}
-.matrix td[data-k] .cell-short::after,.kh td[data-k] .cell-short::after{content:"\25B6\00a0lees\00a0meer";color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap;margin-left:6px}.matrix td[data-k],.kh td[data-k]{cursor:pointer}
+.matrix td[data-k]::after{content:"\25B6\00a0lees\00a0meer";display:block;margin-top:4px;color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap}.kh td[data-k] .cell-short::after{content:"\25B6\00a0lees\00a0meer";color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap;margin-left:6px}.matrix td[data-k],.kh td[data-k]{cursor:pointer}
 .topscroll{overflow-x:scroll;overflow-y:hidden;height:22px;border-bottom:1px solid var(--line-2)}
 .topscroll>div{height:1px}
 .mark{display:block;flex:none}
@@ -677,8 +677,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"><div class="dhead"><div><h3 id="dTitle"></h3><div class="meta" id="dSub"></div></div><button class="x" id="dClose" aria-label="Sluiten">×</button></div><div class="dbody" id="dBody"></div></dialog>
 
-<script src="/data.js?v=9a90bca855"></script>
-<script>window.QV="9a90bca855";</script>
+<script src="/data.js?v=e02b57b745"></script>
+<script>window.QV="e02b57b745";</script>
 <script>
 const DATA = window.ACCEPTION_DATA;
 const CORPUS_B64 = "";
@@ -787,7 +787,7 @@ $("#printBtn").onclick=()=>{ // print via nieuw venster (werkt ook in iframe/Goo
 function cellHTML(l,k){const c=l.criteria?.[k.key];
   if(!c) return `<td class="empty"><span class="cell-short">Waarschijnlijk niet</span><span class="cell-long">Informatie is niet bekend in de bronnen; vraag het na bij de geldverstrekker.</span></td>`;
   const d=docOf(l,c.sources[0]?.doc);
-  return `<td data-s="${l.slug}" data-k="${k.key}" tabindex="0"><div class="cell-short">${esc(c.short||"")}</div><div class="cell-long">${esc(c.value)}</div><span class="src-ind">${esc(d.short||d.title)}${c.sources[0]?.page?", p. "+c.sources[0].page:""}</span></td>`;}
+  return `<td data-s="${l.slug}" data-k="${k.key}" tabindex="0"><div class="cell-short">${esc(c.short||"")}</div><div class="cell-long">${esc(c.value)}</div><span class="src-ind" title="${esc(d.title||"")}">${esc(d.short||d.title)}${c.sources[0]?.page?", p. "+c.sources[0].page:""}</span></td>`;}
 function lenderHead(l){return `<label class="pin hpin"><input type="checkbox" data-pinl="${l.slug}" ${pinnedL.has(l.slug)?"checked":""} aria-label="Zet ${esc(l.lender)} vast"><span>${esc(l.lender)}</span></label><small>${esc((l.labels||[]).join(" · "))}</small>${l.portal&&l.portal.url?`<a class="hplink" href="${esc(l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a>`:""}`;}
 function critHead(k){return `<label class="pin"><input type="checkbox" data-pin="${k.key}" ${pinned.has(k.key)?"checked":""} aria-label="Zet ${esc(k.label)} vast"><span>${esc(k.label)}</span></label>`;}
 function matrixItems(cols){
@@ -867,7 +867,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "F0a8cmzVWvBx670PudUdoA==", "i": "hQDS3MK/DaiCRluD", "c": "wPHigOrZQEOmNAC0/Y9hJG7+", "n": 150000};
+const PWCHK={"s": "zE6/jf6lgFYYVVA6fUE60Q==", "i": "ImupHz82NiF9DZeY", "c": "dxgQ92HsBg06yJAal6OC5+Ut", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1765,7 +1765,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="6c9b1979274b";
+const BUILDVER="0eba3115b876";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
