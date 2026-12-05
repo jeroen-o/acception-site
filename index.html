@@ -764,8 +764,8 @@ function srcHTML(l,s){
 const QC={};
 function qLoad(k){if(!QC[k])QC[k]=fetch("/q/"+encodeURIComponent(k)+".json?v="+(window.QV||"")).then(r=>r.ok?r.json():{}).catch(()=>({}));return QC[k];}
 function qFill(root,auto){const els=[...(root||document).querySelectorAll("q.lq[data-q]")];const keys=[...new Set(els.map(e=>e.dataset.q.split("|")[1]))];
-  if(!auto)return;keys.forEach(k=>qLoad(k).then(m=>els.filter(e=>e.dataset.q.split("|")[1]===k).forEach(e=>{const [sl,,i]=e.dataset.q.split("|");const v=(m[sl]||{})[i];if(v){e.textContent=v;e.classList.remove("lq");e.removeAttribute("data-q");}else e.remove();})));}
-document.addEventListener("click",e=>{const a=e.target.closest("a[data-fitrex]");if(!a)return;e.preventDefault();const d=document.getElementById("fitrex");d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});});
+  if(!auto)return;keys.forEach(k=>qLoad(k).then(m=>els.filter(e=>e.dataset.q&&e.dataset.q.split("|")[1]===k).forEach(e=>{const [sl,,i]=e.dataset.q.split("|");const v=(m[sl]||{})[i];if(v){e.textContent=v;e.classList.remove("lq");e.removeAttribute("data-q");}else e.remove();})));}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-fitrex]");if(!a)return;e.preventDefault();const d=document.getElementById("fitrex");if(a.dataset.fitrex!=="1"){const cb=d.querySelector(`input[name=dienst][value="${a.dataset.fitrex}"]`);if(cb)cb.checked=true;}d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});});
 (()=>{const f=document.getElementById("fitrexForm");if(!f)return;f.addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("fitrexMsg");const v=n=>(f.elements[n].value||"").trim();const ds=[...f.querySelectorAll('input[name=dienst]:checked')].map(x=>x.value);
 if(!v("naam")||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))){m.textContent="Vul je naam en een geldig e-mailadres in.";return;}
 if(v("adv_email")&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("adv_email"))){m.textContent="Het e-mailadres van de adviseur is niet geldig.";return;}
@@ -900,7 +900,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Hu465jhFEf/BvxToCvzrNg==", "i": "p4h4BJoSFE0FKT66", "c": "7ydwynXgMBPNJYFdYifCZWQo", "n": 150000};
+const PWCHK={"s": "AohM5lWco/aJl1Onth656g==", "i": "W72rTEpXNRaHTga/", "c": "FlKa3vjVOzuMAL6m4nGk3zLk", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1291,6 +1291,17 @@ const ROUTES=[
  {w:["woonboot rente","woonbootrente","rente woonboot","woonboot rentes"],href:"/woonboot-rentes/",tab:"rentewb",txt:"Woonboot-rentes"},
  {w:["orv","orv","overlijdensrisicoverzekering","arbeidsongeschiktheidsverzekering","woonlastenverzekering"],href:"/orv-aov/",txt:"ORV & AOV vergelijken"},
  {w:["leidraad","afm leidraad","leidraad hypotheekadvisering"],href:"/leidraad/",txt:"AFM Leidraad Hypotheekadvisering"},
+ {w:["fitrex","fitrex diensten","fitrex taxatie","fitrex contact"],href:"https://fitrex.nl/diensten/",txt:"Fitrex: taxaties, desktoptaxaties, bouwtechnische keuringen, energielabels, FunderingsQuickscan, bankgaranties en meer via één platform",extra:' · <a href="https://fitrex.nl/diensten/" data-fitrex="1">Contactformulier →</a>'},
+ {w:["taxatie op maat", "taxaties op maat", "taxatie aanvragen", "taxatie laten doen", "taxateur", "taxateur nodig", "taxatie bedrijfspand", "taxatie recreatiewoning", "taxatie", "taxaties", "taxatierapport aanvragen"],href:"https://fitrex.nl/diensten/taxatie-op-maat/",txt:"Taxaties op maat via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/taxatie-op-maat/" data-fitrex="Taxaties op maat">Contactformulier →</a>'},
+ {w:["desktoptaxatie", "desktoptaxaties", "desktop taxatie", "desktop taxaties", "online taxatie", "calcasa aanvragen"],href:"https://fitrex.nl/diensten/desktoptaxatie/",txt:"Desktoptaxaties via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/desktoptaxatie/" data-fitrex="Desktoptaxaties">Contactformulier →</a>'},
+ {w:["bouwtechnische keuring", "bouwtechnische keuringen", "bouwkundige keuring", "bouwkundig rapport", "bouwkundige keuringen", "bouwkeuring", "bouwkundig onderzoek"],href:"https://fitrex.nl/diensten/bouwtechnische-keuringen/",txt:"Bouwtechnische keuringen via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/bouwtechnische-keuringen/" data-fitrex="Bouwtechnische keuringen">Contactformulier →</a>'},
+ {w:["aankoopbegeleiding", "aankoopmakelaar", "begeleiding bij aankoop"],href:"https://fitrex.nl/diensten/aankoopbegeleiding/",txt:"Aankoopbegeleiding via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/aankoopbegeleiding/" data-fitrex="Aankoopbegeleiding">Contactformulier →</a>'},
+ {w:["bijzonder beheer", "bijzonder beheer taxatie", "bijzonder beheer taxaties"],href:"https://fitrex.nl/diensten/bijzonder-beheer-taxaties/",txt:"Bijzonder Beheer Taxaties via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/bijzonder-beheer-taxaties/" data-fitrex="Bijzonder Beheer Taxaties">Contactformulier →</a>'},
+ {w:["bankgarantie", "bankgaranties", "waarborgsom", "nationale waarborg"],href:"https://fitrex.nl/diensten/bankgaranties/",txt:"Bankgaranties via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/bankgaranties/" data-fitrex="Bankgaranties">Contactformulier →</a>'},
+ {w:["energielabel aanvragen", "energielabel laten maken", "energielabel laten registreren", "energielabel registreren", "energieprestatie", "energieadviseur", "energielabel", "energielabels"],href:"https://fitrex.nl/diensten/energielabels/",txt:"Energielabels via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/energielabels/" data-fitrex="Energielabels">Contactformulier →</a>'},
+ {w:["notarisservice","notaris zoeken","notaris nodig","notariele diensten","notariële diensten"],href:"https://fitrex.nl/diensten/notarisservice/",txt:"Notarisservice via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/notarisservice/" data-fitrex="Notarisservice">Contactformulier →</a>'},
+ {w:["funderingsquickscan", "fundering quickscan", "funderingsonderzoek", "funderingsscan", "fundering scan"],href:"https://fitrex.nl/diensten/funderingsquickscan/",txt:"FunderingsQuickscan via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/funderingsquickscan/" data-fitrex="FunderingsQuickscan">Contactformulier →</a>'},
+ {w:["incassodienstverlening","incassobureau","incassowerkzaamheden","incasso uitbesteden","incassodienst"],href:"https://fitrex.nl/diensten/incassodienstverlening/",txt:"Incassodienstverlening via Fitrex aanvragen",extra:' · <a href="https://fitrex.nl/diensten/incassodienstverlening/" data-fitrex="Incassodienstverlening">Contactformulier →</a>'},
  {w:["starter","starters","koopstart","eerste woning","eerste huis"],href:"/starters/",txt:"Starters: voorwaarden per geldverstrekker"},
  {w:["doorstromer","doorstromers","volgende woning"],href:"/doorstromers/",txt:"Doorstromers: voorwaarden per geldverstrekker"},
  {w:["aflossingsvrij abn amro","abn amro aflossingsvrij","aflossingsvrij abn","abn aflossingsvrij","aflossingsvrije hypotheek abn amro"],href:"/aflossingsvrij/abn-amro/",txt:"Aflossingsvrij bij ABN AMRO (30%/€ 150.000; herfinancieren tot 50%)"},
@@ -1798,7 +1809,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="750dd0e3939c";
+const BUILDVER="59d55055bb4f";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
