@@ -471,11 +471,12 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
       <a class="card" href="https://fitrex.nl/diensten/" data-fitrex="1" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/house-check.svg" alt="" width="22" height="22"></div><h3>Fitrex diensten</h3><p>Taxaties, desktoptaxaties, bouwkundige keuringen, energielabels, FunderingsQuickscan, bankgaranties en meer via één platform. Vraag direct informatie aan.</p></a>
     </div>
     <details class="card" id="fitrex" style="padding:14px 16px;margin-top:12px"><summary style="cursor:pointer;font-weight:700">Fitrex diensten – contactformulier</summary>
-      <p class="meta" style="margin:8px 0 10px">Fitrex biedt diensten rond de aan- en verkoop van vastgoed via één platform. Kies de diensten waarover je informatie wilt en vul je gegevens in; je e-mailprogramma opent met een ingevuld bericht aan <b>info@fitrex.nl</b>. Acception slaat niets op. <a href="https://fitrex.nl/diensten/" target="_blank" rel="noopener">Alle diensten op fitrex.nl ↗</a></p>
+      <p class="meta" style="margin:8px 0 10px">Fitrex biedt diensten rond de aan- en verkoop van vastgoed via één platform. Kies de diensten waarover je informatie wilt en vul je gegevens in. <b>Je verstuurt het formulier vanuit je eigen e-mail:</b> na "Verstuur naar Fitrex" opent je e-mailprogramma met een ingevuld bericht aan <b>info@fitrex.nl</b>; klik daar op verzenden. Acception slaat niets op. <a href="https://fitrex.nl/diensten/" target="_blank" rel="noopener">Alle diensten op fitrex.nl ↗</a></p>
       <form id="fitrexForm" class="fx-form" novalidate>
         <fieldset class="fx-sv-list"><legend>Diensten</legend><label class="fx-sv"><input type="checkbox" name="dienst" value="Taxaties op maat"> <span><b>Taxaties op maat</b> <span class="meta">– ook recreatiewoningen en bedrijfspanden</span> <a href="https://fitrex.nl/diensten/taxatie-op-maat/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Desktoptaxaties"> <span><b>Desktoptaxaties</b> <span class="meta">– online taxatie op afstand</span> <a href="https://fitrex.nl/diensten/desktoptaxatie/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Bouwtechnische keuringen"> <span><b>Bouwtechnische keuringen</b> <span class="meta">– staat en onderhoud van een bestaand pand</span> <a href="https://fitrex.nl/diensten/bouwtechnische-keuringen/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Aankoopbegeleiding"> <span><b>Aankoopbegeleiding</b> <span class="meta">– hulp bij het kopen van een huis</span> <a href="https://fitrex.nl/diensten/aankoopbegeleiding/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Bijzonder Beheer Taxaties"> <span><b>Bijzonder Beheer Taxaties</b> <span class="meta">– onafhankelijk taxatierapport</span> <a href="https://fitrex.nl/diensten/bijzonder-beheer-taxaties/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Bankgaranties"> <span><b>Bankgaranties</b> <span class="meta">– in samenwerking met Nationale Waarborg</span> <a href="https://fitrex.nl/diensten/bankgaranties/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Energielabels"> <span><b>Energielabels</b> <span class="meta">– vaststelling van de energieprestatie</span> <a href="https://fitrex.nl/diensten/energielabels/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Notarisservice"> <span><b>Notarisservice</b> <span class="meta">– notariële diensten</span> <a href="https://fitrex.nl/diensten/notarisservice/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="FunderingsQuickscan"> <span><b>FunderingsQuickscan</b> <span class="meta">– eerste inzicht in funderingsrisico</span> <a href="https://fitrex.nl/diensten/funderingsquickscan/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Incassodienstverlening"> <span><b>Incassodienstverlening</b> <span class="meta">– buitengerechtelijke incasso</span> <a href="https://fitrex.nl/diensten/incassodienstverlening/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label></fieldset>
         <div class="fx-grid">
           <label>Naam*<input name="naam" required autocomplete="name"></label>
+          <label>Naam adviseur (optioneel)<input name="adviseur" autocomplete="off"></label>
           <label>Kantoor<input name="kantoor" autocomplete="organization"></label>
           <label>E-mail*<input name="email" type="email" required autocomplete="email"></label>
           <label>Telefoon<input name="tel" type="tel" autocomplete="tel"></label>
@@ -763,10 +764,10 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-fitrex]")
 (()=>{const f=document.getElementById("fitrexForm");if(!f)return;f.addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("fitrexMsg");const v=n=>(f.elements[n].value||"").trim();const ds=[...f.querySelectorAll('input[name=dienst]:checked')].map(x=>x.value);
 if(!v("naam")||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))){m.textContent="Vul je naam en een geldig e-mailadres in.";return;}
 if(!ds.length&&!v("bericht")){m.textContent="Kies een dienst of typ je vraag.";return;}
-const body=["Aanvraag via acception.nl","","Diensten: "+(ds.join(", ")||"-"),"Naam: "+v("naam"),"Kantoor: "+(v("kantoor")||"-"),"E-mail: "+v("email"),"Telefoon: "+(v("tel")||"-"),"Adres object: "+(v("adres")||"-"),"","Vraag/toelichting:",v("bericht")||"-"].join("\n");
+const body=["Aanvraag via acception.nl","","Diensten: "+(ds.join(", ")||"-"),"Naam: "+v("naam"),"Naam adviseur: "+(v("adviseur")||"-"),"Kantoor: "+(v("kantoor")||"-"),"E-mail: "+v("email"),"Telefoon: "+(v("tel")||"-"),"Adres object: "+(v("adres")||"-"),"","Vraag/toelichting:",v("bericht")||"-"].join("\n");
 const subj="Informatieaanvraag Fitrex"+(ds.length?" – "+ds.slice(0,3).join(", ")+(ds.length>3?" e.a.":""):"");
 location.href="mailto:info@fitrex.nl?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
-m.textContent="Je e-mailprogramma opent met het ingevulde bericht. Verstuur het daar.";});})();
+m.textContent="Je e-mailprogramma opent met het ingevulde bericht aan info@fitrex.nl. Klik daar op verzenden.";});})();
 document.addEventListener("click",e=>{const a=e.target.closest("a.lqa");if(!a)return;e.preventDefault();const q=a.closest("q[data-q]");const [sl,k,i]=q.dataset.q.split("|");a.textContent="laden…";
   qLoad(k).then(m=>{const v=(m[sl]||{})[i];if(v){q.textContent=v;q.classList.remove("lq");q.removeAttribute("data-q");}else q.remove();});});
 document.addEventListener("click",e=>{
@@ -893,7 +894,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "hFBUCp1YhwGz0uk5tGPnFA==", "i": "3eDG675vS0ZMcd3e", "c": "h2pBEAGZRCPXFa5YFYnvcusn", "n": 150000};
+const PWCHK={"s": "yvws0P6VdpVP0n23jMG3fw==", "i": "gaL88GOkKrvPRH2Z", "c": "7tVx05f4eHrQ9/rcT6zJ87Dp", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1791,7 +1792,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="1983a6ebbb84";
+const BUILDVER="1161e17ab8cf";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
