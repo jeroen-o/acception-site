@@ -72,7 +72,7 @@ input[type=search],select{font:inherit;padding:8px 10px;border:1px solid var(--l
 input[type=search]{flex:1 1 260px}
 .btn{font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn.primary{background:var(--orange);border-color:var(--accent-ink);color:#fff}
-#fitrex{scroll-margin-top:130px}.fx-sv-list{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 16px}.fx-sv-list legend{font-weight:700;padding:0 4px}.fx-sv{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}.fx-sv input{margin-top:3px}.fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.fx-grid label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}.fx-grid .fx-wide{grid-column:1/-1}.fx-grid input,.fx-grid textarea{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#fitrex{scroll-margin-top:130px}.fx-sv-list{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 16px}.fx-sv-list legend{font-weight:700;padding:0 4px}.fx-sv{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}.fx-sv input{margin-top:3px}.fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.fx-grid label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}.fx-grid .fx-wide{grid-column:1/-1}.fx-grid .fx-h{font-weight:700;font-size:14px;color:var(--navy-2);border-bottom:1px solid var(--line-2);padding-bottom:3px;margin-top:4px}.fx-grid input,.fx-grid textarea{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .btn.small{padding:4px 9px;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
 .chip{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -475,11 +475,16 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
       <form id="fitrexForm" class="fx-form" novalidate>
         <fieldset class="fx-sv-list"><legend>Diensten</legend><label class="fx-sv"><input type="checkbox" name="dienst" value="Taxaties op maat"> <span><b>Taxaties op maat</b> <span class="meta">– ook recreatiewoningen en bedrijfspanden</span> <a href="https://fitrex.nl/diensten/taxatie-op-maat/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Desktoptaxaties"> <span><b>Desktoptaxaties</b> <span class="meta">– online taxatie op afstand</span> <a href="https://fitrex.nl/diensten/desktoptaxatie/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Bouwtechnische keuringen"> <span><b>Bouwtechnische keuringen</b> <span class="meta">– staat en onderhoud van een bestaand pand</span> <a href="https://fitrex.nl/diensten/bouwtechnische-keuringen/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Aankoopbegeleiding"> <span><b>Aankoopbegeleiding</b> <span class="meta">– hulp bij het kopen van een huis</span> <a href="https://fitrex.nl/diensten/aankoopbegeleiding/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Bijzonder Beheer Taxaties"> <span><b>Bijzonder Beheer Taxaties</b> <span class="meta">– onafhankelijk taxatierapport</span> <a href="https://fitrex.nl/diensten/bijzonder-beheer-taxaties/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Bankgaranties"> <span><b>Bankgaranties</b> <span class="meta">– in samenwerking met Nationale Waarborg</span> <a href="https://fitrex.nl/diensten/bankgaranties/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Energielabels"> <span><b>Energielabels</b> <span class="meta">– vaststelling van de energieprestatie</span> <a href="https://fitrex.nl/diensten/energielabels/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Notarisservice"> <span><b>Notarisservice</b> <span class="meta">– notariële diensten</span> <a href="https://fitrex.nl/diensten/notarisservice/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="FunderingsQuickscan"> <span><b>FunderingsQuickscan</b> <span class="meta">– eerste inzicht in funderingsrisico</span> <a href="https://fitrex.nl/diensten/funderingsquickscan/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label><label class="fx-sv"><input type="checkbox" name="dienst" value="Incassodienstverlening"> <span><b>Incassodienstverlening</b> <span class="meta">– buitengerechtelijke incasso</span> <a href="https://fitrex.nl/diensten/incassodienstverlening/" target="_blank" rel="noopener" class="meta">info ↗</a></span></label></fieldset>
         <div class="fx-grid">
+          <div class="fx-wide fx-h">Jouw gegevens</div>
           <label>Naam*<input name="naam" required autocomplete="name"></label>
-          <label>Naam adviseur (optioneel)<input name="adviseur" autocomplete="off"></label>
-          <label>Kantoor<input name="kantoor" autocomplete="organization"></label>
           <label>E-mail*<input name="email" type="email" required autocomplete="email"></label>
           <label>Telefoon<input name="tel" type="tel" autocomplete="tel"></label>
+          <div class="fx-wide fx-h">Adviseur (optioneel)</div>
+          <label>Naam adviseur<input name="adviseur" autocomplete="off"></label>
+          <label>Kantoor<input name="kantoor" autocomplete="organization"></label>
+          <label>E-mail adviseur<input name="adv_email" type="email" autocomplete="off"></label>
+          <label>Telefoon adviseur<input name="adv_tel" type="tel" autocomplete="off"></label>
+          <div class="fx-wide fx-h">Aanvraag</div>
           <label class="fx-wide">Adres object (optioneel)<input name="adres" placeholder="straat, huisnummer, plaats"></label>
           <label class="fx-wide">Vraag of toelichting<textarea name="bericht" rows="4"></textarea></label>
         </div>
@@ -763,8 +768,9 @@ function qFill(root,auto){const els=[...(root||document).querySelectorAll("q.lq[
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-fitrex]");if(!a)return;e.preventDefault();const d=document.getElementById("fitrex");d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});});
 (()=>{const f=document.getElementById("fitrexForm");if(!f)return;f.addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("fitrexMsg");const v=n=>(f.elements[n].value||"").trim();const ds=[...f.querySelectorAll('input[name=dienst]:checked')].map(x=>x.value);
 if(!v("naam")||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))){m.textContent="Vul je naam en een geldig e-mailadres in.";return;}
+if(v("adv_email")&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("adv_email"))){m.textContent="Het e-mailadres van de adviseur is niet geldig.";return;}
 if(!ds.length&&!v("bericht")){m.textContent="Kies een dienst of typ je vraag.";return;}
-const body=["Aanvraag via acception.nl","","Diensten: "+(ds.join(", ")||"-"),"Naam: "+v("naam"),"Naam adviseur: "+(v("adviseur")||"-"),"Kantoor: "+(v("kantoor")||"-"),"E-mail: "+v("email"),"Telefoon: "+(v("tel")||"-"),"Adres object: "+(v("adres")||"-"),"","Vraag/toelichting:",v("bericht")||"-"].join("\n");
+const body=["Aanvraag via acception.nl","","Diensten: "+(ds.join(", ")||"-"),"Aanvrager","Naam: "+v("naam"),"E-mail: "+v("email"),"Telefoon: "+(v("tel")||"-"),"","Adviseur","Naam adviseur: "+(v("adviseur")||"-"),"Kantoor: "+(v("kantoor")||"-"),"E-mail adviseur: "+(v("adv_email")||"-"),"Telefoon adviseur: "+(v("adv_tel")||"-"),"","Adres object: "+(v("adres")||"-"),"","Vraag/toelichting:",v("bericht")||"-"].join("\n");
 const subj="Informatieaanvraag Fitrex"+(ds.length?" – "+ds.slice(0,3).join(", ")+(ds.length>3?" e.a.":""):"");
 location.href="mailto:info@fitrex.nl?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
 m.textContent="Je e-mailprogramma opent met het ingevulde bericht aan info@fitrex.nl. Klik daar op verzenden.";});})();
@@ -894,7 +900,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "yvws0P6VdpVP0n23jMG3fw==", "i": "gaL88GOkKrvPRH2Z", "c": "7tVx05f4eHrQ9/rcT6zJ87Dp", "n": 150000};
+const PWCHK={"s": "Hu465jhFEf/BvxToCvzrNg==", "i": "p4h4BJoSFE0FKT66", "c": "7ydwynXgMBPNJYFdYifCZWQo", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1792,7 +1798,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="1161e17ab8cf";
+const BUILDVER="750dd0e3939c";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
