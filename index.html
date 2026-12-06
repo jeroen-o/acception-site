@@ -706,8 +706,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"><div class="dhead"><div><h3 id="dTitle"></h3><div class="meta" id="dSub"></div></div><button class="x" id="dClose" aria-label="Sluiten">×</button></div><div class="dbody" id="dBody"></div></dialog>
 
-<script src="/data.js?v=46857230c9"></script>
-<script>window.QV="46857230c9";</script>
+<script src="/data.js?v=f37a54c016"></script>
+<script>window.QV="f37a54c016";</script>
 <script>
 const DATA = window.ACCEPTION_DATA;
 const CORPUS_B64 = "";
@@ -905,7 +905,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "HEUQsSJcVNSiZG/lIZr2aA==", "i": "n/YDRx7Ehs1T1OIh", "c": "DiTSk256D80+Llro1fkepHQ3", "n": 150000};
+const PWCHK={"s": "UxZr7VT+I8EahaMj6qjZug==", "i": "LrEo3KKs8ldYYia9", "c": "qfvMi9tKc5TOGVowDj8EdsM5", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -945,7 +945,7 @@ function showProfile(slug){
 function renderDocs(){
   let h=`<thead><tr><th>Geldverstrekker</th><th>Document</th><th>Type</th><th>Versie</th><th>Links</th></tr></thead><tbody>`;
   h+=`<tr><td colspan="5" style="background:var(--orange-soft);font-weight:700">Achtergrond &amp; normen</td></tr>`;
-  [["NHG","Voorwaarden & Normen 2026-1","normen","https://www.nhg.nl/kennis-innovatie/voorwaarden-en-normen-2026/"],["Nibud","Hypotheek afsluiten (leennormen, verantwoord lenen)","achtergrond","https://www.nibud.nl/onderwerpen/wonen/hypotheek-afsluiten/"],["NVHP","Woningverzilveraar – verzilverhypotheken vergelijken","achtergrond","https://woningverzilveraar.nl/"],["AFM","Leidraad Hypotheekadvisering (april 2026)","toezicht",""],["AFM","Sectorbrief hypotheekacceptatiebeleid (25 juli 2022)","toezicht","https://www.afm.nl/nl-nl/sector/actueel/2022/juli/sectorbrief-acceptatiebeleid"],["Rijksoverheid","Hypotheek aanvragen: wat moet ik regelen?","achtergrond","https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huis-kopen/hypotheek-aanvragen-wat-moet-ik-regelen"],["Hypotheekbond","Hypotheekrente-overzicht","rentes","https://consumenten.hypotheekbond.nl/rekentools/hypotheekrente-overzicht/"],["Looptijdrente.nl","Looptijdrente berekenen en vergelijken","rentes","https://www.looptijdrente.nl/"],["HDN","Marktcijfers","marktcijfers","https://hdn.nl/marktcijfers/"],["CBS","Financieel risico hypotheekschuld; eigenwoningbezitters (85162NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85162NED/table"],["CBS","Voorraad woningen; eigendom (86286NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86286NED/table"],["CBS","Bestaande koopwoningen; verkoopprijzen, prijsindex 2020=100 (85773NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85773NED/table"],["ECB / DNB","MFI-rentestatistiek en balansstatistiek Nederland (woninghypotheken)","marktcijfers","https://data.ecb.europa.eu/data/datasets/MIR"],["AFM","Register financiële dienstverleners (Wft)","marktcijfers","https://www.afm.nl/nl-nl/sector/registers/vergunningenregisters/financiele-dienstverleners"],["CDFD","Statistieken Wft-examens en adviesbevoegdheid","marktcijfers","https://cdfd.nl/overzicht-downloads/"],["NHG","Jaarverslag 2025","marktcijfers","https://www.nhg.nl/media/02gbovk4/jaarverslag_nhg_2025-definitief-18-6.pdf"]].forEach(([a,b,c,u])=>{h+=`<tr><td>${a}</td><td>${esc(b)}</td><td>${c}</td><td></td><td><a href="${u}" target="_blank" rel="noopener">online ↗</a></td></tr>`;});
+  [["NHG","Voorwaarden & Normen 2026-1","normen","https://www.nhg.nl/kennis-innovatie/voorwaarden-en-normen-2026/"],["Nibud","Hypotheek afsluiten (leennormen, verantwoord lenen)","achtergrond","https://www.nibud.nl/onderwerpen/wonen/hypotheek-afsluiten/"],["NVHP","Woningverzilveraar – verzilverhypotheken vergelijken","achtergrond","https://woningverzilveraar.nl/"],["AFM","Leidraad Hypotheekadvisering (april 2026)","toezicht",""],["AFM","Sectorbrief hypotheekacceptatiebeleid (25 juli 2022)","toezicht","https://www.afm.nl/nl-nl/sector/actueel/2022/juli/sectorbrief-acceptatiebeleid"],["Rijksoverheid","Hypotheek aanvragen: wat moet ik regelen?","achtergrond","https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huis-kopen/hypotheek-aanvragen-wat-moet-ik-regelen"],["Hypotheekbond","Hypotheekrente-overzicht","rentes","https://consumenten.hypotheekbond.nl/rekentools/hypotheekrente-overzicht/"],["Looptijdrente.nl","Looptijdrente berekenen en vergelijken","rentes","https://www.looptijdrente.nl/"],["HDN","Marktcijfers","marktcijfers","https://hdn.nl/marktcijfers/"],["CBS","Financieel risico hypotheekschuld; eigenwoningbezitters (85162NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85162NED/table"],["CBS","Voorraad woningen; eigendom (86286NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86286NED/table"],["CBS","Bestaande koopwoningen; verkoopprijzen, prijsindex 2020=100 (85773NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85773NED/table"],["ECB / DNB","MFI-rentestatistiek en balansstatistiek Nederland (woninghypotheken)","marktcijfers","https://data.ecb.europa.eu/data/datasets/MIR"],["AFM","Register financiële dienstverleners (Wft)","marktcijfers","https://www.afm.nl/nl-nl/sector/registers/vergunningenregisters/financiele-dienstverleners"],["CDFD","Statistieken Wft-examens en adviesbevoegdheid","marktcijfers","https://cdfd.nl/overzicht-downloads/"],["NHG","Jaarverslag 2025","marktcijfers","https://www.nhg.nl/media/02gbovk4/jaarverslag_nhg_2025-definitief-18-6.pdf"],["Ministerie van Financiën","Miljoenennota 2027, bijlage Fiscale regelingen (tabel 4.3.2)","marktcijfers","https://www.rijksfinancien.nl/miljoenennota/2027/bijlage?phase=OWB"],["Belastingdienst","Eigen woning: eigenwoningforfait, Wet Hillen, aftrektarief","marktcijfers","https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning"],["Rijksoverheid","Jaarverslagen BZK/VRO en begroting VRO 2027 (huurtoeslag)","marktcijfers","https://www.rijksfinancien.nl/memorie-van-toelichting/2027/OWB/XXII"]].forEach(([a,b,c,u])=>{h+=`<tr><td>${a}</td><td>${esc(b)}</td><td>${c}</td><td></td><td><a href="${u}" target="_blank" rel="noopener">online ↗</a></td></tr>`;});
   h+=`<tr><td colspan="5" style="background:var(--orange-soft);font-weight:700">Adviseursportalen</td></tr>`;
   LENDERS.forEach(l=>{h+=`<tr><td>${esc(l.lender)}</td><td>${esc(l.portal?.label||"")}${l.portal?.note?`<div class="meta">${esc(l.portal.note)}</div>`:""}</td><td>adviseursportaal</td><td></td><td>${portalHTML(l)}</td></tr>`;});
   h+=`<tr><td colspan="5" style="background:var(--orange-soft);font-weight:700">Documenten</td></tr>`;
@@ -1351,6 +1351,7 @@ const ROUTES=[
  {w:["marktcijfers","hdn","marktaandeel","marktaandelen","hypotheekmarkt","aantal aanvragen"],tab:"markt",txt:"HDN-marktcijfers"},
  {w:["aantal hypotheekadviseurs","hypotheekadviseurs","aantal adviseurs","adviseurs hypothecair krediet","aantal adviesbureaus","aantal kantoren","afm register","afm-register","cdfd","nhg garanties","aantal nhg garanties"],tab:"markt",txt:"Adviseurs, kantoren en NHG-garanties (Marktcijfers)"},
  {w:["woningverkopen","verkochte woningen","aantal transacties","gemiddelde verkoopprijs","huizenprijzen","hypotheekproductie","nieuwe hypotheken","gemiddelde hypotheekrente","marktcijfers per maand","marktcijfers per kwartaal","marktcijfers per jaar"],tab:"markt",txt:"Hypotheekmarkt per maand, kwartaal, halfjaar of jaar (Marktcijfers)"},
+ {w:["kosten hypotheekrenteaftrek","budgettair belang hypotheekrenteaftrek","hypotheekrenteaftrek miljoenennota","fiscaal voordeel eigen woning","belastingvoordeel eigen woning","huurtoeslag","wet hillen","eigenwoningforfait percentage","maximaal aftrektarief"],tab:"markt",txt:"Fiscaal: hypotheekrenteaftrek, eigenwoningforfait en huurtoeslag per jaar (Marktcijfers)"},
  {w:["cbs","woningvoorraad","aantal woningen","eigen woningen","overwaarde nederland","totale overwaarde","totale hypotheekschuld","hypotheekschuld nederland","hypotheekvrij","hypotheekvrije woningen"],tab:"markt",txt:"CBS: woningen en hypotheken per jaar (Marktcijfers)"},
  {w:["nhg grens","nhg-grens","kostengrens","nhg kostengrens","kostengrens nhg","grens nhg","nhg maximum","maximale nhg","nhg bedrag"],href:"/nhg/",txt:"NHG Voorwaarden & Normen: kostengrens en normen (en wijzigingen 2027)"},
  {w:["nhg 2027","nhg-grens 2027","nhg grens 2027","nieuwe nhg","voorwaarden en normen 2027","v&n 2027"],href:"/nhg-2027/",txt:"NHG Voorwaarden & Normen 2027 – wijzigingen"},
@@ -1619,14 +1620,16 @@ function initSector(){
 /* ---------- CBS: woningen en hypotheken per jaar ---------- */
 function initCBS(){
   const C=DATA.cbs, box=$("#cbsBlok"); if(!C||!box)return;
-  const jaren=Object.keys(C.hyp).sort().reverse();
+  const FI=DATA.fiscaal||null;
+  const jaren=[...new Set([...Object.keys(C.hyp),...Object.keys(C.voorraad),...(FI?Object.keys(FI.belang.jaren):[]),...(FI?Object.keys(FI.huurtoeslag.jaren).filter(y=>y<=String(new Date().getFullYear()+1)):[])])].sort().reverse();
+  const jaar0=Object.keys(C.hyp).sort().reverse()[0];
   const T=C.tabellen, vl=t=>y=>(T[t].voorlopig||[]).includes(y);
   const pct=(a,b)=>b?nl(a/b*100,1)+"%":"";
   const src=t=>`<a href="${esc(T[t].url)}" target="_blank" rel="noopener">CBS ${esc(T[t].id)} ↗</a>`;
   const row=(l,v,p,cls)=>`<tr${cls?` class="${cls}"`:""}><td>${l}</td><td class="rnum">${v}</td><td class="rnum">${p||""}</td></tr>`;
   const blk=(h,rows,voet)=>`<div class="cbs-b"><table class="docs cbs-t"><thead><tr><th colspan="3">${h}</th></tr></thead><tbody>${rows.join("")}</tbody></table>${voet?`<div class="sub">${voet}</div>`:""}</div>`;
   const draw=y=>{
-    const H=C.hyp[y], a=H.tot, m=H.met||{}, z=H.zonder||{}, V=C.voorraad[y], n=a.huishoudens*1000;
+    const H=C.hyp[y]||null, a=H?H.tot:null, m=H?(H.met||{}):{}, V=C.voorraad[y], n=a?a.huishoudens*1000:0;
     const eur=v=>"€ "+nl(Math.round(v*1000)), mln=v=>nl(Math.round(v));
     const b=[];
     if(V){b.push(blk(`Woningvoorraad op 1 januari ${y}`,[
@@ -1638,7 +1641,8 @@ function initCBS(){
       row("Huur: overige rechtspersonen",nl(V.overig),pct(V.overig,V.totaal)),
       row("Eigendom onbekend",nl(V.onbekend),pct(V.onbekend,V.totaal))],"Bron: "+src("voorraad")+(vl("voorraad")(y)?" · voorlopig":"")));}
     else b.push(`<div class="cbs-b"><div class="card empty-state" style="margin:0">Woningvoorraad naar eigendom: CBS 86286NED begint bij 2021.</div></div>`);
-    b.push(blk(`Eigen woningen op 1 januari ${y}`,[
+    if(!a)b.push(`<div class="cbs-b"><div class="card empty-state" style="margin:0">CBS-cijfers over eigen woningen, LTV en LTI voor ${y} zijn er nog niet (CBS 85162NED publiceert in het najaar over het jaar ervoor).</div></div>`);
+    if(a){b.push(blk(`Eigen woningen op 1 januari ${y}`,[
       row("<b>Huishoudens met eigen woning</b>","<b>"+nl(n)+"</b>",V?pct(n,V.totaal):"","tot"),
       row("Gemiddelde waarde woning",eur(a.waarde_gem),"100%"),
       row("Gemiddelde hypotheekschuld",eur(a.schuld_gem),pct(a.schuld_gem,a.waarde_gem)),
@@ -1655,18 +1659,35 @@ function initCBS(){
     b.push(blk(`Loan-to-value eigen woningen ${y}`,L.map((v,i)=>row(LL[i],nl(Math.round(v*1000)),pct(v,a.huishoudens))),"Aantal huishoudens per klasse hypotheekschuld / woningwaarde · "+src("hyp")));
     if(a.lti&&a.lti.some(v=>v)){const LI=["Hypotheekvrij","Schuld 0 tot 2 × bruto-inkomen","2 tot 4 × bruto-inkomen","4 × bruto-inkomen of meer"];
       b.push(blk(`Loan-to-income eigen woningen ${y}`,a.lti.map((v,i)=>row(LI[i],nl(Math.round(v*1000)),pct(v,a.huishoudens))),"Aantal huishoudens per klasse hypotheekschuld / bruto-inkomen · "+src("hyp")));}
-    else b.push(`<div class="cbs-b"><div class="card empty-state" style="margin:0">Voor ${y} geeft CBS geen inkomensgegevens (pas vanaf 2011).</div></div>`);
+    else b.push(`<div class="cbs-b"><div class="card empty-state" style="margin:0">Voor ${y} geeft CBS geen inkomensgegevens (pas vanaf 2011).</div></div>`);}
+    if(FI){const B=FI.belang.jaren[y],P=FI.parameters.jaren[y],HT=FI.huurtoeslag.jaren[y],ea=v=>(v<0?"−":"")+nl(Math.abs(v));
+      const lk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
+      if(B){const real=+y<=FI.belang.realisatie_tm, aftr=B.renteaftrek+B.financieringskosten+B.erfpacht+B.hillen, net=aftr+B.ewf;
+        const pr=[row("Hypotheekrenteaftrek",ea(B.renteaftrek),""),row("Aftrek financieringskosten eigen woning",ea(B.financieringskosten),""),row("Aftrek erfpacht, opstal en beklemming",ea(B.erfpacht),""),row("Aftrek geen of geringe eigenwoningschuld (Wet Hillen)",ea(B.hillen),""),
+          row("Eigenwoningforfait (opbrengst)",ea(B.ewf),""),row("<b>Saldo (× € 1 mln)</b> <span class=\"calc\">berekend</span>","<b>"+ea(net)+"</b>","","tot")];
+        if(a){const hh=a.huishoudens*1000, hm=(H.met&&H.met.huishoudens)?H.met.huishoudens*1000:null;
+          pr.push(row("Per huishouden met eigen woning, per jaar <span class=\"calc\">berekend</span>","€ "+nl(Math.round(net*1e6/hh)),""));
+          if(hm){pr.push(row("Per huishouden met hypotheek, per jaar <span class=\"calc\">berekend</span>","€ "+nl(Math.round(net*1e6/hm)),""));pr.push(row("Per huishouden met hypotheek, per maand <span class=\"calc\">berekend</span>","€ "+nl(Math.round(net*1e6/hm/12)),""));}}
+        b.push(blk(`Budgettair belang eigen woning ${y} (${real?"realisatie":"raming"})`,pr,`× € 1 mln, + = derving voor de schatkist, − = opbrengst. Bron: ${lk(FI.belang.url,"Miljoenennota 2027, tabel 4.3.2")}. Let op: volgens de Miljoenennota zijn de bedragen van de aftrekposten “(vaak) niet direct optelbaar”; het saldo en de bedragen per huishouden zijn daarom een indicatieve eigen berekening${a?" (huishoudens: CBS 85162NED)":""}.`));}
+      if(P){const pr=[row("Eigenwoningforfait (WOZ € 75.000 tot € "+nl(P.ewf_grens)+")",nl(P.ewf_pct,2)+"% van de WOZ-waarde",""),row("Boven € "+nl(P.ewf_grens),"+ 2,35% over het meerdere",""),row("Wet Hillen: nog in aanmerking",esc(P.hillen_pct),"")];
+        if(P.max_aftrek)pr.push(row("Maximaal aftrektarief hypotheekrente",esc(P.max_aftrek),""));
+        b.push(blk(`Fiscale regels eigen woning ${y}`,pr,`Bron: ${lk(P.url,"Belastingdienst, eigen woning "+y)}${P.max_aftrek?" · "+lk(P.max_aftrek_url,"Belastingdienst, tariefsaanpassing eigen woning"):""}`));}
+      if(HT){const pr=[row("Uitgaven huurtoeslag (× € 1 mln)",nl(Math.round(HT.uitgaven/1000)),"")];
+        if(HT.ontvangers_mln){pr.push(row("Huishoudens met huurtoeslag","circa "+nl(HT.ontvangers_mln,HT.ontvangers_mln%0.1?2:1).replace(/,?0+$/,"")+" mln",""));
+          const pj=HT.uitgaven*1000/(HT.ontvangers_mln*1e6);pr.push(row("Gemiddeld per ontvanger, per jaar <span class=\"calc\">berekend</span>","€ "+nl(Math.round(pj)),""));pr.push(row("Gemiddeld per ontvanger, per maand <span class=\"calc\">berekend</span>","€ "+nl(Math.round(pj/12)),""));}
+        b.push(blk(`Huurtoeslag ${y} (${HT.soort})`,pr,`Bron: ${lk(HT.url,HT.soort==="raming"?"Begroting VRO 2027":"Rijksjaarverslag")}${HT.ontvangers_mln?"":". Aantal ontvangers voor dit jaar niet in de bron"}.`));}
+    }
     $("#cbsGrid").innerHTML=b.join("");};
-  const trend=jaren.slice().reverse();
-  box.innerHTML=`<div class="card" style="margin-top:12px;padding:16px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h3 style="margin:0">Woningen en hypotheken in Nederland (CBS)</h3>
-   <label class="sub" style="display:flex;gap:6px;align-items:center;margin:0">Jaar <select id="cbsJaar">${jaren.map(y=>`<option value="${y}">${y}${(T.hyp.voorlopig||[]).includes(y)?" (voorlopig)":""}</option>`).join("")}</select></label></div>
-   <div class="sub">Stand per 1 januari van het jaar · CBS StatLine, open data (CC BY 4.0) · geraadpleegd ${esc(fdate(C.geraadpleegd))} · regels met <span class="calc">berekend</span> zijn eigen rekenuitkomsten op basis van CBS-cijfers, geen CBS-cijfer.</div>
+  const trend=Object.keys(C.hyp).sort();
+  box.innerHTML=`<div class="card" style="margin-top:12px;padding:16px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h3 style="margin:0">Woningen, hypotheken en fiscaal per jaar</h3>
+   <label class="sub" style="display:flex;gap:6px;align-items:center;margin:0">Jaar <select id="cbsJaar">${jaren.map(y=>`<option value="${y}">${y}${(T.hyp.voorlopig||[]).includes(y)?" (voorlopig)":""}${!C.hyp[y]?" (deels)":""}</option>`).join("")}</select></label></div>
+   <div class="sub">CBS-cijfers: stand per 1 januari van het jaar · CBS StatLine, open data (CC BY 4.0). Fiscaal: Miljoenennota 2027 en Belastingdienst. Huurtoeslag: rijksjaarverslagen en begroting VRO · geraadpleegd ${esc(fdate(C.geraadpleegd))} · regels met <span class="calc">berekend</span> zijn eigen rekenuitkomsten op basis van CBS-cijfers, geen CBS-cijfer.</div>
    <div id="cbsGrid" class="cbs-g"></div>
    <div class="charts" style="margin-top:6px">
     <div class="card chart"><h3>Gemiddelde waarde eigen woning</h3><div class="sub">per 1 januari, in euro</div>${vbars(trend.map(y=>({l:y,x:"’"+y.slice(2),v:C.hyp[y].tot.waarde_gem*1000})),{fmt:v=>"€ "+nl(v),yfmt:v=>"€ "+nl(v/1000)+"k",every:2})}<div class="src">Bron: ${src("hyp")}</div></div>
     <div class="card chart"><h3>Aandeel hypotheekvrije eigenaren</h3><div class="sub">per 1 januari, % van de huishoudens met eigen woning</div>${vbars(trend.map(y=>({l:y,x:"’"+y.slice(2),v:C.hyp[y].tot.ltv[0]/C.hyp[y].tot.huishoudens*100})),{fmt:v=>nl(v,1)+"%",yfmt:v=>nl(v)+"%",every:2})}<div class="src">Bron: ${src("hyp")}</div></div>
    </div></div>`;
-  const sel=$("#cbsJaar"); sel.onchange=()=>draw(sel.value); draw(jaren[0]);
+  const sel=$("#cbsJaar"); sel.value=jaar0; sel.onchange=()=>draw(sel.value); draw(jaar0);
 }
 function initMarkt(){
   const H=DATA.hdn; if(!H){if(DATA.cbs||DATA.markt){$("#marktBody").innerHTML=`<div id="perBlok"></div><div id="sectorBlok"></div><div id="cbsBlok"></div>`;initPeriode();initSector();initCBS();return;}$("#marktBody").innerHTML=`<div class="card empty-state">Geen marktcijfers beschikbaar.</div>`;$("nav button[data-tab=markt]").remove();return;}
@@ -1951,7 +1972,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="43b304367da5";
+const BUILDVER="41714c5325ab";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
