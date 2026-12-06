@@ -159,6 +159,10 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
 .ans h3{margin:0 0 6px;font-size:15px}
 .ans .row{border-top:1px solid var(--line-2);padding:10px 0;display:grid;grid-template-columns:200px 1fr;gap:12px}
 @media (max-width:700px){.ans .row{grid-template-columns:1fr}}
+.cbs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:12px;align-items:start}
+.cbs-t th{text-align:left;font-size:14px;white-space:normal;position:static!important;top:auto}.cbs-t thead{position:static!important}.cbs-t td{white-space:normal;overflow-wrap:anywhere}.cbs-t td.rnum{white-space:nowrap}
+@media(max-width:600px){.cbs-t{font-size:12.5px}.cbs-t td,.cbs-t th{padding:5px 4px}}.cbs-t td:nth-child(2),.cbs-t td:nth-child(3){text-align:right}.cbs-t tr.tot td{border-top:1px solid var(--line)}
+.calc{display:inline-block;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:4px;background:#fff3d6;color:#7a5200;vertical-align:1px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:12px}
 .charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:12px}
 @media (max-width:560px){.charts{grid-template-columns:1fr}}
@@ -701,8 +705,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"><div class="dhead"><div><h3 id="dTitle"></h3><div class="meta" id="dSub"></div></div><button class="x" id="dClose" aria-label="Sluiten">×</button></div><div class="dbody" id="dBody"></div></dialog>
 
-<script src="/data.js?v=3b4bd00b99"></script>
-<script>window.QV="3b4bd00b99";</script>
+<script src="/data.js?v=8d03623dc4"></script>
+<script>window.QV="8d03623dc4";</script>
 <script>
 const DATA = window.ACCEPTION_DATA;
 const CORPUS_B64 = "";
@@ -900,7 +904,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "qVgWifGY6SQxw+qa6+3iLQ==", "i": "YcPj1pszLrH9bmyQ", "c": "wfgEXCovuR2yZodkhYorN865", "n": 150000};
+const PWCHK={"s": "gl23c3OjuEoZBM5ZaFV/ug==", "i": "2LKqhAsorqWaVDpg", "c": "fgPcDIqWsfzkd18DYGDeucQv", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -940,7 +944,7 @@ function showProfile(slug){
 function renderDocs(){
   let h=`<thead><tr><th>Geldverstrekker</th><th>Document</th><th>Type</th><th>Versie</th><th>Links</th></tr></thead><tbody>`;
   h+=`<tr><td colspan="5" style="background:var(--orange-soft);font-weight:700">Achtergrond &amp; normen</td></tr>`;
-  [["NHG","Voorwaarden & Normen 2026-1","normen","https://www.nhg.nl/kennis-innovatie/voorwaarden-en-normen-2026/"],["Nibud","Hypotheek afsluiten (leennormen, verantwoord lenen)","achtergrond","https://www.nibud.nl/onderwerpen/wonen/hypotheek-afsluiten/"],["NVHP","Woningverzilveraar – verzilverhypotheken vergelijken","achtergrond","https://woningverzilveraar.nl/"],["AFM","Leidraad Hypotheekadvisering (april 2026)","toezicht",""],["AFM","Sectorbrief hypotheekacceptatiebeleid (25 juli 2022)","toezicht","https://www.afm.nl/nl-nl/sector/actueel/2022/juli/sectorbrief-acceptatiebeleid"],["Rijksoverheid","Hypotheek aanvragen: wat moet ik regelen?","achtergrond","https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huis-kopen/hypotheek-aanvragen-wat-moet-ik-regelen"],["Hypotheekbond","Hypotheekrente-overzicht","rentes","https://consumenten.hypotheekbond.nl/rekentools/hypotheekrente-overzicht/"],["Looptijdrente.nl","Looptijdrente berekenen en vergelijken","rentes","https://www.looptijdrente.nl/"],["HDN","Marktcijfers","marktcijfers","https://hdn.nl/marktcijfers/"]].forEach(([a,b,c,u])=>{h+=`<tr><td>${a}</td><td>${esc(b)}</td><td>${c}</td><td></td><td><a href="${u}" target="_blank" rel="noopener">online ↗</a></td></tr>`;});
+  [["NHG","Voorwaarden & Normen 2026-1","normen","https://www.nhg.nl/kennis-innovatie/voorwaarden-en-normen-2026/"],["Nibud","Hypotheek afsluiten (leennormen, verantwoord lenen)","achtergrond","https://www.nibud.nl/onderwerpen/wonen/hypotheek-afsluiten/"],["NVHP","Woningverzilveraar – verzilverhypotheken vergelijken","achtergrond","https://woningverzilveraar.nl/"],["AFM","Leidraad Hypotheekadvisering (april 2026)","toezicht",""],["AFM","Sectorbrief hypotheekacceptatiebeleid (25 juli 2022)","toezicht","https://www.afm.nl/nl-nl/sector/actueel/2022/juli/sectorbrief-acceptatiebeleid"],["Rijksoverheid","Hypotheek aanvragen: wat moet ik regelen?","achtergrond","https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huis-kopen/hypotheek-aanvragen-wat-moet-ik-regelen"],["Hypotheekbond","Hypotheekrente-overzicht","rentes","https://consumenten.hypotheekbond.nl/rekentools/hypotheekrente-overzicht/"],["Looptijdrente.nl","Looptijdrente berekenen en vergelijken","rentes","https://www.looptijdrente.nl/"],["HDN","Marktcijfers","marktcijfers","https://hdn.nl/marktcijfers/"],["CBS","Financieel risico hypotheekschuld; eigenwoningbezitters (85162NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85162NED/table"],["CBS","Voorraad woningen; eigendom (86286NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86286NED/table"]].forEach(([a,b,c,u])=>{h+=`<tr><td>${a}</td><td>${esc(b)}</td><td>${c}</td><td></td><td><a href="${u}" target="_blank" rel="noopener">online ↗</a></td></tr>`;});
   h+=`<tr><td colspan="5" style="background:var(--orange-soft);font-weight:700">Adviseursportalen</td></tr>`;
   LENDERS.forEach(l=>{h+=`<tr><td>${esc(l.lender)}</td><td>${esc(l.portal?.label||"")}${l.portal?.note?`<div class="meta">${esc(l.portal.note)}</div>`:""}</td><td>adviseursportaal</td><td></td><td>${portalHTML(l)}</td></tr>`;});
   h+=`<tr><td colspan="5" style="background:var(--orange-soft);font-weight:700">Documenten</td></tr>`;
@@ -1344,6 +1348,7 @@ const ROUTES=[
  {w:["30% regeling","30%-regeling","30 procent regeling","dertig procent","30% ruling"],href:"/30-procentregeling/",txt:"30%-regeling (expats): per geldverstrekker"},
  {w:["woonboot","woonboten","woonark","woonarken","woonschip"],href:"/woonboten/",tab:"rentewb",txt:"Woonboten: wie financiert wel en niet · woonboot-rentes"},
  {w:["marktcijfers","hdn","marktaandeel","marktaandelen","hypotheekmarkt","aantal aanvragen"],tab:"markt",txt:"HDN-marktcijfers"},
+ {w:["cbs","woningvoorraad","aantal woningen","eigen woningen","overwaarde nederland","totale overwaarde","totale hypotheekschuld","hypotheekschuld nederland","hypotheekvrij","hypotheekvrije woningen"],tab:"markt",txt:"CBS: woningen en hypotheken per jaar (Marktcijfers)"},
  {w:["nhg grens","nhg-grens","kostengrens","nhg kostengrens","kostengrens nhg","grens nhg","nhg maximum","maximale nhg","nhg bedrag"],href:"/nhg/",txt:"NHG Voorwaarden & Normen: kostengrens en normen (en wijzigingen 2027)"},
  {w:["nhg 2027","nhg-grens 2027","nhg grens 2027","nieuwe nhg","voorwaarden en normen 2027","v&n 2027"],href:"/nhg-2027/",txt:"NHG Voorwaarden & Normen 2027 – wijzigingen"},
  {w:["pgb","persoonsgebonden budget","pgb inkomen"],href:"/pgb-inkomen/",txt:"Pagina PGB-inkomen"},
@@ -1506,7 +1511,7 @@ function initHome(){
     ["verstrekkers","company","Geldverstrekkers","Per geldverstrekker alle voorwaarden, de gebruikte documenten met versie en een directe link naar het adviseursportaal."],
     ["rentes","percentage","Rentes","Actuele rentes per rentevaste periode, risicoklasse en aflosvorm, gerangschikt, met ingangsdatum en de rentelijst als bron."],
     ["orv","orv","ORV & AOV","Voorwaarden en acceptatiegrenzen van overlijdensrisico- en arbeidsongeschiktheidsverzekeringen naast elkaar."],
-    ["markt","graph","Marktcijfers","De hypotheekmarkt in cijfers van HDN: aanvragen per week, rentevaste periodes, gemiddeld hypotheekbedrag, NHG-aandeel en doorlooptijd."],
+    ["markt","graph","Marktcijfers","De hypotheekmarkt in cijfers van HDN (aanvragen per week, rentevaste periodes, gemiddeld hypotheekbedrag, NHG-aandeel, doorlooptijd) en CBS (woningvoorraad, eigen woningen, LTV en LTI per jaar)."],
     ["bronnen","library","Bronnenlijst","Alle acceptatiegidsen, voorwaarden en rentelijsten met versie, zodat je altijd ziet hoe actueel een antwoord is."]];
   if(typeof CORPUS_B64!=="undefined"&&CORPUS_B64) F.splice(4,0,["zoeken","search","Zoeken in bronnen","Doorzoek de volledige tekst van alle documenten en spring naar de juiste pagina."]);
   $("#features").innerHTML=F.map(([t,i,h,p])=>`<div class="card" data-goto="${t}" tabindex="0"><div class="ic"><img src="https://acception.nl/img/ic/${i}.svg" alt="" width="22" height="22"></div><h3>${h}</h3><p>${p}</p></div>`).join("");
@@ -1528,8 +1533,60 @@ function vbars(rows,{w=520,h=200,fmt=v=>nl(v),lab=r=>r.l,yfmt=v=>nl(v),every=1}=
     if(i%every===0) g+=`<text class="ax" x="${pl+i*bw+bw/2}" y="${h-6}" text-anchor="middle">${esc(r.x??r.l)}</text>`;});
   return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;}
 function hbars(rows,fmt){const max=Math.max(...rows.map(r=>r.v));return rows.map(r=>`<div class="hbar" data-tip="${esc(r.l)}: ${esc(fmt(r.v))}"><span>${esc(r.l)}</span><div class="t"><span style="width:${(r.v/max*100).toFixed(1)}%"></span></div><span class="n">${esc(fmt(r.v))}</span></div>`).join("");}
+/* ---------- CBS: woningen en hypotheken per jaar ---------- */
+function initCBS(){
+  const C=DATA.cbs, box=$("#cbsBlok"); if(!C||!box)return;
+  const jaren=Object.keys(C.hyp).sort().reverse();
+  const T=C.tabellen, vl=t=>y=>(T[t].voorlopig||[]).includes(y);
+  const pct=(a,b)=>b?nl(a/b*100,1)+"%":"";
+  const src=t=>`<a href="${esc(T[t].url)}" target="_blank" rel="noopener">CBS ${esc(T[t].id)} ↗</a>`;
+  const row=(l,v,p,cls)=>`<tr${cls?` class="${cls}"`:""}><td>${l}</td><td class="rnum">${v}</td><td class="rnum">${p||""}</td></tr>`;
+  const blk=(h,rows,voet)=>`<div class="cbs-b"><table class="docs cbs-t"><thead><tr><th colspan="3">${h}</th></tr></thead><tbody>${rows.join("")}</tbody></table>${voet?`<div class="sub">${voet}</div>`:""}</div>`;
+  const draw=y=>{
+    const H=C.hyp[y], a=H.tot, m=H.met||{}, z=H.zonder||{}, V=C.voorraad[y], n=a.huishoudens*1000;
+    const eur=v=>"€ "+nl(Math.round(v*1000)), mln=v=>nl(Math.round(v));
+    const b=[];
+    if(V){b.push(blk(`Woningvoorraad op 1 januari ${y}`,[
+      row("<b>Totaal woningen</b>","<b>"+nl(V.totaal)+"</b>","100%","tot"),
+      row("Koopwoningen",nl(V.koop),pct(V.koop,V.totaal)),
+      row("Huur: woningcorporaties",nl(V.corporatie),pct(V.corporatie,V.totaal)),
+      row("Huur: particuliere eigenaren",nl(V.particulier),pct(V.particulier,V.totaal)),
+      row("Huur: BV’s en NV’s",nl(V.bvnv),pct(V.bvnv,V.totaal)),
+      row("Huur: overige rechtspersonen",nl(V.overig),pct(V.overig,V.totaal)),
+      row("Eigendom onbekend",nl(V.onbekend),pct(V.onbekend,V.totaal))],"Bron: "+src("voorraad")+(vl("voorraad")(y)?" · voorlopig":"")));}
+    else b.push(`<div class="cbs-b"><div class="card empty-state" style="margin:0">Woningvoorraad naar eigendom: CBS 86286NED begint bij 2021.</div></div>`);
+    b.push(blk(`Eigen woningen op 1 januari ${y}`,[
+      row("<b>Huishoudens met eigen woning</b>","<b>"+nl(n)+"</b>",V?pct(n,V.totaal):"","tot"),
+      row("Gemiddelde waarde woning",eur(a.waarde_gem),"100%"),
+      row("Gemiddelde hypotheekschuld",eur(a.schuld_gem),pct(a.schuld_gem,a.waarde_gem)),
+      row("Gemiddelde overwaarde <span class=\"calc\">berekend</span>",eur(a.waarde_gem-a.schuld_gem),pct(a.waarde_gem-a.schuld_gem,a.waarde_gem)),
+      m.schuld_gem!=null?row("<i>Gemiddelde schuld als er een hypotheek is</i>","<i>"+eur(m.schuld_gem)+"</i>",""):"",
+      row("Mediane LTV (schuld / woningwaarde)",nl(a.ltv_med,2),""),
+      a.lti_bruto_med!=null?row("Mediane schuld / bruto-inkomen",nl(a.lti_bruto_med,2)+" keer",""):""],"Bron: "+src("hyp")+(vl("hyp")(y)?" · <b>voorlopige cijfers</b>":"")));
+    b.push(blk(`Totale waarde en overwaarde ${y} <span class="calc">berekend</span>`,[
+      row("Totale woningwaarde (× € 1 mln)",mln(n*a.waarde_gem/1e3),""),
+      row("Totale hypotheekschuld (× € 1 mln)",mln(n*a.schuld_gem/1e3),pct(a.schuld_gem,a.waarde_gem)),
+      row("<b>Totale overwaarde (× € 1 mln)</b>","<b>"+mln(n*(a.waarde_gem-a.schuld_gem)/1e3)+"</b>",pct(a.waarde_gem-a.schuld_gem,a.waarde_gem),"tot")],
+      "Berekend: aantal huishoudens × gemiddelde waarde of schuld uit "+src("hyp")+". Geen CBS-totaal."));
+    const L=a.ltv, LL=["Hypotheekvrij","Schuld 0% tot 70% van de waarde","70% tot 80%","80% tot 90%","90% tot 100%","100% of meer"];
+    b.push(blk(`Loan-to-value eigen woningen ${y}`,L.map((v,i)=>row(LL[i],nl(Math.round(v*1000)),pct(v,a.huishoudens))),"Aantal huishoudens per klasse hypotheekschuld / woningwaarde · "+src("hyp")));
+    if(a.lti&&a.lti.some(v=>v)){const LI=["Hypotheekvrij","Schuld 0 tot 2 × bruto-inkomen","2 tot 4 × bruto-inkomen","4 × bruto-inkomen of meer"];
+      b.push(blk(`Loan-to-income eigen woningen ${y}`,a.lti.map((v,i)=>row(LI[i],nl(Math.round(v*1000)),pct(v,a.huishoudens))),"Aantal huishoudens per klasse hypotheekschuld / bruto-inkomen · "+src("hyp")));}
+    else b.push(`<div class="cbs-b"><div class="card empty-state" style="margin:0">Voor ${y} geeft CBS geen inkomensgegevens (pas vanaf 2011).</div></div>`);
+    $("#cbsGrid").innerHTML=b.join("");};
+  const trend=jaren.slice().reverse();
+  box.innerHTML=`<div class="card" style="margin-top:12px;padding:16px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h3 style="margin:0">Woningen en hypotheken in Nederland (CBS)</h3>
+   <label class="sub" style="display:flex;gap:6px;align-items:center;margin:0">Jaar <select id="cbsJaar">${jaren.map(y=>`<option value="${y}">${y}${(T.hyp.voorlopig||[]).includes(y)?" (voorlopig)":""}</option>`).join("")}</select></label></div>
+   <div class="sub">Stand per 1 januari van het jaar · CBS StatLine, open data (CC BY 4.0) · geraadpleegd ${esc(fdate(C.geraadpleegd))} · regels met <span class="calc">berekend</span> zijn eigen rekenuitkomsten op basis van CBS-cijfers, geen CBS-cijfer.</div>
+   <div id="cbsGrid" class="cbs-g"></div>
+   <div class="charts" style="margin-top:6px">
+    <div class="card chart"><h3>Gemiddelde waarde eigen woning</h3><div class="sub">per 1 januari, in euro</div>${vbars(trend.map(y=>({l:y,x:"’"+y.slice(2),v:C.hyp[y].tot.waarde_gem*1000})),{fmt:v=>"€ "+nl(v),yfmt:v=>"€ "+nl(v/1000)+"k",every:2})}<div class="src">Bron: ${src("hyp")}</div></div>
+    <div class="card chart"><h3>Aandeel hypotheekvrije eigenaren</h3><div class="sub">per 1 januari, % van de huishoudens met eigen woning</div>${vbars(trend.map(y=>({l:y,x:"’"+y.slice(2),v:C.hyp[y].tot.ltv[0]/C.hyp[y].tot.huishoudens*100})),{fmt:v=>nl(v,1)+"%",yfmt:v=>nl(v)+"%",every:2})}<div class="src">Bron: ${src("hyp")}</div></div>
+   </div></div>`;
+  const sel=$("#cbsJaar"); sel.onchange=()=>draw(sel.value); draw(jaren[0]);
+}
 function initMarkt(){
-  const H=DATA.hdn; if(!H){$("#marktBody").innerHTML=`<div class="card empty-state">Geen marktcijfers beschikbaar.</div>`;$("nav button[data-tab=markt]").remove();return;}
+  const H=DATA.hdn; if(!H){if(DATA.cbs){$("#marktBody").innerHTML=`<div id="cbsBlok"></div>`;initCBS();return;}$("#marktBody").innerHTML=`<div class="card empty-state">Geen marktcijfers beschikbaar.</div>`;$("nav button[data-tab=markt]").remove();return;}
   const src=`<div class="src">Bron: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.bron)} ↗</a> · geraadpleegd ${esc(fdate(H.geraadpleegd))}</div>`;
   const aw=H.aanvragen_week, lastW=aw[aw.length-1], hb=H.hypotheekbedrag, lastB=hb[hb.length-1];
   // periodes: ISO-weken omzetten naar datums (jaar afgeleid van de raadpleegdatum)
@@ -1561,7 +1618,8 @@ function initMarkt(){
    <div class="card chart"><h3>Klantprofielen (${esc(kpY[kpY.length-1])})</h3><div class="sub">marktaandeel per profiel, laatste maand</div>${per("maand "+kpY[kpY.length-1]+" (tabel hieronder: "+kpY[0]+" t/m "+kpY[kpY.length-1]+")")}${hbars(H.klantprofielen.profielen.map((p,i)=>({l:p,v:kpLast[i]})).sort((a,b)=>b.v-a.v),v=>nl(v,1)+"%")}${src}</div>
    <div class="card chart"><h3>Gekozen hypotheekvorm</h3><div class="sub">aandeel van de aanvragen</div>${per(stand)}${hbars(H.hypotheekvorm.filter(r=>r.aandeel>0).map(r=>({l:r.vorm,v:r.aandeel*100})).sort((a,b)=>b.v-a.v),v=>nl(v,1)+"%")}${src}</div>
   </div>
-  <details class="card hit" style="margin-top:12px"><summary><b>Tabel: klantprofielen per maand</b></summary><div style="overflow:auto"><table class="docs rtable"><thead><tr><th>Maand</th>${H.klantprofielen.profielen.map(p=>`<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>${H.klantprofielen.maanden.map((m,i)=>`<tr><td>${esc(kpY[i])}</td>${H.klantprofielen.waarden[i].map(v=>`<td class="rnum">${nl(v,1)}%</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+  <details class="card hit" style="margin-top:12px"><summary><b>Tabel: klantprofielen per maand</b></summary><div style="overflow:auto"><table class="docs rtable"><thead><tr><th>Maand</th>${H.klantprofielen.profielen.map(p=>`<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>${H.klantprofielen.maanden.map((m,i)=>`<tr><td>${esc(kpY[i])}</td>${H.klantprofielen.waarden[i].map(v=>`<td class="rnum">${nl(v,1)}%</td>`).join("")}</tr>`).join("")}</tbody></table></div></details><div id="cbsBlok"></div>`;
+  initCBS();
 }
 
 /* ---------- keuzehulp ---------- */
@@ -1809,7 +1867,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="ca7f9039eeff";
+const BUILDVER="06e560503ed5";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
