@@ -366,6 +366,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 .docs th,.docs td{padding:8px 10px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
 .docs th{background:var(--line-2);position:sticky;top:0}
+.bar.est{opacity:.42}#trOut svg{display:block;max-width:820px;max-height:340px}.trsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.trsel select{max-width:100%}
 .mjump{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:10px 14px;margin-bottom:12px}.mjump .mj-l{font-weight:700;margin-right:4px}.mjump a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:13.5px;background:var(--card)}.mjump a:hover{border-color:var(--orange);color:var(--orange)}@media(max-width:700px){.mjump a{font-size:13px;padding:5px 9px}}
 .empty-state{padding:30px;text-align:center;color:var(--muted)}
 .loading{padding:20px;color:var(--muted)}
@@ -738,7 +739,7 @@ const normPath=p=>{p=(p||"/").replace(/index\.html$/,"");return p.endsWith("/")?
 function tabFromPath(p){p=normPath(p);if(PATHTAB[p])return PATHTAB[p];if(/^\/rentes-per-doelgroep\/[^/]+\/$/.test(p))return "rentedg";return null;}
 function dgFromPath(){const m=normPath(location.pathname).match(/^\/rentes-per-doelgroep\/([^/]+)\/$/);return m&&m[1]!=="woonboten"?m[1]:null;}
 function navPath(path,replace){try{const p=new URLSearchParams(location.hash.slice(1));p.delete("t");const same=normPath(location.pathname)===path;
-  if(!same&&!ROUTING&&!replace){["gv","l","v","pl","o","q","kh","w","h","a","ltv","ok","pf","dg","per"].forEach(k=>p.delete(k));}
+  if(!same&&!ROUTING&&!replace){["gv","l","v","pl","o","q","kh","w","h","a","ltv","ok","pf","dg","per","tr"].forEach(k=>p.delete(k));}
   const q=hs(p),u=path+(q?"#"+q:"");if(same||ROUTING||replace)history.replaceState(null,"",u);else history.pushState(null,"",u);lastRouted=location.href;}catch(e){}}
 function setTabPath(t){let path=TABPATH[t]||"/";if(t==="rentedg"&&tabFromPath(location.pathname)==="rentedg")path=normPath(location.pathname);navPath(path);
   let ti=TABTITLE[t];const d=t==="rentedg"&&dgFromPath();if(d&&typeof DG!=="undefined"&&DG[d])ti="Rentes voor "+DG[d].n.toLowerCase();document.title=t==="home"?ti:ti+" – Acception";}
@@ -918,7 +919,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "22PtaRBlQi3RS6kEZpa0gA==", "i": "qrOLRRzPWGuJIbUD", "c": "PwFfNY/ACdFsMHQ4H8/ijKbi", "n": 150000};
+const PWCHK={"s": "owNxB2TM2gREdBxjxNVAPQ==", "i": "1hL6jq9AK92fRIwV", "c": "uYqla+/dNkS8Z57fC79K/oQQ", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1545,7 +1546,7 @@ function vbars(rows,{w=520,h=200,fmt=v=>nl(v),lab=r=>r.l,yfmt=v=>nl(v),every=1}=
   const step=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*mag, ticks=4, max=step*ticks, pl=52,pb=22,pt=6, iw=w-pl-4, ih=h-pb-pt, bw=iw/rows.length; let g="";
   for(let i=0;i<=ticks;i++){const y=pt+ih-ih*i/ticks;g+=`<line class="grid-l" x1="${pl}" x2="${w-4}" y1="${y}" y2="${y}"/><text class="ax" x="${pl-6}" y="${y+4}" text-anchor="end">${yfmt(step*i)}</text>`;}
   rows.forEach((r,i)=>{const bh=Math.max(0,ih*r.v/max),x=pl+i*bw+Math.max(1,bw*0.12),bwi=Math.max(1,bw*0.76),y=pt+ih-bh;
-    g+=`<path class="bar" d="M${x},${pt+ih}V${y+Math.min(4,bh)}q0,-4 4,-4h${Math.max(0,bwi-8)}q4,0 4,4V${pt+ih}Z" data-tip="${esc(lab(r))}: ${esc(fmt(r.v))}"/>`;
+    g+=`<path class="bar${r.est?" est":""}" d="M${x},${pt+ih}V${y+Math.min(4,bh)}q0,-4 4,-4h${Math.max(0,bwi-8)}q4,0 4,4V${pt+ih}Z" data-tip="${esc(lab(r))}: ${esc(fmt(r.v))}${r.est?" ("+esc(r.est===true?"raming":r.est)+")":""}"/>`;
     g+=`<rect x="${pl+i*bw}" y="${pt}" width="${bw}" height="${ih}" fill="transparent" data-tip="${esc(lab(r))}: ${esc(fmt(r.v))}"/>`;
     if(i%every===0) g+=`<text class="ax" x="${pl+i*bw+bw/2}" y="${h-6}" text-anchor="middle">${esc(r.x??r.l)}</text>`;});
   return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;}
@@ -1598,8 +1599,14 @@ function initPeriode(){
     g+=ch("Gemiddelde verkoopprijs","bestaande koopwoningen, in euro",R(c,v=>v.prijs),{fmt:v=>"€ "+nl(v),yfmt:v=>"€ "+nl(v/1000)+"k"},srcC,t==="halfjaar"?`<span class="calc">berekend</span>: totale waarde / aantal`:"");
     g+=ch("Nieuwe woninghypotheken bij banken","productie in € miljard (ECB-definitie new business: ook heronderhandelde contracten)",R(e,v=>v.productie/1000),{fmt:v=>"€ "+nl(v,1)+" mld",yfmt:v=>"€ "+nl(v)+" mld"},srcE("productie"),calcN?calcN+" (som)":"");
     g+=ch("Rente nieuwe woninghypotheken","gemiddelde rente bij banken, alle rentevaste periodes",R(e,v=>v.rente),{fmt:v=>nl(v,2)+"%",yfmt:v=>nl(v,1)+"%"},srcE("rente"),calcN?calcN+" (gewogen naar productie)":"");
+    g+=ch("Prijsindex bestaande koopwoningen","2020 = 100",R(c,v=>v.index),{fmt:v=>nl(v,1),yfmt:v=>nl(v)},srcC,t==="halfjaar"?"CBS publiceert geen halfjaarindex.":"");
+    g+=ch("Rente nieuwe hypotheken, rentevast &gt; 10 jaar","gemiddelde rente bij banken",R(e,v=>v.rente10),{fmt:v=>nl(v,2)+"%",yfmt:v=>nl(v,1)+"%"},srcE("rente10"),calcN?calcN+" (gewogen naar totale productie)":"");
+    g+=ch("Uitstaande woninghypotheken bij banken","stand einde periode, in € miljard",R(e,v=>v.stand!=null?v.stand/1000:null),{fmt:v=>"€ "+nl(v,0)+" mld",yfmt:v=>"€ "+nl(v)+" mld"},srcE("stand"),"");
     const HR=hk.map(k=>({l:labL(t,k),x:lab(t,k),k,v:h[k].aanvragen}));
+    const HBM=(HA&&HA.hypotheekbedrag_maand)||{},hbg={};Object.entries(HBM).forEach(([ym,v])=>{(hbg[pk(t,ym)]=hbg[pk(t,ym)]||[]).push(v);});
+    const HB=Object.keys(hbg).sort().filter(k=>hbg[k].length===nMon(t)).slice(-N0[t]).map(k=>({l:labL(t,k),x:lab(t,k),k,v:Math.round(hbg[k].reduce((x,y)=>x+y,0)/hbg[k].length)}));
     g+=ch("Hypotheekaanvragen (HDN)","aantal aanvragen via HDN"+(t==="maand"?"":" per periode"),HR,{fmt:v=>nl(v)},srcH+" · eigen archief vanaf "+esc((HA&&Object.keys(HA.aanvragen_week)[0]||"").replace("-W"," week ")),`<span class="calc">berekend</span>: som van weekcijfers; een week telt mee in de maand van zijn donderdag. Alleen perioden waarvan alle weken in het archief staan; het archief groeit met elke update.`);
+    g+=ch("Gemiddeld hypotheekbedrag (HDN)","per aanvraag, in euro",HB,{fmt:v=>"€ "+nl(v),yfmt:v=>"€ "+nl(v/1000)+"k"},srcH+" · eigen archief",t==="maand"?"":`<span class="calc">berekend</span>: gemiddelde van de maandcijfers`);
     g+=`</div>`;
     // tabel
     const rows=[...new Set([...ks,...hk])].sort().slice(-N0[t]).reverse();
@@ -1691,16 +1698,56 @@ function initCBS(){
         b.push(blk(`Huurtoeslag ${y} (${HT.soort})`,pr,`Bron: ${lk(HT.url,HT.soort==="raming"?"Begroting VRO 2027":"Rijksjaarverslag")}${HT.ontvangers_mln?"":". Aantal ontvangers voor dit jaar niet in de bron"}.`));}
     }
     $("#cbsGrid").innerHTML=b.join("");};
-  const trend=Object.keys(C.hyp).sort();
+  const trend=Object.keys(C.hyp).sort(), HY=k=>trend.map(y=>({y,v:k(C.hyp[y].tot,C.hyp[y])})).filter(r=>r.v!=null&&isFinite(r.v));
+  const VY=k=>Object.keys(C.voorraad).sort().map(y=>({y,v:k(C.voorraad[y])}));
+  const eu=v=>"€ "+nl(v),euk=v=>"€ "+nl(v/1000)+"k",pc=d=>v=>nl(v,d)+"%",pc0=v=>nl(v)+"%",mld=v=>"€ "+nl(v,1)+" mld",mld0=v=>"€ "+nl(v)+" mld",nm=v=>nl(v),mlnf=v=>nl(v/1e6,2)+" mln",mlny=v=>nl(v/1e6,1)+" mln";
+  const sH=src("hyp"),sV=src("voorraad"),BR="berekend uit CBS-cijfers";
+  const TR=[["Eigen woningen (CBS, per 1 januari)",[
+    {t:"Gemiddelde waarde eigen woning",u:"in euro",r:HY(a=>a.waarde_gem*1000),f:eu,yf:euk,s:sH},
+    {t:"Gemiddelde hypotheekschuld (alle eigenaren)",u:"in euro, inclusief hypotheekvrije eigenaren",r:HY(a=>a.schuld_gem*1000),f:eu,yf:euk,s:sH},
+    {t:"Gemiddelde schuld als er een hypotheek is",u:"in euro",r:HY((a,H)=>H.met&&H.met.schuld_gem?H.met.schuld_gem*1000:null),f:eu,yf:euk,s:sH},
+    {t:"Gemiddelde overwaarde",u:"in euro · "+BR,r:HY(a=>(a.waarde_gem-a.schuld_gem)*1000),f:eu,yf:euk,s:sH,c:1},
+    {t:"Huishoudens met eigen woning",u:"aantal",r:HY(a=>a.huishoudens*1000),f:mlnf,yf:mlny,s:sH},
+    {t:"Aandeel hypotheekvrije eigenaren",u:"% van de huishoudens met eigen woning",r:HY(a=>a.ltv[0]/a.huishoudens*100),f:pc(1),yf:pc0,s:sH},
+    {t:"Aandeel ‘onder water’ (schuld ≥ 100% van de waarde)",u:"% van de huishoudens met eigen woning",r:HY(a=>a.ltv[5]/a.huishoudens*100),f:pc(1),yf:pc0,s:sH},
+    {t:"Mediane loan-to-value",u:"schuld / woningwaarde, mediaan",r:HY(a=>a.ltv_med),f:v=>nl(v,2),yf:v=>nl(v,1),s:sH},
+    {t:"Mediane schuld / bruto-inkomen",u:"keer het bruto-inkomen, mediaan (vanaf 2011)",r:HY(a=>a.lti_bruto_med),f:v=>nl(v,2)+" ×",yf:v=>nl(v,1),s:sH},
+    {t:"Aandeel schuld ≥ 4 × bruto-inkomen",u:"% van de huishoudens met eigen woning (vanaf 2011)",r:HY(a=>a.lti&&a.lti.some(x=>x)?a.lti[3]/a.huishoudens*100:null),f:pc(1),yf:pc0,s:sH},
+    {t:"Totale woningwaarde eigen woningen",u:"€ miljard · "+BR,r:HY(a=>a.huishoudens*a.waarde_gem/1e3),f:mld0,yf:mld0,s:sH,c:1},
+    {t:"Totale hypotheekschuld eigen woningen",u:"€ miljard · "+BR,r:HY(a=>a.huishoudens*a.schuld_gem/1e3),f:mld0,yf:mld0,s:sH,c:1},
+    {t:"Totale overwaarde eigen woningen",u:"€ miljard · "+BR,r:HY(a=>a.huishoudens*(a.waarde_gem-a.schuld_gem)/1e3),f:mld0,yf:mld0,s:sH,c:1}]],
+   ["Woningvoorraad (CBS, per 1 januari)",[
+    {t:"Totaal aantal woningen",u:"aantal",r:VY(V=>V.totaal),f:mlnf,yf:mlny,s:sV},
+    {t:"Koopwoningen",u:"aantal",r:VY(V=>V.koop),f:mlnf,yf:mlny,s:sV},
+    {t:"Aandeel koopwoningen",u:"% van de woningvoorraad",r:VY(V=>V.koop/V.totaal*100),f:pc(1),yf:pc0,s:sV},
+    {t:"Huurwoningen van woningcorporaties",u:"aantal",r:VY(V=>V.corporatie),f:mlnf,yf:mlny,s:sV},
+    {t:"Huurwoningen van particuliere eigenaren",u:"aantal",r:VY(V=>V.particulier),f:nm,yf:v=>nl(v/1000)+"k",s:sV}]]];
+  if(FI){const lk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`,BJ=FI.belang.jaren,rt=+FI.belang.realisatie_tm,sB=lk(FI.belang.url,"Miljoenennota 2027, tabel 4.3.2");
+    const BY=k=>Object.keys(BJ).sort().map(y=>({y,v:k(BJ[y]),est:+y>rt}));
+    const HJ=FI.huurtoeslag.jaren,HTY=k=>Object.keys(HJ).sort().map(y=>({y,v:k(HJ[y]),est:HJ[y].soort==="raming"})).filter(r=>r.v!=null),mln=v=>"€ "+nl(Math.round(v))+" mln";
+    TR.push(["Fiscaal eigen woning (budgettair belang)",[
+     {t:"Hypotheekrenteaftrek",u:"derving voor de schatkist, € miljoen",r:BY(B=>B.renteaftrek),f:mln,yf:v=>nl(v),s:sB},
+     {t:"Eigenwoningforfait",u:"opbrengst voor de schatkist, € miljoen",r:BY(B=>-B.ewf),f:mln,yf:v=>nl(v),s:sB},
+     {t:"Aftrek financieringskosten eigen woning",u:"€ miljoen",r:BY(B=>B.financieringskosten),f:mln,yf:v=>nl(v),s:sB},
+     {t:"Aftrek geen of geringe eigenwoningschuld (Wet Hillen)",u:"€ miljoen",r:BY(B=>B.hillen),f:mln,yf:v=>nl(v),s:sB},
+     {t:"Saldo eigen woning",u:"€ miljoen · berekend; volgens de Miljoenennota zijn de posten “(vaak) niet direct optelbaar”",r:BY(B=>B.renteaftrek+B.financieringskosten+B.erfpacht+B.hillen+B.ewf),f:mln,yf:v=>nl(v),s:sB,c:1},
+     {t:"Eigenwoningforfait (tarief)",u:"% van de WOZ-waarde, basistarief",r:Object.keys(FI.parameters.jaren).sort().map(y=>({y,v:FI.parameters.jaren[y].ewf_pct})),f:pc(2),yf:pc(2),s:"Belastingdienst, eigen woning per jaar"}]]);
+    TR.push(["Huurtoeslag (rijksbegroting)",[
+     {t:"Uitgaven huurtoeslag",u:"€ miljoen",r:HTY(H=>H.uitgaven/1000),f:mln,yf:v=>nl(v),s:"Rijksjaarverslagen en begroting VRO 2027"},
+     {t:"Huishoudens met huurtoeslag",u:"aantal (alleen jaren met een aantal in de bron)",r:HTY(H=>H.ontvangers_mln?H.ontvangers_mln*1e6:null),f:mlnf,yf:v=>nl(v/1e6,1)+" mln",s:"Rijksjaarverslagen"},
+     {t:"Gemiddelde huurtoeslag per ontvanger, per maand",u:"in euro · berekend: uitgaven / ontvangers / 12",r:HTY(H=>H.ontvangers_mln?H.uitgaven*1000/(H.ontvangers_mln*1e6)/12:null),f:v=>"€ "+nl(Math.round(v)),yf:v=>"€ "+nl(v),s:"Rijksjaarverslagen",c:1}]]);}
+  const trDraw=k=>{const [gi,xi]=k.split(".").map(Number),x=TR[gi][1][xi],r=x.r;
+    if(!r.length){$("#trOut").innerHTML=`<div class="empty-state" style="padding:20px 0">Geen cijfers.</div>`;return;}
+    const ne=r.filter(q=>q.est);
+    $("#trOut").innerHTML=`<div class="sub">${esc(x.u).replace("berekend",'<span class="calc">berekend</span>')}</div><div class="sub" style="margin-top:2px"><b>Periode:</b> ${r[0].y} t/m ${r[r.length-1].y}${ne.length?` · lichtere staven = raming (${ne[0].y}${ne.length>1?"–"+ne[ne.length-1].y:""})`:""}</div>${vbars(r.map(q=>({l:q.y,x:"’"+q.y.slice(2),v:q.v,est:q.est})),{fmt:x.f,yfmt:x.yf,every:r.length>14?2:1})}<div class="src">Bron: ${x.s}</div>`;
+    setHashParam("tr",k==="0.0"?null:k);};
   box.innerHTML=`<div class="card" style="margin-top:12px;padding:16px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h3 style="margin:0">Woningen, hypotheken en fiscaal per jaar</h3>
    <label class="sub" style="display:flex;gap:6px;align-items:center;margin:0">Jaar <select id="cbsJaar">${jaren.map(y=>`<option value="${y}">${y}${(T.hyp.voorlopig||[]).includes(y)?" (voorlopig)":""}${!C.hyp[y]?" (deels)":""}</option>`).join("")}</select></label></div>
    <div class="sub">CBS-cijfers: stand per 1 januari van het jaar · CBS StatLine, open data (CC BY 4.0). Fiscaal: Miljoenennota 2027 en Belastingdienst. Huurtoeslag: rijksjaarverslagen en begroting VRO · geraadpleegd ${esc(fdate(C.geraadpleegd))} · regels met <span class="calc">berekend</span> zijn eigen rekenuitkomsten op basis van CBS-cijfers, geen CBS-cijfer.</div>
    <div id="cbsGrid" class="cbs-g"></div>
-   <div class="charts" style="margin-top:6px">
-    <div class="card chart"><h3>Gemiddelde waarde eigen woning</h3><div class="sub">per 1 januari, in euro</div>${vbars(trend.map(y=>({l:y,x:"’"+y.slice(2),v:C.hyp[y].tot.waarde_gem*1000})),{fmt:v=>"€ "+nl(v),yfmt:v=>"€ "+nl(v/1000)+"k",every:2})}<div class="src">Bron: ${src("hyp")}</div></div>
-    <div class="card chart"><h3>Aandeel hypotheekvrije eigenaren</h3><div class="sub">per 1 januari, % van de huishoudens met eigen woning</div>${vbars(trend.map(y=>({l:y,x:"’"+y.slice(2),v:C.hyp[y].tot.ltv[0]/C.hyp[y].tot.huishoudens*100})),{fmt:v=>nl(v,1)+"%",yfmt:v=>nl(v)+"%",every:2})}<div class="src">Bron: ${src("hyp")}</div></div>
-   </div></div>`;
+   <div class="card chart" style="margin-top:6px"><div class="trsel"><h3 style="margin:0">Grafiek per onderwerp, over de jaren</h3><select id="trSel" aria-label="Onderwerp">${TR.map((g,gi)=>`<optgroup label="${esc(g[0])}">${g[1].map((x,xi)=>`<option value="${gi}.${xi}">${esc(x.t)}</option>`).join("")}</optgroup>`).join("")}</select></div><div id="trOut"></div></div></div>`;
   const sel=$("#cbsJaar"); sel.value=jaar0; sel.onchange=()=>draw(sel.value); draw(jaar0);
+  const ts=$("#trSel"); try{const q=new URLSearchParams(location.hash.slice(1)).get("tr");if(q&&ts.querySelector(`option[value="${q}"]`))ts.value=q;}catch(e){} ts.onchange=()=>trDraw(ts.value); trDraw(ts.value);
 }
 function marktJump(){const b=$("#marktBody");if(!b)return;
   const T=[["mHdn","HDN: aanvragen, bedrag en doorlooptijd"],["perBlok","Per maand, kwartaal, halfjaar of jaar"],["sectorBlok","Adviseurs, kantoren en NHG"],["cbsBlok","Woningen, hypotheken en fiscaal per jaar"]].filter(([id])=>{const e=document.getElementById(id);return e&&e.innerHTML.trim();});
@@ -1992,7 +2039,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="eba65f3ae335";
+const BUILDVER="d2391969e7e3";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
