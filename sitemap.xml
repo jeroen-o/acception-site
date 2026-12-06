@@ -275,6 +275,7 @@
   <url><loc>https://acception.nl/brondata/vandaag/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/brondata/venn/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/brondata/vista/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/bronnenlijst/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/bunq/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/centraal-beheer/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/clarian/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -550,6 +551,7 @@
   <url><loc>https://acception.nl/gastouder/vandaag/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/gastouder/venn/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/gastouder/vista/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/geldverstrekkers/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/groene-hart/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/handelsbanken/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/holland-woont/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -633,6 +635,8 @@
   <url><loc>https://acception.nl/kangoeroewoning/vandaag/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/kangoeroewoning/venn/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/kangoeroewoning/vista/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/keuzehulp/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://acception.nl/klantprofiel/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/knab/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/leidraad/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/levenslange-rente/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -712,6 +716,7 @@
   <url><loc>https://acception.nl/maatwerk/vandaag/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/maatwerk/venn/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/maatwerk/vista/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/marktcijfers/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/merius/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/munt/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/nhg-2027/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -1065,6 +1070,16 @@
   <url><loc>https://acception.nl/pgb-inkomen/venn/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/pgb-inkomen/vista/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/rabobank/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://acception.nl/rentes-per-doelgroep/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://acception.nl/rentes-per-doelgroep/box3/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/rentes-per-doelgroep/doorstromers/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/rentes-per-doelgroep/nieuwbouw/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/rentes-per-doelgroep/ondernemers/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/rentes-per-doelgroep/senioren/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/rentes-per-doelgroep/starters/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/rentes-per-doelgroep/verzilveren/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/rentes-per-doelgroep/woonboten/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/rentes/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/robuust/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/senioren/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/senioren/abn-amro-overwaarde/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1413,6 +1428,7 @@
   <url><loc>https://acception.nl/verduurzaming/vandaag/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/verduurzaming/venn/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/verduurzaming/vista/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/vergelijken/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/verhuisregeling/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/verhuisregeling/abn-amro-overwaarde/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/verhuisregeling/abn-amro/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1529,5 +1545,6 @@
   <url><loc>https://acception.nl/woonboten/vandaag/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/woonboten/venn/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://acception.nl/woonboten/vista/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://acception.nl/zoeken-in-bronnen/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acception.nl/zzp-1-jaar-cijfers/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
