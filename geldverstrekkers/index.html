@@ -357,6 +357,9 @@ dialog::backdrop{background:rgba(8,20,35,.5)}
 .dhead h3{margin:0;font-size:17px}
 .dhead .meta{color:#c9d6e6}
 .dbody{padding:16px 18px;max-height:70vh;overflow:auto}
+.lm{display:inline-block;margin-top:4px;padding:0;border:0;background:none;color:#f28c00;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit}.lm:hover{text-decoration:underline}
+.rfacts{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0}.rfacts dt{font-weight:700;color:#5b6878;font-size:13px}.rfacts dd{margin:0}.rpop tr.hl td{background:#fff8e6}.rpop th.hl{background:#ffcd00;color:#001023}.rpop td.hit{background:#ffcd00;font-weight:800}.dbody .pl2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:600px){.rfacts{grid-template-columns:1fr}.rfacts dd{margin-bottom:6px}}
 .x{background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
 .results{display:flex;flex-direction:column;gap:10px}
 .hit{padding:12px 14px}
@@ -919,7 +922,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "HeIwXKJnPWA4BvsFVTo81w==", "i": "pArXUrskLxRYBNBw", "c": "bKtLS5Ni+4lOqjqzQenkJLj9", "n": 150000};
+const PWCHK={"s": "Pih2T2u7gEVebI4eK+29LQ==", "i": "8ddOXqK9PIjQnsEo", "c": "EwPEnjNi1n1H3nYtWOTUN5zy", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1032,6 +1035,16 @@ function rSrc(r,t){const s=t.source||{};const u=s.url||r.rates_page;const d=(L[r
   const links=[];if(u)links.push(`<a href="${esc(u)}${s.page&&/\.pdf($|\?)/i.test(u)?"#page="+s.page:""}" target="_blank" rel="noopener">${esc(s.title||"bron")} ↗</a>`);
   else if(d&&d.hosted)links.push(`<a href="${esc(d.hosted)}${s.page?"#page="+s.page:""}" target="_blank" rel="noopener">${esc(s.title||s.file)} ↗</a>`);else links.push(esc(s.title||s.file||""));
   return links.join(" ")+(s.page?` · p. ${s.page}`:"")+(t.verified===true?` <span class="vok" title="Alle rentes uit deze tabel zijn teruggevonden in de brontekst">✓</span>`:"");}
+function rLm(r,t,yrs,col){return `<button type="button" class="lm" data-rp="${esc(r.slug)}|${(r.tables||[]).indexOf(t)}|${yrs.join(",")}|${esc(col||"")}">▶ lees meer</button>`;}
+function rateDlg(slug,ti,yrs,col){const r=RATES.find(x=>x.slug===slug);if(!r)return;const t=r.tables[ti];if(!t)return;const l=L[slug]||{};
+  const ci=t.columns.findIndex(c=>col&&col.indexOf(c.label)===0);
+  const f=[["Product",t.product],["Aflosvorm",t.aflosvorm],["Variant / toelichting",t.variant],["Geldig vanaf",t.ingangsdatum&&fdate(t.ingangsdatum)],["Opgehaald op",t.geraadpleegd&&fdate(t.geraadpleegd)],["Controle",t.verified===true?"✓ alle rentes uit deze tabel zijn teruggevonden in de brontekst":""]].filter(x=>x[1]);
+  const tb=`<div style="overflow:auto"><table class="docs rtable rpop"><thead><tr><th>Rentevast</th>${t.columns.map((c,i)=>`<th${i===ci?' class="hl"':""}>${esc(c.label)}${c.existing_only?" *":""}</th>`).join("")}</tr></thead><tbody>${(t.rows||[]).map(x=>`<tr${yrs.includes(x.years)?' class="hl"':""}><td>${x.years===0?"Variabel":x.years+" jaar"}</td>${x.rates.map((v,i)=>`<td class="rnum${i===ci&&yrs.includes(x.years)?" hit":""}">${v==null?"–":pct(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${t.columns.some(c=>c.existing_only)?'<p class="meta">* alleen voor bestaande klanten</p>':""}`;
+  const lk=[r.rates_page&&[r.rates_page,"Rentepagina van "+r.lender+" ↗"],l.portal&&l.portal.url&&[l.portal.url,"Adviseursportaal ↗"],l.slug&&["/"+slug+"/","Alle criteria van "+r.lender+" →"]].filter(Boolean);
+  openDlg(r.lender+" – "+t.product,(t.aflosvorm||"")+(col?" · "+col:""),
+   `<dl class="rfacts">${f.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl><h4 style="margin:12px 0 4px">Bron</h4><p>${rSrc(r,t)}</p><h4 style="margin:12px 0 4px">Volledige rentetabel</h4>${tb}${r.notes?`<h4 style="margin:12px 0 4px">Toelichting van Acception bij de rentelijst</h4><p class="meta">${esc(r.notes)}</p>`:""}`+
+   `<div class="pl2">${lk.map(x=>`<a class="btn small" href="${esc(x[0])}"${/^http/.test(x[0])?' target="_blank" rel="noopener"':""}>${esc(x[1])}</a>`).join("")}</div><p class="notice" style="margin-top:10px"><b>Let op (AFM):</b> indicatieve rente, overgenomen uit de gepubliceerde rentelijst; kortingen alleen zoals in de bron vermeld. Alleen het renteaanbod van ${esc(r.lender)} is bindend.</p>`);}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rp]");if(!b)return;const[s,ti,y,c]=b.dataset.rp.split("|");rateDlg(s,+ti,y.split(",").filter(x=>x!=="").map(Number),c);});
 function lookup(t,years,ltv,exist){
   const row=(t.rows||[]).find(r=>r.years===years); if(!row) return null;
   let ci=-1;
@@ -1074,7 +1087,7 @@ function renderRates(){
   const ar=k=>sv===k?(k==="datum"?" ▼":" ▲"):"";
   $("#rRank").innerHTML=`<thead><tr><th>#</th>${[["lender","Geldverstrekker"],["product","Product / variant"],["rente","Rente"],["klasse","Klasse in bron"],["datum","Geldig vanaf"]].map(([k,t])=>`<th data-sort="${k}" style="cursor:pointer" title="Sorteer">${t}${ar(k)}</th>`).join("")}<th>Bron</th></tr>
    <tr class="rfilter"><th class="meta" style="font-weight:400">${shown.length} van ${all}</th><th>${fsel("lender")}</th><th>${fsel("product")}</th><th></th><th>${fsel("klasse")}</th><th>${fsel("datum")}</th><th>${Object.values(RF).some(Boolean)?'<button class="btn small" data-rfreset="1">Wis filters</button>':""}</th></tr></thead><tbody>`+
-   (res.length?res.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.r.lender)}</b>${L[x.r.slug]?.portal?.url?`<div><a class="plink" href="${esc(L[x.r.slug].portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}</td><td>${esc(x.t.product)}${x.t.variant?`<div class="meta">${esc(x.t.variant)}</div>`:""}</td><td class="rnum">${pct(x.h.rate)}</td><td>${esc(x.h.col)}</td><td>${esc(fdate(x.t.ingangsdatum))||`<span class="meta">geraadpleegd ${esc(fdate(x.t.geraadpleegd))}</span>`}</td><td>${rSrc(x.r,x.t)}</td></tr>`).join("")
+   (res.length?res.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.r.lender)}</b>${L[x.r.slug]?.portal?.url?`<div><a class="plink" href="${esc(L[x.r.slug].portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}</td><td>${esc(x.t.product)}${x.t.variant?`<div class="meta">${esc(x.t.variant)}</div>`:""}${rLm(x.r,x.t,[years],x.h.col)}</td><td class="rnum">${pct(x.h.rate)}</td><td>${esc(x.h.col)}</td><td>${esc(fdate(x.t.ingangsdatum))||`<span class="meta">geraadpleegd ${esc(fdate(x.t.geraadpleegd))}</span>`}</td><td>${rSrc(x.r,x.t)}</td></tr>`).join("")
    :`<tr><td colspan="7" class="empty-state">Geen rentes gevonden voor ${years===0?"variabel":years+" jaar"} · ${esc(lbl)}. Kies een andere combinatie.</td></tr>`)+`</tbody>`;
 }
 function renderRateDetails(){
@@ -1992,7 +2005,7 @@ function dgRender(){
    else if(typeof c==="number")rows.sort((a,b)=>{const va=a.hs[c]?a.hs[c].rate:null,vb=b.hs[c]?b.hs[c].rate:null;if(va==null&&vb!=null)return 1;if(vb==null&&va!=null)return -1;return d*((va||0)-(vb||0))||a.r.lender.localeCompare(b.r.lender);});}
   const dgTh=(k,t,ti)=>`<th class="dgs" data-c="${k}" title="${ti}">${t}<span class="khar">${dgSortCol===k?(dgSortDir===1?" ▲":" ▼"):""}</span></th>`;
   $("#dgTable").innerHTML=`<thead><tr>${dgTh("lender","Geldverstrekker","Sorteer op naam")}${dgTh("product","Product","Sorteer op product")}${P.years.map((y,j)=>dgTh(j,y+" jaar","Sorteer op rente "+y+" jaar (laagste eerst)")).join("")}${dgTh("datum","Geldig vanaf","Sorteer op datum (nieuwste eerst)")}${dgTh("bron","Bron","Sorteer op bron")}</tr></thead><tbody>`+
-    (rows.length?rows.map(x=>`<tr><td><b>${esc(x.r.lender)}</b>${L[x.r.slug]?.portal?.url?`<div><a class="plink" href="${esc(L[x.r.slug].portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}</td><td style="white-space:normal;min-width:200px">${esc(x.t.product)}${x.t.variant?`<div class="meta">${esc(x.t.variant)}</div>`:""}</td>`+
+    (rows.length?rows.map(x=>`<tr><td><b>${esc(x.r.lender)}</b>${L[x.r.slug]?.portal?.url?`<div><a class="plink" href="${esc(L[x.r.slug].portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a></div>`:""}</td><td style="white-space:normal;min-width:200px">${esc(x.t.product)}${x.t.variant?`<div class="meta">${esc(x.t.variant)}</div>`:""}${rLm(x.r,x.t,P.years,(x.hs.find(Boolean)||{}).col||"")}</td>`+
       x.hs.map((h,j)=>h?`<td class="rnum${h.rate===mins[j]?" best":""}" title="${esc(h.col)}">${pct(h.rate)}</td>`:`<td class="meta">–</td>`).join("")+
       `<td>${esc(fdate(x.t.ingangsdatum))||`<span class="meta">${esc(fdate(x.t.geraadpleegd))}</span>`}</td><td style="white-space:normal;min-width:180px">${rSrc(x.r,x.t)}</td></tr>`).join("")
      :`<tr><td colspan="${P.years.length+4}" class="empty-state">Geen rentes gevonden voor deze combinatie.</td></tr>`)+`</tbody>`;
@@ -2040,7 +2053,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="decd2a8e2a9e";
+const BUILDVER="a8f704f2940a";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
