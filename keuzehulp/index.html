@@ -922,7 +922,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Pih2T2u7gEVebI4eK+29LQ==", "i": "8ddOXqK9PIjQnsEo", "c": "EwPEnjNi1n1H3nYtWOTUN5zy", "n": 150000};
+const PWCHK={"s": "Oxs+b1a10grVxN+irMlIlA==", "i": "lh8sG1AMqtfEcG64", "c": "d8FhTWvl8gm3OrDjdwecZMdW", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1763,11 +1763,47 @@ function initCBS(){
   const sel=$("#cbsJaar"); sel.value=jaar0; sel.onchange=()=>draw(sel.value); draw(jaar0);
   const ts=$("#trSel"); try{const q=new URLSearchParams(location.hash.slice(1)).get("tr");if(q&&ts.querySelector(`option[value="${q}"]`))ts.value=q;}catch(e){} ts.onchange=()=>trDraw(ts.value); trDraw(ts.value);
 }
+/* ---------- marktcijfers: 'lees meer' per grafiek (uitleg, alle cijfers, bron) ---------- */
+const MDEF=[
+ ["hypotheekaanvragen per week","Aantal hypotheekaanvragen dat via het HDN-netwerk (berichtenverkeer tussen adviseurs en geldverstrekkers) per week is ingediend. Het is een indicator voor de vraag naar hypotheken; aanvragen die niet via HDN lopen (bijvoorbeeld rechtstreeks bij een bank) tellen niet mee.","HDN publiceert de weekcijfers op de pagina Marktcijfers; Acception neemt ze dagelijks over en bewaart een archief."],
+ ["gekozen rentevaste periode","Verdeling van de aanvragen via HDN naar de gekozen rentevaste periode, als percentage van het totaal in de genoemde periode.","Percentages zoals HDN ze publiceert."],
+ ["gemiddeld hypotheekbedrag","Gemiddeld aangevraagd hypotheekbedrag per aanvraag via het HDN-netwerk. Het gaat om aanvragen, niet om verstrekte hypotheken; extreme bedragen en verhogingen tellen mee zoals HDN ze rapporteert.","Bedragen zoals HDN ze publiceert; bij de reeks per periode alleen volledige perioden."],
+ ["doorlooptijd","Gemiddeld aantal dagen tussen de aanvraag en het finaal akkoord van de geldverstrekker, voor aanvragen via HDN.",""],
+ ["aanvragen per leeftijd","Verdeling van de aanvragen via HDN naar leeftijdscategorie van de aanvrager.",""],
+ ["klantprofielen","Verdeling van de aanvragen via HDN naar klantprofiel zoals HDN die indeelt (onder meer starters met en zonder NHG, senior doorstromers, opstromers, verbouwers, box 3-beleggers en hypotheekaanpassers).","Zie de tabel klantprofielen per maand voor het verloop."],
+ ["gekozen hypotheekvorm","Verdeling van de aanvragen via HDN naar hypotheekvorm (onder meer annuïteit, lineair, aflossingsvrij, spaarrekening, levensverzekering en beleggingshypotheek).",""],
+ ["verkochte bestaande koopwoningen","Aantal verkochte bestaande koopwoningen, op basis van de inschrijvingen van verkooptransacties bij het Kadaster (CBS-tabel 85773NED). Nieuwbouw telt niet mee. Halfjaarcijfers zijn door Acception opgeteld uit twee kwartalen.","CBS StatLine, open data (CC BY 4.0)."],
+ ["gemiddelde verkoopprijs","Gemiddelde verkoopprijs van bestaande koopwoningen (CBS 85773NED): totale transactiewaarde gedeeld door het aantal verkopen. Dit is geen prijsindex; verschuivingen in het soort verkochte woningen beïnvloeden het gemiddelde.","CBS StatLine, open data (CC BY 4.0)."],
+ ["prijsindex bestaande koopwoningen","Prijsindex bestaande koopwoningen (CBS/Kadaster, 2020 = 100). De index corrigeert voor verschillen in het soort verkochte woningen en is daarom beter geschikt om de prijsontwikkeling te volgen dan de gemiddelde verkoopprijs.","CBS StatLine, open data (CC BY 4.0)."],
+ ["nieuwe woninghypotheken bij banken","Nieuw afgesloten woninghypotheken bij in Nederland gevestigde banken (‘new business’; eenheid zoals bij de grafiek), uit de MIR-statistiek van de ECB/DNB. Verzekeraars, pensioenfondsen en andere niet-bancaire geldverstrekkers vallen erbuiten; ook heronderhandelingen kunnen meetellen.","ECB Data Portal (MIR), met DNB als nationale bron."],
+ ["rente nieuwe woninghypotheken","Gemiddelde rente op nieuw afgesloten woninghypotheken bij banken (MIR-statistiek ECB/DNB), gewogen naar volume. Dit is een marktgemiddelde over alle rentevaste periodes, geen tarief van een geldverstrekker.","ECB Data Portal (MIR), met DNB als nationale bron."],
+ ["rente nieuwe hypotheken, rentevast > 10","Gemiddelde rente op nieuw afgesloten woninghypotheken bij banken met een rentevaste periode van langer dan 10 jaar (MIR-statistiek ECB/DNB).","ECB Data Portal (MIR), met DNB als nationale bron."],
+ ["uitstaande woninghypotheken","Totaal uitstaande woninghypotheken bij in Nederland gevestigde banken aan het eind van de periode (stand; eenheid zoals bij de grafiek). Hypotheken bij verzekeraars, pensioenfondsen en andere partijen vallen erbuiten.","ECB Data Portal (MIR), met DNB als nationale bron."],
+ ["hypotheekaanvragen (hdn)","Aantal hypotheekaanvragen via HDN per periode, opgeteld uit het weekarchief van Acception. Een lichtere staaf is een raming of onvolledige periode.",""],
+ ["adviseurs met adviesbevoegdheid","Aantal adviseurs met de adviesbevoegdheid Hypothecair krediet volgens het CDFD (Centraal Diploma Register Financiële Dienstverlening) op de genoemde peildata.","CDFD-publicaties per peildatum."],
+ ["nieuwe nhg-garanties","Aantal nieuw verstrekte Nationale Hypotheek Garanties per jaar, volgens het jaarverslag van de Stichting Waarborgfonds Eigen Woningen (NHG).","NHG – jaarverslag."],
+ ["grafiek per onderwerp","Jaarcijfers van het CBS over eigen woningen, de woningvoorraad, fiscale gegevens (zoals hypotheekrenteaftrek) en huurtoeslag. Kies hierboven een onderwerp; de cijfers zijn per jaar en kunnen voor recente jaren voorlopig zijn.","CBS StatLine, open data (CC BY 4.0)."]];
+function mDef(t){t=(t||"").toLowerCase();const d=MDEF.find(x=>t.startsWith(x[0])||t.includes(x[0]));return d?{u:d[1],n:d[2]}:null;}
+function mData(c){const out=[],seen=new Set();c.querySelectorAll("[data-tip]").forEach(e=>{if(e.tagName.toLowerCase()==="rect")return;const t=e.dataset.tip;if(!t||seen.has(t))return;seen.add(t);const i=t.lastIndexOf(": ");out.push(i>0?[t.slice(0,i),t.slice(i+2)]:[t,""]);});return out;}
+function mLmAdd(){const b=$("#marktBody");if(!b)return;b.querySelectorAll(".card.chart").forEach(c=>{if(c.querySelector(":scope>.mlm"))return;const x=document.createElement("button");x.type="button";x.className="lm mlm";x.textContent="▶ lees meer";c.appendChild(x);});}
+function mDlg(c){const h=(c.querySelector("h2,h3,h4,b")||{}).textContent||"Marktcijfer";const d=mDef(h);const rows=mData(c);
+  const txt=[...c.querySelectorAll(".sub,.meta,p")].filter(e=>!e.closest(".mlm")&&!e.querySelector("a")).map(e=>e.textContent.trim()).filter(Boolean);
+  const src=[...new Map([...c.querySelectorAll("a[href^='http']")].map(a=>[a.href,a.textContent.replace(/\s*↗\s*$/,"")])).entries()];
+  const svg=c.querySelector("svg");
+  openDlg(h,src.map(x=>esc(x[1])).join(" · "),
+   (d?`<h4 style="margin:0 0 4px">Wat laat dit zien?</h4><p>${esc(d.u)}</p>`:"")+
+   (txt.length?`<h4 style="margin:12px 0 4px">Bij deze grafiek</h4>${txt.map(t=>`<p class="meta" style="margin:2px 0">${esc(t)}</p>`).join("")}`:"")+
+   (svg?`<div style="margin:12px 0;max-width:640px">${svg.outerHTML}</div>`:"")+
+   (rows.length?`<h4 style="margin:12px 0 4px">Alle cijfers (${rows.length})</h4><div style="overflow:auto;max-height:320px;border:1px solid var(--line,#e4eaf1);border-radius:8px"><table class="docs rtable"><thead><tr><th>Periode / categorie</th><th>Waarde</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="rnum">${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>`:"")+
+   `<h4 style="margin:12px 0 4px">Bron</h4><ul style="margin:0;padding-left:18px">${src.map(x=>`<li><a href="${esc(x[0])}" target="_blank" rel="noopener">${esc(x[1])} ↗</a></li>`).join("")||"<li>zie de grafiek</li>"}</ul>${d&&d.n?`<p class="meta">${esc(d.n)}</p>`:""}`+
+   `<p class="notice" style="margin-top:10px">Marktcijfers zijn overgenomen uit openbare bronnen en dienen als achtergrondinformatie; ze zeggen niets over de acceptatie of rente van een individuele geldverstrekker. Zie ook de <a href="/bronnenlijst/">bronnenlijst</a>.</p>`);}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mlm");if(b){mDlg(b.closest(".card"));}});
 function marktJump(){const b=$("#marktBody");if(!b)return;
   const T=[["mHdn","HDN: aanvragen, bedrag en doorlooptijd"],["perBlok","Per maand, kwartaal, halfjaar of jaar"],["sectorBlok","Adviseurs, kantoren en NHG"],["cbsBlok","Woningen, hypotheken en fiscaal per jaar"]].filter(([id])=>{const e=document.getElementById(id);return e&&e.innerHTML.trim();});
   if(T.length<2)return;
   b.insertAdjacentHTML("afterbegin",`<nav class="mjump card" aria-label="Spring naar onderwerp"><span class="mj-l">Spring naar:</span>${T.map(([id,l])=>`<a href="#${id}" data-mjump="${id}">${esc(l)}</a>`).join("")}</nav>`);
   b.querySelectorAll("a[data-mjump]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.mjump);if(t){const hd=document.querySelector("header");scrollTo({top:t.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-10,behavior:"smooth"});}});}
+let mObs=null;function mWatch(){const b=$("#marktBody");if(!b||mObs)return;mLmAdd();mObs=new MutationObserver(()=>mLmAdd());mObs.observe(b,{childList:true,subtree:true});}
 function initMarkt(){
   const H=DATA.hdn; if(!H){if(DATA.cbs||DATA.markt){$("#marktBody").innerHTML=`<div id="perBlok"></div><div id="sectorBlok"></div><div id="cbsBlok"></div>`;initPeriode();initSector();initCBS();marktJump();return;}$("#marktBody").innerHTML=`<div class="card empty-state">Geen marktcijfers beschikbaar.</div>`;$("nav button[data-tab=markt]").remove();return;}
   const src=`<div class="src">Bron: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.bron)} ↗</a> · geraadpleegd ${esc(fdate(H.geraadpleegd))}</div>`;
@@ -2053,7 +2089,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="a8f704f2940a";
+const BUILDVER="8c412e6d92e6";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
@@ -2120,7 +2156,7 @@ pfInit();
 wbInit();
 dgInit();
 khRender();
-initHome(); initMarkt();
+initHome(); initMarkt(); mWatch();
 function route(){ROUTING=true;try{const h=new URLSearchParams(location.hash.slice(1));const pt=tabFromPath(location.pathname),gv=h.get("gv"),t=h.get("t")||pt||"home";
   if(t==="rentedg"&&window.dgSet){const hd=h.get("dg"),d=dgFromPath()||hd||"starters";if(DG[d]&&(d!==dgCur||hd))window.dgSet(d,hd?"replace":false);}
   if(h.get("q")&&t==="home"&&!gv){const q=h.get("q");goTab("home");if($("#askQ").value.trim()!==q){$("#askQ").value=q;ask();}return;}
