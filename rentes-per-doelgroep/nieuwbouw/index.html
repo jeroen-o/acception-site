@@ -358,7 +358,7 @@ dialog::backdrop{background:rgba(8,20,35,.5)}
 .dhead .meta{color:#c9d6e6}
 .dbody{padding:16px 18px;max-height:70vh;overflow:auto}
 .lm{display:inline-block;margin-top:4px;padding:0;border:0;background:none;color:#f28c00;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit}.lm:hover{text-decoration:underline}
-.rfacts{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0}.rfacts dt{font-weight:700;color:#5b6878;font-size:13px}.rfacts dd{margin:0}.rpop tr.hl td{background:#fff8e6}.rpop th.hl{background:#ffcd00;color:#001023}.rpop td.hit{background:#ffcd00;font-weight:800}.dbody .pl2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rfacts{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0}.rfacts dt{font-weight:700;color:#5b6878;font-size:13px}.rfacts dd{margin:0}.rpop tr.hl td{background:#fff8e6}.rpop th.hl{background:#ffcd00;color:#001023}.rpop td.hit{background:#ffcd00;font-weight:800}.dbody .pl2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.duse{margin:0;padding-left:18px}.duse li{margin:0 0 8px}.duse blockquote{margin:4px 0 0;font-style:italic;font-size:13px;border-left:3px solid #f28c00;padding-left:8px}
 @media(max-width:600px){.rfacts{grid-template-columns:1fr}.rfacts dd{margin-bottom:6px}}
 .x{background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
 .results{display:flex;flex-direction:column;gap:10px}
@@ -922,7 +922,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Oxs+b1a10grVxN+irMlIlA==", "i": "lh8sG1AMqtfEcG64", "c": "d8FhTWvl8gm3OrDjdwecZMdW", "n": 150000};
+const PWCHK={"s": "Nibci4XVtG9OBiLHHKnqVw==", "i": "wGMgCTHYDg2JzoJL", "c": "g4Vq3vHDJrDh5EhbO4Hbu6FU", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -959,15 +959,37 @@ function showProfile(slug){
 }
 
 /* ---------- bronnenlijst ---------- */
+function docUse(l,d){const isMail=/e-mail|postvak|verzonden/i.test((d.title||"")+(d.file||"")+(d.type||""));const it=[];
+  CRIT.forEach(c=>{const v=(l.criteria||{})[c.key];if(!v||c.dup)return;(v.sources||[]).forEach(s=>{if(s.doc===d.id)it.push({c,v,s});});});
+  const keys=[...new Set(it.map(x=>x.c.key))];
+  const rt=((RATES.find(r=>r.slug===l.slug)||{}).tables||[]).filter(t=>t.source&&d.file&&t.source.file===d.file);
+  return {it,n:keys.length,rt,isMail};}
+function docDlg(slug,di){const l=L[slug];if(!l)return;const d=(l.documents||[])[di];if(!d)return;const u=docUse(l,d);
+  const by={};u.it.forEach(x=>{(by[x.c.key]=by[x.c.key]||{c:x.c,v:x.v,s:[]}).s.push(x.s);});
+  const f=[["Geldverstrekker",l.lender],["Type",d.type],["Versie",d.version],["Bestand",d.file]].filter(x=>x[1]);
+  const lk=[d.url&&[d.url,"Online ↗"],d.hosted&&[d.hosted,"Document ↗"],["/"+slug+"/","Alle criteria van "+l.lender+" →"],l.portal&&l.portal.url&&[l.portal.url,"Adviseursportaal ↗"]].filter(Boolean);
+  openDlg(d.title,esc(l.lender)+(d.version?" · "+esc(d.version):""),
+   `<dl class="rfacts">${f.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl>`+
+   `<h4 style="margin:12px 0 4px">Gebruikt bij ${u.n} voorwaarde${u.n===1?"":"n"}</h4>`+
+   (u.n?`<ul class="duse">${Object.values(by).map(x=>`<li><b>${esc(x.c.label)}</b>: ${esc(x.v.short||"")}<div class="meta">${x.s.map(s=>[s.page?"p. "+s.page:"",s.section?"§ "+s.section:""].filter(Boolean).join(" · ")).filter(Boolean).map(esc).join(" | ")}</div>${u.isMail?"":x.s.filter(s=>s.quote).slice(0,2).map(s=>`<blockquote>“${esc(s.quote.trim())}”</blockquote>`).join("")}</li>`).join("")}</ul>`:`<p class="meta">Dit document wordt niet direct als bron bij een voorwaarde gebruikt (bijvoorbeeld achtergrond, oudere versie of alleen in de zoekfunctie).</p>`)+
+   (u.rt.length?`<h4 style="margin:12px 0 4px">Bron van ${u.rt.length} rentetabel${u.rt.length>1?"len":""}</h4><ul class="duse">${u.rt.map(t=>`<li>${esc(t.product)} <span class="meta">· ${esc(t.aflosvorm||"")}${t.ingangsdatum?" · geldig vanaf "+esc(fdate(t.ingangsdatum)):""}</span></li>`).join("")}</ul>`:"")+
+   `<div class="pl2">${lk.map(x=>`<a class="btn small" href="${esc(x[0])}"${/^http/.test(x[0])?' target="_blank" rel="noopener"':""}>${esc(x[1])}</a>`).join("")}</div>`+
+   `<p class="meta" style="margin-top:10px">Samenvattingen door Acception; het document van de geldverstrekker is leidend.</p>`);}
+function portalDlg(slug){const l=L[slug];if(!l||!l.portal)return;const p=l.portal;const nd=(l.documents||[]).length,nc=Object.keys(l.criteria||{}).length;
+  openDlg(p.label||("Adviseursportaal "+l.lender),esc(l.lender),
+   `<dl class="rfacts"><dt>Geldverstrekker</dt><dd>${esc(l.lender)}</dd>${p.note?`<dt>Toelichting</dt><dd>${esc(p.note)}</dd>`:""}<dt>Adres</dt><dd>${esc(p.url)}</dd><dt>In Acception</dt><dd>${nc} voorwaarden uit ${nd} document${nd===1?"":"en"}</dd></dl>`+
+   `<p class="meta" style="margin-top:8px">Het adviseursportaal is bedoeld voor (aangesloten) hypotheekadviseurs; voor inloggen is meestal een eigen account nodig.</p>`+
+   `<div class="pl2"><a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">Naar het portaal ↗</a><a class="btn small" href="/${esc(slug)}/">Alle criteria van ${esc(l.lender)} →</a></div>`);}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-dd],[data-dp]");if(!t)return;if(t.dataset.dd){const[s,i]=t.dataset.dd.split("|");docDlg(s,+i);}else portalDlg(t.dataset.dp);});
 function renderDocs(){
   let h=`<thead><tr><th>Geldverstrekker</th><th>Document</th><th>Type</th><th>Versie</th><th>Links</th></tr></thead><tbody>`;
   h+=`<tr><td colspan="5" style="background:var(--orange-soft);font-weight:700">Achtergrond &amp; normen</td></tr>`;
   [["NHG","Voorwaarden & Normen 2026-1","normen","https://www.nhg.nl/kennis-innovatie/voorwaarden-en-normen-2026/"],["Nibud","Hypotheek afsluiten (leennormen, verantwoord lenen)","achtergrond","https://www.nibud.nl/onderwerpen/wonen/hypotheek-afsluiten/"],["NVHP","Woningverzilveraar – verzilverhypotheken vergelijken","achtergrond","https://woningverzilveraar.nl/"],["AFM","Leidraad Hypotheekadvisering (april 2026)","toezicht",""],["AFM","Sectorbrief hypotheekacceptatiebeleid (25 juli 2022)","toezicht","https://www.afm.nl/nl-nl/sector/actueel/2022/juli/sectorbrief-acceptatiebeleid"],["Rijksoverheid","Hypotheek aanvragen: wat moet ik regelen?","achtergrond","https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huis-kopen/hypotheek-aanvragen-wat-moet-ik-regelen"],["Hypotheekbond","Hypotheekrente-overzicht","rentes","https://consumenten.hypotheekbond.nl/rekentools/hypotheekrente-overzicht/"],["Looptijdrente.nl","Looptijdrente berekenen en vergelijken","rentes","https://www.looptijdrente.nl/"],["HDN","Marktcijfers","marktcijfers","https://hdn.nl/marktcijfers/"],["CBS","Financieel risico hypotheekschuld; eigenwoningbezitters (85162NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85162NED/table"],["CBS","Voorraad woningen; eigendom (86286NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86286NED/table"],["CBS","Bestaande koopwoningen; verkoopprijzen, prijsindex 2020=100 (85773NED)","marktcijfers","https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85773NED/table"],["ECB / DNB","MFI-rentestatistiek en balansstatistiek Nederland (woninghypotheken)","marktcijfers","https://data.ecb.europa.eu/data/datasets/MIR"],["AFM","Register financiële dienstverleners (Wft)","marktcijfers","https://www.afm.nl/nl-nl/sector/registers/vergunningenregisters/financiele-dienstverleners"],["CDFD","Statistieken Wft-examens en adviesbevoegdheid","marktcijfers","https://cdfd.nl/overzicht-downloads/"],["NHG","Jaarverslag 2025","marktcijfers","https://www.nhg.nl/media/02gbovk4/jaarverslag_nhg_2025-definitief-18-6.pdf"],["Ministerie van Financiën","Miljoenennota 2027, bijlage Fiscale regelingen (tabel 4.3.2)","marktcijfers","https://www.rijksfinancien.nl/miljoenennota/2027/bijlage?phase=OWB"],["Belastingdienst","Eigen woning: eigenwoningforfait, Wet Hillen, aftrektarief","marktcijfers","https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning"],["Rijksoverheid","Jaarverslagen BZK/VRO en begroting VRO 2027 (huurtoeslag)","marktcijfers","https://www.rijksfinancien.nl/memorie-van-toelichting/2027/OWB/XXII"]].forEach(([a,b,c,u])=>{h+=`<tr><td>${a}</td><td>${esc(b)}</td><td>${c}</td><td></td><td><a href="${u}" target="_blank" rel="noopener">online ↗</a></td></tr>`;});
   h+=`<tr><td colspan="5" style="background:var(--orange-soft);font-weight:700">Adviseursportalen</td></tr>`;
-  LENDERS.forEach(l=>{h+=`<tr><td>${esc(l.lender)}</td><td>${esc(l.portal?.label||"")}${l.portal?.note?`<div class="meta">${esc(l.portal.note)}</div>`:""}</td><td>adviseursportaal</td><td></td><td>${portalHTML(l)}</td></tr>`;});
+  LENDERS.forEach(l=>{h+=`<tr><td>${esc(l.lender)}</td><td>${esc(l.portal?.label||"")}${l.portal?.note?`<div class="meta">${esc(l.portal.note)}</div>`:""}${l.portal?.url?`<div><button type="button" class="lm" data-dp="${esc(l.slug)}">▶ lees meer</button></div>`:""}</td><td>adviseursportaal</td><td></td><td>${portalHTML(l)}</td></tr>`;});
   h+=`<tr><td colspan="5" style="background:var(--orange-soft);font-weight:700">Documenten</td></tr>`;
-  LENDERS.forEach(l=>(l.documents||[]).forEach(d=>{
-    h+=`<tr><td>${esc(l.lender)}</td><td>${esc(d.title)}<div class="meta">${esc(d.file||"")}</div></td><td>${esc(d.type||"")}</td><td>${esc(d.version||"")}</td><td>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">online ↗</a><br>`:""}${d.hosted?`<a href="${esc(d.hosted)}" target="_blank" rel="noopener">document ↗</a>`:""}</td></tr>`;}));
+  LENDERS.forEach(l=>(l.documents||[]).forEach((d,di)=>{
+    h+=`<tr><td>${esc(l.lender)}</td><td>${esc(d.title)}<div class="meta">${esc(d.file||"")}</div><div><button type="button" class="lm" data-dd="${esc(l.slug)}|${di}">▶ lees meer${docUse(l,d).n?" · gebruikt bij "+docUse(l,d).n+" voorwaarde"+(docUse(l,d).n>1?"n":""):""}</button></div></td><td>${esc(d.type||"")}</td><td>${esc(d.version||"")}</td><td>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">online ↗</a><br>`:""}${d.hosted?`<a href="${esc(d.hosted)}" target="_blank" rel="noopener">document ↗</a>`:""}</td></tr>`;}));
   $("#docsTable").innerHTML=h+"</tbody>";
 }
 
@@ -2089,7 +2111,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="8c412e6d92e6";
+const BUILDVER="0335f24e1986";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
