@@ -92,6 +92,7 @@ table.matrix{border-collapse:separate;border-spacing:0;width:max-content;min-wid
 .matrix td.empty:hover{background:transparent}
 .cell-short{font-weight:600}.matrix .cell-short{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;min-height:2.7em;hyphens:auto;overflow-wrap:anywhere}
 .cell-long{color:var(--muted);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.matrix .cell-long{line-height:1.4;height:4.2em;margin-top:2px;overflow-wrap:anywhere}
+.lm-i{display:block;margin-top:4px;color:#f28c00;font-weight:800;font-size:12px}td[data-k]:hover .lm-i{text-decoration:underline}
 .src-ind{display:inline-block;margin-top:3px;font-size:11px;color:var(--navy-2);background:var(--line-2);border-radius:4px;padding:0 5px}.matrix .src-ind{display:block;width:fit-content;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .lcard{padding:14px;cursor:pointer}
@@ -809,10 +810,19 @@ function openDlg(title,sub,html){$("#dTitle").textContent=title;$("#dSub").inner
 $("#dClose").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
 
+const TOPICP={"aflossingsvrij_max": ["aflossingsvrij", "Aflossingsvrij"], "erfpacht": ["erfpacht", "Erfpacht"], "studieschuld": ["studieschuld", "Studieschuld"], "bkr": ["bkr", "BKR"], "inkomen_ondernemer": ["ondernemers", "Ondernemers"], "max_ltv": ["starters", "Starters"], "leeftijd_looptijd": ["senioren", "Senioren"], "bouwdepot_looptijd": ["nieuwbouw", "Nieuwbouw"], "woonboot": ["woonboten", "Woonboten"], "pgb": ["pgb-inkomen", "PGB-inkomen"], "tweede_woning": ["box3-beleggers", "Box 3-beleggers"], "overbrugging": ["doorstromers", "Doorstromers"], "__verzilver__": ["verzilveren", "Verzilveren"], "maatwerk_explain": ["maatwerk", "Maatwerk"], "kangoeroe": ["kangoeroewoning", "Kangoeroewoning"], "gastouder": ["gastouder", "Gastouder"], "dertig": ["30-procentregeling", "30%-regeling"], "tijdverhuur": ["tijdelijke-verhuur", "Tijdelijke verhuur"], "scheiding": ["echtscheiding", "Echtscheiding"], "nhg": ["nhg-per-geldverstrekker", "NHG"], "rentevastperioden": ["levenslange-rente", "Levenslange rente"], "offerte_geldigheid": ["offerte-geldigheid", "Offerte geldigheid"], "brondata": ["brondata", "Brondata"], "verduurzaming": ["verduurzaming", "Verduurzaming"], "oversluiten": ["oversluiten", "Oversluiten"], "borgtocht_ouders": ["hulp-van-ouders", "Hulp van ouders"], "inkomen_loondienst": ["flexibel-inkomen", "Flexibel inkomen"], "onregelmatig_inkomen": ["variabel-inkomen", "Variabel inkomen"], "nationaliteit": ["expats", "Expats en nationaliteit"], "meeneemregeling": ["verhuisregeling", "Verhuisregeling"], "boetevrij_aflossen": ["boetevrij-aflossen", "Boetevrij aflossen"], "taxatie": ["taxatie", "Taxatie"], "fundering": ["fundering", "Fundering"], "pensioen_inkomen": ["pensioen-en-alimentatie", "Pensioen en alimentatie"], "starterslening": ["starterslening-en-private-lease", "Starterslening en private lease"]};
+function tpn(n){return /^[A-Z]{2}/.test(n)?n:n.toLowerCase();}
+function cellLinks(l,k){const t=TOPICP[k.key],o=[];if(t&&!l.reference)o.push([`/${t[0]}/${l.slug}/`,`Alles over ${tpn(t[1])} bij ${l.lender} →`]);if(t)o.push([`/${t[0]}/`,`Vergelijk ${tpn(t[1])} met andere geldverstrekkers →`]);
+  o.push([`/${l.slug}/`,`Alle criteria van ${l.lender} →`]);if(l.portal&&l.portal.url)o.push([l.portal.url,"Adviseursportaal ↗"]);
+  return `<div class="pl2">${o.map(x=>`<a class="btn small" href="${esc(x[0])}"${/^http/.test(x[0])?' target="_blank" rel="noopener"':""}>${esc(x[1])}</a>`).join("")}</div>`;}
+function cellNav(slug,key){const cs=$$("#matrix td[data-k]");const i=cs.findIndex(td=>td.dataset.s===slug&&td.dataset.k===key);if(i<0)return "";
+  const b=(j,t)=>cs[j]?`<button type="button" class="btn small" data-cnav="${cs[j].dataset.s}|${cs[j].dataset.k}">${t}</button>`:"<span></span>";
+  return `<div class="pl2" style="justify-content:space-between">${b(i-1,"← vorige cel")}${b(i+1,"volgende cel →")}</div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cnav]");if(!b)return;const[s,k]=b.dataset.cnav.split("|");showCell(s,k);});
 function showCell(slug,key){
   const l=L[slug], c=l.criteria[key], k=CRIT.find(x=>x.key===key);
   openDlg(`${l.lender} – ${k.label}`, esc(k.group),
-    `<p style="margin-top:0">${esc(c.value)}</p><h4 style="margin:14px 0 4px">Bron${c.sources.length>1?"nen":""}</h4><div class="sources">${c.sources.map(s=>srcHTML(l,s)).join("")}</div><div class="ctxs" id="ctxs"></div>`);
+    `${c.short?`<p style="margin:0 0 6px;font-size:18px;font-weight:800">${esc(c.short)}</p>`:""}<p style="margin-top:0">${esc(c.value)}</p><h4 style="margin:14px 0 4px">Bron${c.sources.length>1?"nen":""}</h4><div class="sources">${c.sources.map(s=>srcHTML(l,s)).join("")}</div><div class="ctxs" id="ctxs"></div>${cellLinks(l,k)}${cellNav(slug,key)}<p class="meta" style="margin-top:10px">Samenvatting door Acception; het document van de geldverstrekker is leidend.</p>`);
   const show=(qs)=>{const box=document.getElementById("ctxs");if(!box)return;const docs={};(l.documents||[]).forEach(d=>docs[d.id]=d);
     const items=c.sources.map((s,i)=>{const cx=(qs&&qs[i+"c"])||s.ctx,qt=(qs&&qs[String(i)])||s.quote;if(!cx)return "";const d=docs[s.doc]||{};
       let h=esc(cx);if(qt){const q2=qt.replace(/(\w)-\s+(?=[a-zà-ÿ])/g,"$1").replace(/(\w)-$/,"$1").replace(/\s+/g," ");for(const e of [esc(qt),esc(q2)]){const at=h.indexOf(e);if(at>=0){h=h.slice(0,at)+"<mark>"+e+"</mark>"+h.slice(at+e.length);break;}}}
@@ -842,7 +852,7 @@ $("#printBtn").onclick=()=>{ // print via nieuw venster (werkt ook in iframe/Goo
 function cellHTML(l,k){const c=l.criteria?.[k.key];
   if(!c) return `<td class="empty"><span class="cell-short">Waarschijnlijk niet</span><span class="cell-long">Informatie is niet bekend in de bronnen; vraag het na bij de geldverstrekker.</span></td>`;
   const d=docOf(l,c.sources[0]?.doc);
-  return `<td data-s="${l.slug}" data-k="${k.key}" tabindex="0"><div class="cell-short">${esc(c.short||"")}</div><div class="cell-long">${esc(c.value)}</div><span class="src-ind" title="${esc(d.title||"")}">${esc(d.short||d.title)}${c.sources[0]?.page?", p. "+c.sources[0].page:""}</span></td>`;}
+  return `<td data-s="${l.slug}" data-k="${k.key}" tabindex="0"><div class="cell-short">${esc(c.short||"")}</div><div class="cell-long">${esc(c.value)}</div><span class="src-ind" title="${esc(d.title||"")}">${esc(d.short||d.title)}${c.sources[0]?.page?", p. "+c.sources[0].page:""}</span><span class="lm-i">▶ lees meer${c.sources.length>1?" · "+c.sources.length+" bronnen":""}</span></td>`;}
 function lenderHead(l){return `<label class="pin hpin"><input type="checkbox" data-pinl="${l.slug}" ${pinnedL.has(l.slug)?"checked":""} aria-label="Zet ${esc(l.lender)} vast"><span>${esc(l.lender)}</span></label><small>${esc((l.labels||[]).join(" · "))}</small>${l.portal&&l.portal.url?`<a class="hplink" href="${esc(l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a>`:""}`;}
 function critHead(k){return `<label class="pin"><input type="checkbox" data-pin="${k.key}" ${pinned.has(k.key)?"checked":""} aria-label="Zet ${esc(k.label)} vast"><span>${esc(k.label)}</span></label>`;}
 function matrixItems(cols){
@@ -922,7 +932,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "J+okoblNrugLM+JCFdJ+Tw==", "i": "a7quXa8/ybh/29qB", "c": "96q07aF3RI2+44deAoif8Agk", "n": 150000};
+const PWCHK={"s": "FzZIeepY4oWnPSaWYjYNqw==", "i": "fV2jYvB1sXZfpQ17", "c": "on0rsvNR984S0Ujtw2ZkfNR3", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -2111,7 +2121,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="0c33dce1b641";
+const BUILDVER="de3d2f7c601f";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
