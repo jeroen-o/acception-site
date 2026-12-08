@@ -124,7 +124,7 @@ details.card summary{cursor:pointer}
 details>summary::after{content:"\25B6\00a0lees\00a0meer";color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap;margin-left:6px}details[open]>summary::after{content:"\25BC\00a0minder"}
 .more{color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap;margin-left:6px}.more::after{content:"\00a0lees\00a0meer"}
 .ctx{background:#f7f9fc;border-left:3px solid #f28c00;border-radius:4px;padding:8px 10px;margin:6px 0}.ctxh{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}.ctxt{font-size:13.5px;line-height:1.5}.ctxt mark{background:var(--mark)}
-.matrix td[data-k]::after{content:"\25B6\00a0lees\00a0meer";display:block;margin-top:4px;color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap}.kh td[data-k] .cell-short::after{content:"\25B6\00a0lees\00a0meer";color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap;margin-left:6px}.matrix td[data-k],.kh td[data-k]{cursor:pointer}
+.kh td[data-k] .cell-short::after{content:"\25B6\00a0lees\00a0meer";color:#f28c00;font-weight:800;font-size:.82em;white-space:nowrap;margin-left:6px}.matrix td[data-k],.kh td[data-k]{cursor:pointer}
 .topscroll{overflow-x:scroll;overflow-y:hidden;height:22px;border-bottom:1px solid var(--line-2)}
 .topscroll>div{height:1px}
 .mark{display:block;flex:none}
@@ -932,7 +932,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "HA+Lc9kclYYEyzL3ItG8ng==", "i": "RQ/FoanBjtf2vK6o", "c": "vNfenjujLGMX00bSf8nmChM0", "n": 150000};
+const PWCHK={"s": "7SRlpdZPeupqMX7fbvIgkw==", "i": "H1S45yexfNZghLem", "c": "07r9Ew98Hc/McLnpULh4M8WJ", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -2121,7 +2121,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="7ba2805d3a69";
+const BUILDVER="1cd00b58aba5";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
