@@ -584,7 +584,7 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
       <details class="pf-box pf-wens"><summary>Wensen van de klant (optioneel)</summary>
         <div class="pf-checks"><label><input type="checkbox" name="aflossen"> Veel boetevrij kunnen aflossen</label><label><input type="checkbox" name="meenemen"> Hypotheek later kunnen meenemen</label><label><input type="checkbox" name="dagrente"> Dagrente bij passeren</label><label><input type="checkbox" name="middeling"> Rentemiddeling</label><label><input type="checkbox" name="autoverlaging"> Rente daalt automatisch bij lagere LTV</label><label><input type="checkbox" name="bedenktijd"> Rentebedenktijd</label><label><input type="checkbox" name="eo"> Execution only</label><label><input type="checkbox" name="maatwerk"> Maatwerk / explain nodig</label><label><input type="checkbox" name="bankgarantie"> Bankgarantie</label></div>
       </details>
-      <div class="pf-sum" id="pfSum"></div>
+      <div class="pf-sum" id="pfSum"></div><button type="button" class="lm" id="pfLm" hidden>▶ lees meer · zo leest Acception het profiel</button>
       <div class="toolbar" style="padding:10px 0 0;gap:10px"><button class="btn s" id="pfReset" type="button">Wis profiel</button><span class="meta">Het resultaat werkt direct bij terwijl je invult.</span></div>
     </form>
     <div id="pfResult" style="margin-top:12px"></div>
@@ -935,7 +935,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "4YdmEC9nA32Xb4WNaJbklQ==", "i": "FGKlI9UIMOfiuoFU", "c": "+RanZ/9jWcF8Fqz4tOyggScS", "n": 150000};
+const PWCHK={"s": "FwZUezevCRTFCs4GLfeyxQ==", "i": "Nj+KqNzfbmZx98xz", "c": "usnlkRN75U/qcisHd3ROMlpN", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1961,8 +1961,8 @@ function khLoad(h){const kh=h.get("kh");Object.keys(khAns).forEach(k=>delete khA
   khNum.w=+h.get("w")||0;khNum.h=+h.get("h")||0;khNum.a=+h.get("a")||0;khNum.p=+h.get("ltv")||0;khOnlyOk=h.get("ok")==="1";khI=0;khRender();
   if(kh||khNum.w||khNum.a){khI=khPages-1;khRender();khResult(true);}}
 let khLast=null;
-function khStBox(td){const st=td.dataset.st,P=td.closest("#pfResult")?"klantprofiel":"keuzehulp";
-  return `<div class="notice" style="margin:0 0 12px"><b>Uitkomst in de ${P}:</b> <span class="st ${st}">${STL[st][0]}</span> ${esc(STL[st][1])}${td.dataset.r?` – ${esc(td.dataset.r)}`:""}<br><span class="meta">Gekozen punt: ${esc(td.dataset.l||"")} · status ${td.dataset.chk?"beoordeeld op basis van de bron (gecontroleerd)":"automatisch afgeleid uit de samenvatting en kan onjuist zijn"}. Indicatieve selectie, geen advies (AFM).</span></div>`;}
+function khStBox(td){const st=td.dataset.st,P=td.closest("#pfResult")?"het klantprofiel":"de keuzehulp";
+  return `<div class="notice" style="margin:0 0 12px"><b>Uitkomst in ${P}:</b> <span class="st ${st}">${STL[st][0]}</span> ${esc(STL[st][1])}${td.dataset.r?` – ${esc(td.dataset.r)}`:""}<br><span class="meta">Gekozen punt: ${esc(td.dataset.l||"")} · status ${td.dataset.chk?"beoordeeld op basis van de bron (gecontroleerd)":"automatisch afgeleid uit de samenvatting en kan onjuist zijn"}. Indicatieve selectie, geen advies (AFM).</span></div>`;}
 function khLender(slug){if(!khLast)return;const x=khLast.rows[slug];if(!x)return;const l=x.l,cols=khLast.cols;
   const rows=x.cs.map((c,j)=>{const cr=c.k?l.criteria?.[c.k]:null;return `<div class="khp"><div class="khp-h"><span class="st ${c.s}">${STL[c.s][0]}</span> <b>${esc(cols[j].label)}</b> <span class="meta">– ${esc(STL[c.s][1])}</span></div>${c.r?`<div class="meta">${esc(c.r)}</div>`:""}<div class="khp-b">${cr?`${cr.short?`<b>${esc(cr.short)}</b><br>`:""}<span class="meta">${esc(cr.value.length>220?cr.value.slice(0,217)+"…":cr.value)}</span><div><button type="button" class="lm" data-cnav="${l.slug}|${c.k}">▶ bron en citaat</button></div>`:`<span class="meta">ingevuld bedrag of leeftijd, getoetst aan de voorwaarden</span>`}</div></div>`;}).join("");
   const lk=[[`/${l.slug}/`,`Alle criteria van ${l.lender} →`]];if(l.portal&&l.portal.url)lk.push([l.portal.url,"Adviseursportaal ↗"]);
@@ -2139,7 +2139,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="572a05f8f1d3";
+const BUILDVER="c3c443cb12c9";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
@@ -2180,7 +2180,25 @@ function pfSummary(D){const out=[],ink={vast:"vast contract",flex:"tijdelijk / f
   if(D.partner||D.sit==="door"||D.sit==="scheiding")notes.push("Samen kopen, doorstromen of scheiden: leg de fiscale positie vast (eigenwoningreserve, overgangsrecht, aflossingsstand, draagplicht) – bijvoorbeeld met het Fiscaal Paspoort op draagplicht.nl.");
   if(D.sit==="starter"&&!D.nhg)notes.push("Starter zonder NHG gekozen: veel geldverstrekkers hebben met NHG een hogere maximale financiering of een starterslening alleen met NHG.");
   const n=khSel().length;
-  $("#pfSum").innerHTML=(out.length||n?`<div class="pf-sumrow">${out.join("")}<span class="pf-chip pf-n"><b>${n}</b> voorwaarde${n===1?"":"n"} afgeleid uit het profiel</span></div>`:"")+notes.map(t=>`<div class="pf-note">${esc(t)}</div>`).join("");}
+  $("#pfSum").innerHTML=(out.length||n?`<div class="pf-sumrow">${out.join("")}<span class="pf-chip pf-n"><b>${n}</b> voorwaarde${n===1?"":"n"} afgeleid uit het profiel</span></div>`:"")+notes.map(t=>`<div class="pf-note">${esc(t)}</div>`).join("");
+  {const b=$("#pfLm");if(b)b.hidden=!(n||ltv!=null||oud);}}
+function pfDlg(){if(!khLast||khLast.P!=="pf")return;const rows=Object.values(khLast.rows),cols=khLast.cols,sel=khSel();
+  const cnt=j=>{const c={ok:0,no:0,q:0,na:0};rows.forEach(x=>c[x.cs[j].s]++);return c;};
+  const blk=cols.map((col,j)=>{const c=cnt(j),x=sel[j],ks=x?khOptDef(x.v)[2]:[];
+    const crit=ks.map(k=>{const d=CRIT.find(y=>y.key===k);return d?d.label.replace(/^\d+\.\s*/,""):k;});
+    const tl=ks.map(k=>TOPICP[k]).filter(Boolean).filter((t,i,a)=>a.findIndex(y=>y[0]===t[0])===i);
+    return `<div class="khp"><div class="khp-h"><b>${esc(col.label)}</b></div>
+      <div class="meta">${x?`Getoetst aan: ${esc(crit.join(", ")||"–")}`:"Getoetst aan de maximale financiering en de leeftijds- en looptijdregels uit de bron"}</div>
+      <div class="khp-b"><span class="st ok">${c.ok}</span> past &nbsp;<span class="st no">${c.no}</span> niet mogelijk &nbsp;<span class="st q">${c.q}</span> onder voorwaarden &nbsp;<span class="st na">${c.na}</span> niet in de bron</div>
+      ${tl.length?`<div class="pl2" style="margin-top:6px">${tl.map(t=>`<a class="btn small" href="/${t[0]}/">${esc(t[1])} per geldverstrekker →</a>`).join("")}</div>`:""}</div>`;}).join("");
+  const fit=rows.filter(x=>x.no===0).length;
+  openDlg("Zo leest Acception het profiel","Klantprofiel – afgeleide voorwaarden",
+   `<p style="margin:0 0 8px">Uit de ingevulde situatie leidt Acception <b>${cols.length}</b> toetspunt${cols.length===1?"":"en"} af. <b>${fit} van ${rows.length}</b> geldverstrekkers hebben op geen enkel punt een ✕.</p>
+   <p class="meta" style="margin:0 0 10px">Per punt: aan welke acceptatievoorwaarden het getoetst wordt en hoe de geldverstrekkers volgens de bron uitvallen. Klik in de resultaattabel op een cel voor bron en citaat, of op ‘lees meer · alle punten’ bij een geldverstrekker.</p>
+   ${blk}
+   <div class="pl2"><a class="btn small" href="/vergelijken/">Vergelijken →</a><a class="btn small" href="/keuzehulp/">Keuzehulp →</a><a class="btn small" href="/bronnenlijst/">Bronnenlijst →</a></div>
+   <p class="meta" style="margin-top:10px"><b>Let op (AFM):</b> indicatieve selectie op basis van samengevatte voorwaarden, geen advies of aanbeveling. Niet elk kenmerk heeft een eigen voorwaarde; bijzonderheden staan in de meldingen onder het profiel. De acceptatiegids van de geldverstrekker is leidend. Ingevulde gegevens blijven in je browser.</p>`);}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#pfLm"))pfDlg();});
 function pfHash(){const D=pfRead(),o={};Object.entries(D).forEach(([k,v])=>{if(/_geb$|^aAge$|^bAge$/.test(k))return;if(v===true)o[k]=1;else if(v&&v!==false)o[k]=v;});
   if(D.aAge)o.aA=D.aAge;if(D.bAge)o.bA=D.bAge;if(khOnlyOk)o.ok=1;
   return "#pf="+encodeURIComponent(JSON.stringify(o));}
