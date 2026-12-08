@@ -96,7 +96,7 @@ table.matrix{border-collapse:separate;border-spacing:0;width:max-content;min-wid
 .src-ind{display:inline-block;margin-top:3px;font-size:11px;color:var(--navy-2);background:var(--line-2);border-radius:4px;padding:0 5px}.matrix .src-ind{display:block;width:fit-content;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .lcard{padding:14px;cursor:pointer}
-.lcard h3{margin:0 0 4px;font-size:17px}
+.lcard h3{margin:0 0 4px;font-size:17px}.lcard .lm{display:block;margin-top:8px}.crit .lm{margin-top:6px}
 .meta{color:var(--muted);font-size:13px}
 .bar{height:6px;background:var(--line-2);border-radius:4px;margin-top:8px;overflow:hidden}
 .bar span{display:block;height:100%;background:var(--orange)}
@@ -923,7 +923,8 @@ function renderGrid(){
     const docs=(l.documents||[]).filter(d=>d.type!=="e-mail");
     const old=l.outdated?`<span class="badge warn">mogelijk verouderd</span>`:"";
     const on=l.online?`<span class="badge ok">online bron</span>`:"";
-    return `<div class="card lcard" data-s="${l.slug}" tabindex="0">${l.logo?`<img class="lglogo" src="${l.logo}" alt="">`:""}<h3>${esc(l.lender)}</h3><div class="meta">${docs.length} document${docs.length===1?"":"en"} · ${n}/${total} voorwaarden</div><div style="margin-top:6px">${old}${on}${n?"":`<span class="badge warn">nog geen data</span>`}</div><div class="bar"><span style="width:${Math.round(n/total*100)}%"></span></div><div style="margin-top:8px" onclick="event.stopPropagation()">${portalHTML(l)}</div></div>`;}).join("");
+    return `<div class="card lcard" data-s="${l.slug}" tabindex="0">${l.logo?`<img class="lglogo" src="${l.logo}" alt="">`:""}<h3>${esc(l.lender)}</h3><div class="meta">${docs.length} document${docs.length===1?"":"en"} · ${n}/${total} voorwaarden</div><div style="margin-top:6px">${old}${on}${n?"":`<span class="badge warn">nog geen data</span>`}</div><div class="bar"><span style="width:${Math.round(n/total*100)}%"></span></div><div style="margin-top:8px" onclick="event.stopPropagation()">${portalHTML(l)}</div><button type="button" class="lm" data-gl="${l.slug}">▶ lees meer · ${docs.length} document${docs.length===1?"":"en"}, ${n} voorwaarden</button></div>`;}).join("");
+  $$("#lenderGrid [data-gl]").forEach(b=>b.onclick=e=>{e.stopPropagation();const s=b.dataset.gl;if(L[s]&&!L[s].reference&&!accOpen)return accGate(()=>lenderDlg(s));lenderDlg(s);});
   $$("#lenderGrid .lcard").forEach(c=>{c.onclick=()=>showProfile(c.dataset.s);c.onkeydown=e=>{if(e.key==="Enter")showProfile(c.dataset.s)};});
 }
 /* wachtwoordslot op geldverstrekkerprofielen (NHG-referenties vrij) */
@@ -935,7 +936,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "FwZUezevCRTFCs4GLfeyxQ==", "i": "Nj+KqNzfbmZx98xz", "c": "usnlkRN75U/qcisHd3ROMlpN", "n": 150000};
+const PWCHK={"s": "NLA+Yipl9GUbTy7x5xBwaA==", "i": "xU2EZHY5Cz8u/oC1", "c": "CmN45GQ0/+kr2IaHBNIp2Ifm", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -954,14 +955,15 @@ function showProfile(slug){
   <div class="psearch"><input type="search" id="pSearch" placeholder="Zoek in de voorwaarden van ${esc(l.lender)} (bv. erfpacht, ZZP, overwerk)" aria-label="Zoek in de voorwaarden van ${esc(l.lender)}"><span class="meta" id="pCount"></span></div>
   <div class="meta" style="margin-top:6px">Eigen pagina: <a href="/${l.slug}/">acception.nl/${l.slug}/</a> <button class="btn small" id="pCopy" type="button">Kopieer link</button></div>
   ${l.notes?`<div class="notice" style="margin-top:10px">${esc(l.notes)}</div>`:""}
-  <h3>Documenten</h3><ul>${(l.documents||[]).map(d=>`<li><b>${esc(d.title)}</b>${d.version?" – "+esc(d.version):""} <span class="meta">(${esc(d.type||"")})</span> ${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">online ↗</a>`:""} ${d.hosted?`<a href="${esc(d.hosted)}" target="_blank" rel="noopener">document ↗</a>`:""}</li>`).join("")||"<li class='meta'>Geen documenten beschikbaar.</li>"}</ul><h3>Voorwaarden</h3>`;
+  <h3>Documenten</h3><ul>${(l.documents||[]).map(d=>`<li><b>${esc(d.title)}</b>${d.version?" – "+esc(d.version):""} <span class="meta">(${esc(d.type||"")})</span> ${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">online ↗</a>`:""} ${d.hosted?`<a href="${esc(d.hosted)}" target="_blank" rel="noopener">document ↗</a>`:""} <button type="button" class="lm" data-dd="${l.slug}|${(l.documents||[]).indexOf(d)}">▶ lees meer${(n=>n?" · gebruikt bij "+n+" voorwaarde"+(n>1?"n":""):"")(docUse(l,d).n)}</button></li>`).join("")||"<li class='meta'>Geen documenten beschikbaar.</li>"}</ul><h3>Voorwaarden</h3>`;
   GROUPS.forEach(g=>{
     const ks=CRIT.filter(k=>k.group===g&&!k.dup&&l.criteria?.[k.key]); if(!ks.length) return;
     h+=`<div class="pgroup"><h4 style="color:var(--accent-ink);text-transform:uppercase;font-size:12px;letter-spacing:.6px;margin:18px 0 0">${esc(g)}</h4>`;
-    ks.forEach(k=>{const c=l.criteria[k.key];h+=`<div class="crit" data-t="${esc((k.label+" "+(c.short||"")+" "+c.value).toLowerCase())}"><h4>${esc(k.label)}</h4><div><div><b>${esc(c.short||"")}</b> ${esc(c.value)}</div><div class="sources">${c.sources.map(s=>srcHTML(l,s)).join("")}</div></div></div>`;});
+    ks.forEach(k=>{const c=l.criteria[k.key];h+=`<div class="crit" data-s="${l.slug}" data-k="${k.key}" data-t="${esc((k.label+" "+(c.short||"")+" "+c.value).toLowerCase())}"><h4>${esc(k.label)}</h4><div><div><b>${esc(c.short||"")}</b> ${esc(c.value)}</div><div class="sources">${c.sources.map(s=>srcHTML(l,s)).join("")}</div><button type="button" class="lm" data-pk="${k.key}">▶ lees meer${c.sources.length>1?" · "+c.sources.length+" bronnen":""} · ruimere passage en links</button></div></div>`;});
     h+=`</div>`;
   });
   $("#lenderProfile").innerHTML=h;
+  $$("#lenderProfile [data-pk]").forEach(b=>b.onclick=()=>{cellCtx="#lenderProfile .crit[data-k]";showCell(slug,b.dataset.pk);});
   const ps=$("#pSearch"), tot=$$("#lenderProfile .crit").length; $("#pCount").textContent=tot+" voorwaarden";
   ps.oninput=()=>{const q=ps.value.trim().toLowerCase();let n=0;$$("#lenderProfile .crit").forEach(c=>{const m=!q||q.split(/\s+/).every(w=>c.dataset.t.includes(w));c.style.display=m?"":"none";if(m)n++;});
     $$("#lenderProfile .pgroup").forEach(g=>g.style.display=[...g.querySelectorAll(".crit")].some(c=>c.style.display!=="none")?"":"none");$("#pCount").textContent=q?`${n} van ${tot} voorwaarden`:`${tot} voorwaarden`;};
@@ -970,6 +972,22 @@ function showProfile(slug){
   $("#back").onclick=()=>{$("#lenderProfile").classList.add("hide");$("#lenderGrid").classList.remove("hide");setHashParam("gv",null);};
   window.scrollTo(0,0);
 }
+
+function lenderDlg(slug){const l=L[slug];if(!l)return;const total=CRIT.length;
+  const docs=(l.documents||[]).map((d,i)=>[d,i]).filter(([d])=>!/e-mail|postvak|verzonden/i.test((d.title||"")+(d.file||"")+(d.type||"")));
+  const nc=Object.keys(l.criteria||{}).length;
+  const grp=GROUPS.map(g=>{const all=CRIT.filter(k=>k.group===g&&!k.dup),has=all.filter(k=>l.criteria?.[k.key]);return all.length?`<tr><td>${esc(g)}</td><td class="rn">${has.length} / ${all.length}</td></tr>`:"";}).join("");
+  const r=RATES.find(x=>x.slug===slug),ing=r?[...new Set((r.tables||[]).map(t=>t.ingangsdatum).filter(Boolean))].sort().pop():null;
+  const lk=[[`/${slug}/`,`Alle criteria van ${l.lender} →`]];if(!l.reference)lk.push(["/vergelijken/","Vergelijk met andere geldverstrekkers →"]);
+  if(r)lk.push(["/rentes/",`Rentes van ${l.lender} →`]);if(l.website)lk.push([l.website,"Website ↗"]);if(l.portal&&l.portal.url)lk.push([l.portal.url,"Adviseursportaal ↗"]);
+  openDlg(l.lender,esc((l.labels||[]).join(" · "))||"Geldverstrekker",
+   `${l.outdated?`<div class="notice" style="margin:0 0 10px"><b>Mogelijk verouderd:</b> controleer of er een nieuwere acceptatiegids is.</div>`:""}
+   <dl class="rfacts" style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px"><dt>Voorwaarden in Acception</dt><dd>${nc} van ${total}</dd><dt>Documenten</dt><dd>${docs.length}</dd>${r?`<dt>Rentelijst</dt><dd>${(r.tables||[]).length} tabel${(r.tables||[]).length===1?"":"len"}${ing?` · geldig vanaf ${esc(fdate(ing))}`:""}</dd>`:""}${l.portal&&l.portal.label?`<dt>Portaal</dt><dd>${esc(l.portal.label)}</dd>`:""}</dl>
+   <h4 style="margin:12px 0 6px">Documenten</h4>${docs.length?`<ul style="margin:0;padding-left:18px">${docs.map(([d,i])=>`<li>${esc(d.title)}${d.version?` <span class="meta">– ${esc(d.version)}</span>`:""} <button type="button" class="lm" data-dd="${slug}|${i}">▶ lees meer</button></li>`).join("")}</ul>`:`<p class="meta">Geen documenten.</p>`}
+   <h4 style="margin:14px 0 6px">Dekking per onderwerp</h4><div style="overflow:auto"><table class="docs"><tbody>${grp}</tbody></table></div>
+   ${l.notes?`<h4 style="margin:14px 0 6px">Toelichting van Acception</h4><p class="meta" style="margin:0">${esc(l.notes)}</p>`:""}
+   <div class="pl2">${lk.map(a=>`<a class="btn small" href="${esc(a[0])}"${/^http/.test(a[0])?' target="_blank" rel="noopener"':""}>${esc(a[1])}</a>`).join("")}</div>
+   <p class="meta" style="margin-top:10px">Samenvatting door Acception; de documenten van ${esc(l.lender)} zijn leidend. Rentes zijn indicatief; alleen het renteaanbod is bindend.</p>`);}
 
 /* ---------- bronnenlijst ---------- */
 function docUse(l,d){const isMail=/e-mail|postvak|verzonden/i.test((d.title||"")+(d.file||"")+(d.type||""));const it=[];
@@ -2139,7 +2157,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="c3c443cb12c9";
+const BUILDVER="8f6274676e5a";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
