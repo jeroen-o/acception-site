@@ -136,7 +136,8 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
 .fnote{font-size:12px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 .fnote b{color:var(--warn)}
 .hero{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;padding:28px;background:linear-gradient(135deg,#fff 0%,#fff 60%,#fff5c2 100%)}
-@media (max-width:860px){.hero{grid-template-columns:1fr;padding:18px}}
+.hero>*{min-width:0}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:18px}}
 .hero h1{margin:0 0 10px;font-size:clamp(22px,3vw,32px);line-height:1.2;color:var(--navy)}
 .hero p{margin:0 0 16px;color:var(--muted);font-size:15.5px;max-width:62ch}
 .ask{display:flex;gap:8px}
@@ -936,7 +937,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Sy97GalvGW0XCXeRxjvkdg==", "i": "d1wQXxJdwalLkxrm", "c": "67/hwgEVNHUdOL2o6jsgM32e", "n": 150000};
+const PWCHK={"s": "2CuVPwsCMQhMQRx+9zL/Tg==", "i": "gtdXqGTTNWx4bwvh", "c": "s2k21rLAYN9QsMjUXaODQWnH", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -2158,7 +2159,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="bfda5b67fcd9";
+const BUILDVER="fe6ac473707b";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
