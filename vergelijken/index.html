@@ -384,7 +384,7 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <body>
 <header>
   <div class="hwrap">
-    <div class="logo"><svg class="mark" viewBox="-2 0 36 36" width="34" height="34" aria-hidden="true"><path d="M16 0l16 9v18l-16 9L0 27V9z" fill="#FFCD00"/><path d="M16 5.5l11.5 6.5v13L16 31.5 4.5 25V12z" fill="#000"/><path d="M10.6 25.16L16 11.84l5.4 13.32" fill="none" stroke="#fff" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.04 20.66l2.7 2.34 5.94-6.12" fill="none" stroke="#FFCD00" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></svg>Acception</div>
+    <div class="logo"><svg class="mark" viewBox="-2 0 36 36" width="34" height="34" aria-hidden="true"><path d="M16 0l16 9v18l-16 9L0 27V9z" fill="#FFCD00"/><path d="M16 5.5l11.5 6.5v13L16 31.5 4.5 25V12z" fill="#000"/><path d="M10.6 25.16L16 11.84l5.4 13.32" fill="none" stroke="#fff" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.04 20.66l2.7 2.34 5.94-6.12" fill="none" stroke="#FFCD00" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></svg>Acception<span class="il" style="background:#FFCD00;color:#000;font-size:11px;font-weight:800;letter-spacing:.3px;padding:3px 6px;line-height:1;white-space:nowrap" title="Acception is een testomgeving van het InnovationLab">InnovationLab</span></div>
     <div class="tag">Voorwaarden & acceptatiecriteria van geldverstrekkers, met bronvermelding</div>
     <nav role="tablist">
       <button role="tab" data-tab="home" aria-selected="true">Home</button>
@@ -936,7 +936,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "WMxz8dmHiW1wKI/0F60BKg==", "i": "0AXkJynQpRiifNwQ", "c": "IpFI0cskewKP1ljJWUbFMN6L", "n": 150000};
+const PWCHK={"s": "Sy97GalvGW0XCXeRxjvkdg==", "i": "d1wQXxJdwalLkxrm", "c": "67/hwgEVNHUdOL2o6jsgM32e", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -2158,7 +2158,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="61c2b62f7902";
+const BUILDVER="bfda5b67fcd9";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
