@@ -511,6 +511,7 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
       <a class="card" href="/nhg-2027/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/certificate.svg" alt="" width="22" height="22"></div><h3>NHG Voorwaarden &amp; Normen 2027</h3><p>Geldig vanaf 1 januari 2027: NHG-grens € 500.000, funderingsrisico, standaard Energiebespaarbudget bij label E/F/G – alle wijzigingen met bron.</p></a>
       <a class="card" href="/nhg-per-geldverstrekker/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/certificate.svg" alt="" width="22" height="22"></div><h3>NHG per geldverstrekker</h3><p>Wie biedt NHG aan en waar wijken geldverstrekkers af van de NHG-normen – per geldverstrekker met bron.</p></a>
       <a class="card" href="https://woningverzilveraar.nl/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/scale.svg" alt="" width="22" height="22"></div><h3>Woningverzilveraar (NVHP)</h3><p>Vergelijkingstool verzilverhypotheken van de NVHP: leeftijd, maximale opname, restschuldgarantie en overlijden per aanbieder, inclusief SVn. ↗</p></a>
+      <a class="card" href="https://pandwise.nl/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/house-report.svg" alt="" width="22" height="22"></div><h3>PandWise – woningcheck</h3><p>Gratis woningdossier op open data: indicatieve woningwaarde, funderingscijfer, klimaatrisico, geluid en energielabel per adres, met bron bij elk cijfer. Geen taxatie. ↗</p></a>
       <a class="card" href="https://www.nibud.nl/onderwerpen/wonen/hypotheek-afsluiten/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/wallet.svg" alt="" width="22" height="22"></div><h3>Nibud – hypotheek afsluiten</h3><p>Achtergrond over verantwoord lenen en de leennormen (woonquotes) die de basis vormen voor de maximale hypotheek. ↗</p></a>
       <a class="card" href="/leidraad/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/library.svg" alt="" width="22" height="22"></div><h3>AFM Leidraad Hypotheekadvisering 2026</h3><p>Waarom de herziene leidraad belangrijk is – per onderwerp met citaat en waar je de voorwaarden in Acception vindt.</p></a>
       <a class="card" href="https://www.afm.nl/nl-nl/sector/actueel/2022/juli/sectorbrief-acceptatiebeleid" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/government.svg" alt="" width="22" height="22"></div><h3>AFM-sectorbrief acceptatiebeleid</h3><p>De AFM-bevindingen (2022) over acceptatiebeleid; de thema's staan als voorwaardengroep in de vergelijking. ↗</p></a>
@@ -937,7 +938,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "zjGOtrgKbhFPFIZ6zssFRQ==", "i": "f/F8BxzNBjfznGgs", "c": "wNqwxrXO9OJpkjOhngZ6A66L", "n": 150000};
+const PWCHK={"s": "mno8w7/aF3unEkGbz0Gx5A==", "i": "lq1gl4sKFfM+N1SU", "c": "EEGXcOJHmlja6OYvKhbC4mty", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -2159,7 +2160,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="c0f23eb9ae3c";
+const BUILDVER="74bc505dd26d";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
