@@ -944,7 +944,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Eaypxt7TOJZd+6+AsuFhhQ==", "i": "mhuPLR3LNirAr7zF", "c": "h6BrpBmdlu/yEketIuhM+QS6", "n": 150000};
+const PWCHK={"s": "3ZBqxnxNjAa5F9giGhO2tQ==", "i": "2b/1Ry8mkMUX6jRV", "c": "90fyU1Nw28MkMCsYIDHLztHq", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1612,7 +1612,7 @@ function initHome(){
   if(typeof CORPUS_B64!=="undefined"&&CORPUS_B64) F.splice(4,0,["zoeken","search","Zoeken in bronnen","Doorzoek de volledige tekst van alle documenten en spring naar de juiste pagina."]);
   $("#features").innerHTML=F.map(([t,i,h,p])=>`<div class="card" data-goto="${t}" tabindex="0"><div class="ic"><img src="https://acception.nl/img/ic/${i}.svg" alt="" width="22" height="22"></div><h3>${h}</h3><p>${p}</p></div>`).join("");
   $$("#features [data-goto]").forEach(c=>{c.onclick=()=>goTab(c.dataset.goto);c.onkeydown=e=>{if(e.key==="Enter")goTab(c.dataset.goto)};});
-  $("#logoWall").innerHTML=LENDERS.filter(l=>!l.parent).map(l=>{const subs=SUBS(l.slug);return `<a href="/${l.slug}/" data-open="${l.slug}" title="${esc(l.lender)}${subs.length?" (incl. "+esc(subs.map(x=>x.product).join(", "))+")":""} – voorwaarden" aria-label="${esc(l.lender)}"${subs.length?' class="lwsub"':''}>${l.logo?`<img src="${l.logo}" alt="${esc(l.lender)}" loading="lazy">`:`<b>${esc(l.lender)}</b>`}${subs.length?`<small>incl. ${esc(subs.map(x=>x.product).join(", "))}</small>`:""}</a>`;}).join("");
+  $("#logoWall").innerHTML=LENDERS.filter(l=>!l.parent).map(l=>{const subs=SUBS(l.slug);return `<a href="/${l.slug}/" data-open="${l.slug}" title="${esc(l.lender)}${subs.length?" (incl. "+esc(subs.map(x=>x.product).join(", "))+")":""} – voorwaarden" aria-label="${esc(l.lender)}">${l.logo?`<img src="${l.logo}" alt="${esc(l.lender)}" loading="lazy">`:`<b>${esc(l.lender)}</b>`}</a>`;}).join("");
 }
 
 /* ---------- marktcijfers (HDN) ---------- */
@@ -2168,7 +2168,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="de3979db369e";
+const BUILDVER="379db9c626df";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
