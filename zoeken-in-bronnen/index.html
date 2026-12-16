@@ -92,7 +92,8 @@ table.matrix{border-collapse:separate;border-spacing:0;width:max-content;min-wid
 .matrix td.empty:hover{background:transparent}
 .cell-short{font-weight:600}.matrix .cell-short{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;min-height:2.7em;hyphens:auto;overflow-wrap:anywhere}
 .cell-long{color:var(--muted);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.matrix .cell-long{line-height:1.4;height:4.2em;margin-top:2px;overflow-wrap:anywhere}
-.lm-i{display:block;margin-top:4px;color:#f28c00;font-weight:800;font-size:12px}td[data-k]:hover .lm-i{text-decoration:underline}
+.lm-i{display:block;margin-top:4px;color:#f28c00;font-weight:800;font-size:12px}
+.subc{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line,#cad5e3);font-size:12.5px;line-height:1.35;cursor:pointer}.subc .lm-i{display:inline;margin-left:4px}td[data-k]:hover .lm-i{text-decoration:underline}
 .src-ind{display:inline-block;margin-top:3px;font-size:11px;color:var(--navy-2);background:var(--line-2);border-radius:4px;padding:0 5px}.matrix .src-ind{display:block;width:fit-content;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .lcard{padding:14px;cursor:pointer}
@@ -841,7 +842,7 @@ function showCell(slug,key){
 /* ---------- vergelijken ---------- */
 GROUPS.forEach(g=>$("#vGroup").insertAdjacentHTML("beforeend",`<option>${esc(g)}</option>`));
 function renderChips(){
-  $("#lenderChips").innerHTML=LENDERS.map(l=>{const n=Object.keys(l.criteria||{}).length;
+  $("#lenderChips").innerHTML=LENDERS.filter(l=>!l.parent).map(l=>{const n=Object.keys(l.criteria||{}).length;
     return `<label class="chk-l${selected.has(l.slug)?" on":""}${l.reference?" ref":""}"><input type="checkbox" data-s="${l.slug}" ${selected.has(l.slug)?"checked":""}>${esc(l.lender)}<span class="n">${n}</span></label>`}).join("");
   $$("#lenderChips input").forEach(b=>b.onchange=()=>{const s=b.dataset.s;b.checked?selected.add(s):selected.delete(s);b.parentElement.classList.toggle("on",b.checked);renderMatrix();saveHash();});
 }
@@ -856,11 +857,14 @@ $("#printBtn").onclick=()=>{ // print via nieuw venster (werkt ook in iframe/Goo
   w.document.write(`<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Acception – vergelijking</title><style>body{font:11px/1.4 system-ui,Arial;margin:16px;color:#111}table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:4px 6px;vertical-align:top;text-align:left}thead th{background:#0b2d4f;color:#fff}tr.group th{background:#fff3e2}.cell-long{color:#444}.src-ind{color:#555;font-size:10px;display:block}</style></head><body><h2>Acception – vergelijking (stand ${esc(stand)})</h2><p>Hulpmiddel, geen advies. Controleer altijd de actuele bron.</p>${$("#matrix").outerHTML}<script>window.onload=()=>{window.print()}<\/script></body></html>`);
   w.document.close();
 };
-function cellHTML(l,k){const c=l.criteria?.[k.key];
+function subCells(l,k){return SUBS(l.slug).map(x=>{const c=x.criteria?.[k.key];
+  return `<div class="subc" data-sub="${x.slug}" data-s="${x.slug}" data-k="${k.key}"${c?' tabindex="0"':""}><b>${esc(x.product)}:</b> ${c?`${esc(c.short||c.value)}<span class="lm-i">▶ lees meer</span>`:`<span class="meta">niet in de bron</span>`}</div>`;}).join("");}
+function cellHTML(l,k){const c=l.criteria?.[k.key];const sub=subCells(l,k);
+  if(!c&&sub) return `<td class="empty"><span class="cell-short">${esc(l.lender)}: niet in de bron</span>${sub}</td>`;
   if(!c) return `<td class="empty"><span class="cell-short">Waarschijnlijk niet</span><span class="cell-long">Informatie is niet bekend in de bronnen; vraag het na bij de geldverstrekker.</span></td>`;
   const d=docOf(l,c.sources[0]?.doc);
-  return `<td data-s="${l.slug}" data-k="${k.key}" tabindex="0"><div class="cell-short">${esc(c.short||"")}</div><div class="cell-long">${esc(c.value)}</div><span class="src-ind" title="${esc(d.title||"")}">${esc(d.short||d.title)}${c.sources[0]?.page?", p. "+c.sources[0].page:""}</span><span class="lm-i">▶ lees meer${c.sources.length>1?" · "+c.sources.length+" bronnen":""}</span></td>`;}
-function lenderHead(l){return `<label class="pin hpin"><input type="checkbox" data-pinl="${l.slug}" ${pinnedL.has(l.slug)?"checked":""} aria-label="Zet ${esc(l.lender)} vast"><span>${esc(l.lender)}</span></label><small>${esc((l.labels||[]).join(" · "))}</small>${l.portal&&l.portal.url?`<a class="hplink" href="${esc(l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a>`:""}`;}
+  return `<td data-s="${l.slug}" data-k="${k.key}" tabindex="0"><div class="cell-short">${esc(c.short||"")}</div><div class="cell-long">${esc(c.value)}</div><span class="src-ind" title="${esc(d.title||"")}">${esc(d.short||d.title)}${c.sources[0]?.page?", p. "+c.sources[0].page:""}</span><span class="lm-i">▶ lees meer${c.sources.length>1?" · "+c.sources.length+" bronnen":""}</span>${sub}</td>`;}
+function lenderHead(l){return `<label class="pin hpin"><input type="checkbox" data-pinl="${l.slug}" ${pinnedL.has(l.slug)?"checked":""} aria-label="Zet ${esc(l.lender)} vast"><span>${esc(l.lender)}</span></label><small>${esc((l.labels||[]).join(" · "))}${SUBS(l.slug).length?`<br>incl. ${esc(SUBS(l.slug).map(x=>x.product).join(", "))}`:""}</small>${l.portal&&l.portal.url?`<a class="hplink" href="${esc(l.portal.url)}" target="_blank" rel="noopener">Adviseursportaal ↗</a>`:""}`;}
 function critHead(k){return `<label class="pin"><input type="checkbox" data-pin="${k.key}" ${pinned.has(k.key)?"checked":""} aria-label="Zet ${esc(k.label)} vast"><span>${esc(k.label)}</span></label>`;}
 function matrixItems(cols){
   const raw=$("#vFilter").value.trim(), g=$("#vGroup").value, items=[];
@@ -875,15 +879,15 @@ function matrixItems(cols){
       if(!raw||!ws.length) return true;
       if(syn.has(k.key)||hit(k.label)) return true;
       if(syn.size) return false;
-      return cols.some(l=>{const c=l.criteria?.[k.key];return c&&hit(c.value+" "+c.short);});})
+      return cols.some(l=>[l,...SUBS(l.slug)].some(x=>{const c=x.criteria?.[k.key];return c&&hit(c.value+" "+c.short);}));})
       .sort((a,b)=>(syn.has(b.key)||hit(b.label))-(syn.has(a.key)||hit(a.label)));
     if(rows.length) items.push({grp,rows});
   });
   return items;}
 function renderMatrix(){
-  let cols=LENDERS.filter(l=>selected.has(l.slug));
+  let cols=LENDERS.filter(l=>!l.parent&&(selected.has(l.slug)||SUBS(l.slug).some(x=>selected.has(x.slug))));
   cols=[...cols.filter(l=>pinnedL.has(l.slug)),...cols.filter(l=>!pinnedL.has(l.slug))];
-  {const fv=$("#vFilter").value.trim();const apf=fv?askParse(fv):{lenders:[]};if(apf.lenders.length){const c2=cols.filter(l=>apf.lenders.includes(l.slug));if(c2.length)cols=c2;}}
+  {const fv=$("#vFilter").value.trim();const apf=fv?askParse(fv):{lenders:[]};if(apf.lenders.length){const al=apf.lenders.map(s=>L[s]&&L[s].parent||s);const c2=cols.filter(l=>al.includes(l.slug));if(c2.length)cols=c2;}}
   // gezochte/vastgezette voorwaarden: geldverstrekkers met "ja" eerst, "nee" achteraan (vastgepinde geldverstrekkers blijven vooraan)
   {const fv=$("#vFilter").value.trim();let fk=fv?askParse(fv).crit:[];if(!fk.length&&pinned.size)fk=[...pinned];fk=fk.filter(k=>CRIT.some(c=>c.key===k));
    if(fk.length){const pos=v=>{if(!v)return 2;const t=(v.short||v.value||"").toLowerCase().trim();
@@ -915,10 +919,10 @@ TS.addEventListener("scroll",()=>{if(tsSrc==="w"){tsSrc=null;return;}tsSrc="t";T
 TW.addEventListener("scroll",()=>{if(tsSrc==="t"){tsSrc=null;return;}tsSrc="w";TS.scrollLeft=TW.scrollLeft;});
 window.addEventListener("resize",syncTop);
 $$(".snb").forEach(b=>b.onclick=()=>{const d=b.dataset.sc,dx=Math.round(TW.clientWidth*0.7),dy=Math.round(TW.clientHeight*0.7);TW.scrollBy({left:d==="l"?-dx:d==="r"?dx:0,top:d==="u"?-dy:d==="d"?dy:0,behavior:"smooth"});});
-$("#matrix").addEventListener("click",e=>{const td=e.target.closest("td[data-k]");if(td){cellCtx="#matrix td[data-k]";showCell(td.dataset.s,td.dataset.k);}});
+$("#matrix").addEventListener("click",e=>{const sb=e.target.closest(".subc[data-sub][tabindex]");if(sb){e.stopPropagation();cellCtx="#matrix .subc[data-sub][tabindex]";showCell(sb.dataset.sub,sb.dataset.k);return;}const td=e.target.closest("td[data-k]");if(td){cellCtx="#matrix td[data-k]";showCell(td.dataset.s,td.dataset.k);}});
 $("#matrix").addEventListener("change",e=>{const cl=e.target.closest("input[data-pinl]");if(cl){const sl=cl.dataset.pinl;cl.checked?pinnedL.add(sl):pinnedL.delete(sl);const x=TW.scrollLeft,y=TW.scrollTop;renderMatrix();TW.scrollLeft=x;TW.scrollTop=y;saveHash();return;}
   const cb=e.target.closest("input[data-pin]");if(!cb)return;const k=cb.dataset.pin;cb.checked?pinned.add(k):pinned.delete(k);const y=TW.scrollTop;renderMatrix();TW.scrollTop=y;saveHash();});
-$("#matrix").addEventListener("keydown",e=>{if(e.key==="Enter"){const td=e.target.closest("td[data-k]");if(td){cellCtx="#matrix td[data-k]";showCell(td.dataset.s,td.dataset.k);}}});
+$("#matrix").addEventListener("keydown",e=>{if(e.key==="Enter"){const sb=e.target.closest(".subc[data-sub][tabindex]");if(sb){e.stopPropagation();cellCtx="#matrix .subc[data-sub][tabindex]";showCell(sb.dataset.sub,sb.dataset.k);return;}const td=e.target.closest("td[data-k]");if(td){cellCtx="#matrix td[data-k]";showCell(td.dataset.s,td.dataset.k);}}});
 
 /* ---------- geldverstrekkers ---------- */
 function renderGrid(){
@@ -940,7 +944,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "ECJE8Pi6LRZq4f79qHylBA==", "i": "zadzQ2AESBkJg0io", "c": "PQLrSE8ShvjwGHHFfWJRnVcZ", "n": 150000};
+const PWCHK={"s": "tnjrZzAKPzDbpiNM7KPe0A==", "i": "RVh04o0i5IPypEIv", "c": "sS4N7xoxz58rnulV9CuRufKj", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -2164,7 +2168,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="3dd7bac86cde";
+const BUILDVER="4e4a3196cdad";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
