@@ -157,6 +157,7 @@ footer>*{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:16px;p
 .logowall a{background:#fff;border:1px solid var(--line);border-radius:8px;height:84px;display:flex;align-items:center;justify-content:center;padding:12px;cursor:pointer;transition:box-shadow .15s,border-color .15s}
 .logowall a:hover,.logowall a:focus-visible{border-color:var(--accent-ink);box-shadow:var(--shadow)}
 .logowall img{max-width:100%;max-height:52px;object-fit:contain}
+.logowall a.lwsub{flex-direction:column;gap:4px}.logowall a.lwsub img{max-height:40px}.logowall a small{font-size:.72rem;line-height:1.15;color:#555;text-align:center}.lsub{display:block;margin-top:8px;font-size:.85rem}
 .lglogo{max-height:44px;max-width:180px;display:block;margin-bottom:8px}
 .ans h3{margin:0 0 6px;font-size:15px}
 .ans .row{border-top:1px solid var(--line-2);padding:10px 0;display:grid;grid-template-columns:200px 1fr;gap:12px}
@@ -715,8 +716,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"><div class="dhead"><div><h3 id="dTitle"></h3><div class="meta" id="dSub"></div></div><button class="x" id="dClose" aria-label="Sluiten">×</button></div><div class="dbody" id="dBody"></div></dialog>
 
-<script src="/data.js?v=85e3aa680b"></script>
-<script>window.QV="85e3aa680b";</script>
+<script src="/data.js?v=970b11b04a"></script>
+<script>window.QV="970b11b04a";</script>
 <script>
 const DATA = window.ACCEPTION_DATA;
 const CORPUS_B64 = "";
@@ -727,7 +728,8 @@ const CORPUS_B64 = "";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const {criteria:CRIT, groups:GROUPS, lenders:LENDERS, stand}=DATA; const RATES=DATA.rates||[];
-const L={}; LENDERS.forEach(l=>L[l.slug]=l);
+const L={};
+const SUBS=slug=>LENDERS.filter(x=>x.parent===slug); LENDERS.forEach(l=>L[l.slug]=l);
 const selected=new Set(LENDERS.filter(l=>Object.keys(l.criteria||{}).length).map(l=>l.slug));
 const pinned=new Set(), pinnedL=new Set(); let transposed=true;
 (function(){try{const h=new URLSearchParams(location.hash.slice(1));
@@ -921,11 +923,11 @@ $("#matrix").addEventListener("keydown",e=>{if(e.key==="Enter"){const td=e.targe
 /* ---------- geldverstrekkers ---------- */
 function renderGrid(){
   const total=CRIT.length;
-  $("#lenderGrid").innerHTML=LENDERS.map(l=>{const n=Object.keys(l.criteria||{}).length;
+  $("#lenderGrid").innerHTML=LENDERS.filter(l=>!l.parent).map(l=>{const n=Object.keys(l.criteria||{}).length;
     const docs=(l.documents||[]).filter(d=>d.type!=="e-mail");
     const old=l.outdated?`<span class="badge warn">mogelijk verouderd</span>`:"";
     const on=l.online?`<span class="badge ok">online bron</span>`:"";
-    return `<div class="card lcard" data-s="${l.slug}" tabindex="0">${l.logo?`<img class="lglogo" src="${l.logo}" alt="">`:""}<h3>${esc(l.lender)}</h3><div class="meta">${docs.length} document${docs.length===1?"":"en"} · ${n}/${total} voorwaarden</div><div style="margin-top:6px">${old}${on}${n?"":`<span class="badge warn">nog geen data</span>`}</div><div class="bar"><span style="width:${Math.round(n/total*100)}%"></span></div><div style="margin-top:8px" onclick="event.stopPropagation()">${portalHTML(l)}</div><button type="button" class="lm" data-gl="${l.slug}">▶ lees meer · ${docs.length} document${docs.length===1?"":"en"}, ${n} voorwaarden</button></div>`;}).join("");
+    return `<div class="card lcard" data-s="${l.slug}" tabindex="0">${l.logo?`<img class="lglogo" src="${l.logo}" alt="">`:""}<h3>${esc(l.lender)}</h3><div class="meta">${docs.length} document${docs.length===1?"":"en"} · ${n}/${total} voorwaarden</div><div style="margin-top:6px">${old}${on}${n?"":`<span class="badge warn">nog geen data</span>`}</div><div class="bar"><span style="width:${Math.round(n/total*100)}%"></span></div><div style="margin-top:8px" onclick="event.stopPropagation()">${portalHTML(l)}</div><button type="button" class="lm" data-gl="${l.slug}">▶ lees meer · ${docs.length} document${docs.length===1?"":"en"}, ${n} voorwaarden</button>${SUBS(l.slug).map(x=>`<button type="button" class="lm" data-gl="${x.slug}">▶ ${esc(x.product)} · ${Object.keys(x.criteria||{}).length} voorwaarden</button>`).join("")}</div>`;}).join("");
   $$("#lenderGrid [data-gl]").forEach(b=>b.onclick=e=>{e.stopPropagation();const s=b.dataset.gl;if(L[s]&&!L[s].reference&&!accOpen)return accGate(()=>lenderDlg(s));lenderDlg(s);});
   $$("#lenderGrid .lcard").forEach(c=>{c.onclick=()=>showProfile(c.dataset.s);c.onkeydown=e=>{if(e.key==="Enter")showProfile(c.dataset.s)};});
 }
@@ -938,7 +940,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "Bi8V2Wg6yant15zjQq1VRQ==", "i": "q5uT6SEaQYjBGs+q", "c": "21uBM4gb6gJW8uyLgB1zeGMt", "n": 150000};
+const PWCHK={"s": "ECJE8Pi6LRZq4f79qHylBA==", "i": "zadzQ2AESBkJg0io", "c": "PQLrSE8ShvjwGHHFfWJRnVcZ", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -980,7 +982,7 @@ function lenderDlg(slug){const l=L[slug];if(!l)return;const total=CRIT.length;
   const nc=Object.keys(l.criteria||{}).length;
   const grp=GROUPS.map(g=>{const all=CRIT.filter(k=>k.group===g&&!k.dup),has=all.filter(k=>l.criteria?.[k.key]);return all.length?`<tr><td>${esc(g)}</td><td class="rn">${has.length} / ${all.length}</td></tr>`:"";}).join("");
   const r=RATES.find(x=>x.slug===slug),ing=r?[...new Set((r.tables||[]).map(t=>t.ingangsdatum).filter(Boolean))].sort().pop():null;
-  const lk=[[`/${slug}/`,`Alle criteria van ${l.lender} →`]];if(!l.reference)lk.push(["/vergelijken/","Vergelijk met andere geldverstrekkers →"]);
+  const lk=[[`/${slug}/`,`Alle criteria van ${l.lender} →`]];SUBS(slug).forEach(x=>lk.push([`/${x.slug}/`,`${x.product} van ${l.lender} →`]));if(l.parent&&L[l.parent])lk.push([`/${l.parent}/`,`Overige hypotheken van ${L[l.parent].lender} →`]);if(!l.reference)lk.push(["/vergelijken/","Vergelijk met andere geldverstrekkers →"]);
   if(r)lk.push(["/rentes/",`Rentes van ${l.lender} →`]);if(l.website)lk.push([l.website,"Website ↗"]);if(l.portal&&l.portal.url)lk.push([l.portal.url,"Adviseursportaal ↗"]);
   openDlg(l.lender,esc((l.labels||[]).join(" · "))||"Geldverstrekker",
    `${l.outdated?`<div class="notice" style="margin:0 0 10px"><b>Mogelijk verouderd:</b> controleer of er een nieuwere acceptatiegids is.</div>`:""}
@@ -1606,7 +1608,7 @@ function initHome(){
   if(typeof CORPUS_B64!=="undefined"&&CORPUS_B64) F.splice(4,0,["zoeken","search","Zoeken in bronnen","Doorzoek de volledige tekst van alle documenten en spring naar de juiste pagina."]);
   $("#features").innerHTML=F.map(([t,i,h,p])=>`<div class="card" data-goto="${t}" tabindex="0"><div class="ic"><img src="https://acception.nl/img/ic/${i}.svg" alt="" width="22" height="22"></div><h3>${h}</h3><p>${p}</p></div>`).join("");
   $$("#features [data-goto]").forEach(c=>{c.onclick=()=>goTab(c.dataset.goto);c.onkeydown=e=>{if(e.key==="Enter")goTab(c.dataset.goto)};});
-  $("#logoWall").innerHTML=LENDERS.map(l=>`<a href="/${l.slug}/" data-open="${l.slug}" title="${esc(l.lender)} – voorwaarden" aria-label="${esc(l.lender)}">${l.logo?`<img src="${l.logo}" alt="${esc(l.lender)}" loading="lazy">`:`<b>${esc(l.lender)}</b>`}</a>`).join("");
+  $("#logoWall").innerHTML=LENDERS.filter(l=>!l.parent).map(l=>{const subs=SUBS(l.slug);return `<a href="/${l.slug}/" data-open="${l.slug}" title="${esc(l.lender)}${subs.length?" (incl. "+esc(subs.map(x=>x.product).join(", "))+")":""} – voorwaarden" aria-label="${esc(l.lender)}"${subs.length?' class="lwsub"':''}>${l.logo?`<img src="${l.logo}" alt="${esc(l.lender)}" loading="lazy">`:`<b>${esc(l.lender)}</b>`}${subs.length?`<small>incl. ${esc(subs.map(x=>x.product).join(", "))}</small>`:""}</a>`;}).join("");
 }
 
 /* ---------- marktcijfers (HDN) ---------- */
@@ -2162,7 +2164,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="1d2bb2d54fac";
+const BUILDVER="3dd7bac86cde";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
