@@ -50,6 +50,7 @@
 - [Hypotheek voor senioren: voorwaarden per geldverstrekker](https://acception.nl/senioren/): Wat geldverstrekkers accepteren voor 57-plussers en gepensioneerden: leeftijd en looptijd, toetsing op pensioeninkomen en AOW, aflossingsvrij lenen, senior
 - [Hypotheek voor starters: voorwaarden per geldverstrekker](https://acception.nl/starters/): Wat geldverstrekkers accepteren voor een eerste woning: maximale financiering, NHG, hulp van ouders, Starterslening, flexibel inkomen, arbeidsmarktscan, st
 - [Hypotheekrentes vergelijken – Acception](https://acception.nl/rentes/): Actuele hypotheekrentes uit de rentelijsten van de geldverstrekkers, per rentevaste periode en risicoklasse, met bron.
+- [Hypotrust – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/hypotrust/): Voorwaarden en acceptatiecriteria van Hypotrust op Acception (afgeschermd).
 - [Impact Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/impact/): Voorwaarden en acceptatiecriteria van Impact Hypotheken op Acception (afgeschermd).
 - [ING – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/ing/): Voorwaarden en acceptatiecriteria van ING op Acception (afgeschermd).
 - [IQWOON – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/iqwoon/): Voorwaarden en acceptatiecriteria van IQWOON op Acception (afgeschermd).
@@ -101,7 +102,7 @@
 - [Zoeken in bronnen – Acception](https://acception.nl/zoeken-in-bronnen/): Doorzoek de acceptatiegidsen en voorwaarden van alle geldverstrekkers.
 
 ## Per onderwerp per geldverstrekker
-Er zijn 1452 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
+Er zijn 1491 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
 - [30%-regeling bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/30-procentregeling/abn-amro-overwaarde/)
 - [30%-regeling bij ABN AMRO: Ja, gebruteerd voor resterende duur](https://acception.nl/30-procentregeling/abn-amro/)
 - [30%-regeling bij Allianz Hypotheek](https://acception.nl/30-procentregeling/allianz/)
@@ -118,6 +119,7 @@ Er zijn 1452 pagina's met de voorwaarden van één geldverstrekker voor één on
 - [30%-regeling bij Groene Hart Hypotheken: Kennismigrant: 30%-regeling is voorwaarde](https://acception.nl/30-procentregeling/groene-hart/)
 - [30%-regeling bij Handelsbanken: Ja, bruto-inkomen](https://acception.nl/30-procentregeling/handelsbanken/)
 - [30%-regeling bij Holland Woont: Ja – zonder brutering van het fiscale voordeel](https://acception.nl/30-procentregeling/holland-woont/)
+- [30%-regeling bij Hypotrust: Ja, zonder bruteren](https://acception.nl/30-procentregeling/hypotrust/)
 - [30%-regeling bij Impact Hypotheken: Bruto-inkomen; expatregeling zelf telt niet mee](https://acception.nl/30-procentregeling/impact/)
 - [30%-regeling bij ING: Ja – volledig bruto; vrijgesteld deel evt. x1,5](https://acception.nl/30-procentregeling/ing/)
 - [30%-regeling bij IQWOON: Ja – zonder brutering van het fiscale voordeel](https://acception.nl/30-procentregeling/iqwoon/)
@@ -155,12 +157,11 @@ Er zijn 1452 pagina's met de voorwaarden van één geldverstrekker voor één on
 - [Aflossingsvrij bij Groene Hart Hypotheken: 50% MW (onder voorw. 75%)](https://acception.nl/aflossingsvrij/groene-hart/)
 - [Aflossingsvrij bij Handelsbanken: 50% MW](https://acception.nl/aflossingsvrij/handelsbanken/)
 - [Aflossingsvrij bij Holland Woont: Max 50% MW](https://acception.nl/aflossingsvrij/holland-woont/)
+- [Aflossingsvrij bij Hypotrust: 50% MW](https://acception.nl/aflossingsvrij/hypotrust/)
 - [Aflossingsvrij bij Impact Hypotheken: 50% marktwaarde](https://acception.nl/aflossingsvrij/impact/)
 - [Aflossingsvrij bij ING: maximaal 30% van de marktwaarde en € 150.000 tot € 500.000](https://acception.nl/aflossingsvrij/ing/)
 - [Aflossingsvrij bij IQWOON: Max 50% MW](https://acception.nl/aflossingsvrij/iqwoon/)
 - [Aflossingsvrij bij Jens Hypotheek](https://acception.nl/aflossingsvrij/jens/)
 - [Aflossingsvrij bij Knab: Max. 50% marktwaarde (box 1 overgangsrecht)](https://acception.nl/aflossingsvrij/knab/)
-- [Aflossingsvrij bij Lloyds Bank: Max. 50% marktwaarde](https://acception.nl/aflossingsvrij/lloyds/)
-- [Aflossingsvrij bij Merius Hypotheken: 50% marktwaarde](https://acception.nl/aflossingsvrij/merius/)
 
 Volledige lijst: https://acception.nl/sitemap.xml
