@@ -27,6 +27,7 @@
 - [Clarian Wonen – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/clarian/): Voorwaarden en acceptatiecriteria van Clarian Wonen op Acception (afgeschermd).
 - [De Nederlandse Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/de-nederlandse/): Voorwaarden en acceptatiecriteria van De Nederlandse Hypotheken op Acception (afgeschermd).
 - [Echtscheiding en uitkoop partner: wat regelen geldverstrekkers?](https://acception.nl/echtscheiding/): Hoe geldverstrekkers omgaan met een (echt)scheiding: de partner uitkopen en ontslag uit de hoofdelijke aansprakelijkheid, het rentecontract en de verhuisre
+- [Familiehypotheek en familielening: wat doet elke geldverstrekker ermee?](https://acception.nl/familiehypotheek/): Hoe geldverstrekkers omgaan met een familiehypotheek of familielening, al dan niet als leen-schenkconstructie: telt de last mee in de toets, welke maxima e
 - [Flexibel inkomen en tijdelijk contract: hoe telt elke geldverstrekker het inkomen?](https://acception.nl/flexibel-inkomen/): Hoe geldverstrekkers inkomen uit een tijdelijk contract, flexwerk, uitzendwerk of oproepwerk meetellen: intentieverklaring, Inkomensbepaling Loondienst (IB
 - [Florius – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/florius/): Voorwaarden en acceptatiecriteria van Florius op Acception (afgeschermd).
 - [Funderingsrisico en bouwkundige keuring: wat eisen geldverstrekkers?](https://acception.nl/fundering/): Hoe geldverstrekkers omgaan met funderingsrisico (houten palen, KCAF-risicoklassen, funderingsherstel) en wanneer een bouwkundige keuring nodig is. Per gel
@@ -102,7 +103,7 @@
 - [Zoeken in bronnen – Acception](https://acception.nl/zoeken-in-bronnen/): Doorzoek de acceptatiegidsen en voorwaarden van alle geldverstrekkers.
 
 ## Per onderwerp per geldverstrekker
-Er zijn 1491 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
+Er zijn 1529 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
 - [30%-regeling bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/30-procentregeling/abn-amro-overwaarde/)
 - [30%-regeling bij ABN AMRO: Ja, gebruteerd voor resterende duur](https://acception.nl/30-procentregeling/abn-amro/)
 - [30%-regeling bij Allianz Hypotheek](https://acception.nl/30-procentregeling/allianz/)
