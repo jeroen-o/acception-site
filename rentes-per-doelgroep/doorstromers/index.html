@@ -571,7 +571,7 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
         <fieldset class="pf-box"><legend>Persoonlijke en financiële situatie</legend>
           <label>Situatie<select name="sit"><option value="">– kies –</option><option value="starter">Starter (eerste woning)</option><option value="door">Doorstromer (heeft al een woning)</option><option value="scheiding">Echtscheiding / partner uitkopen</option><option value="senior">Senior (overwaarde of verhuizen)</option></select></label>
           <a class="pf-pw" href="https://www.draagplicht.nl/fiscaal-paspoort-3-77" target="_blank" rel="noopener">Fiscaal Paspoort op draagplicht.nl ↗</a><div class="meta" style="font-size:12px;margin:-4px 0 8px">Stappenplan (Wet IB 2001): eigenwoningreserve, overgangsrecht, aflossingsstand en draagplicht bij samen kopen.</div>
-          <div class="pf-checks"><label><input type="checkbox" name="bkr"> BKR-registratie</label><label><input type="checkbox" name="studie"> Studieschuld</label><label><input type="checkbox" name="lease"> Private lease</label><label><input type="checkbox" name="ouders"> Schenking, lening of borg van ouders</label><label><input type="checkbox" name="starterslening"> Starterslening</label></div>
+          <div class="pf-checks"><label><input type="checkbox" name="bkr"> BKR-registratie</label><label><input type="checkbox" name="studie"> Studieschuld</label><label><input type="checkbox" name="lease"> Private lease</label><label><input type="checkbox" name="ouders"> Schenking, lening of borg van ouders</label><label><input type="checkbox" name="familie"> Familiehypotheek / familielening</label><label><input type="checkbox" name="starterslening"> Starterslening</label></div>
         </fieldset>
         <fieldset class="pf-box"><legend>Woning</legend>
           <label>Doel<select name="doel"><option value="eigen">Aankoop of oversluiten eigen woning</option><option value="overwaarde">Overwaarde opnemen</option><option value="tweede">Tweede woning / recreatiewoning</option><option value="verhuur">Woning om te verhuren</option></select></label>
@@ -718,8 +718,8 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
 <div id="tip" role="tooltip"></div>
 <dialog id="dlg"><div class="dhead"><div><h3 id="dTitle"></h3><div class="meta" id="dSub"></div></div><button class="x" id="dClose" aria-label="Sluiten">×</button></div><div class="dbody" id="dBody"></div></dialog>
 
-<script src="/data.js?v=d43c727fad"></script>
-<script>window.QV="d43c727fad";</script>
+<script src="/data.js?v=f7831cca44"></script>
+<script>window.QV="f7831cca44";</script>
 <script>
 const DATA = window.ACCEPTION_DATA;
 const CORPUS_B64 = "";
@@ -946,7 +946,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "ze/dAaTH3PIY3oKtsk4MIw==", "i": "CVaUMmCtgy2fsOZW", "c": "2eJeB8Bfw9Rzn1n621ZzWNox", "n": 150000};
+const PWCHK={"s": "gkXbdtbbH+q7CW4gm8NgVQ==", "i": "SZPho0h0XJ4+kULT", "c": "PNOl3+TDsV2uZ/+EwC5+12+u", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1938,7 +1938,7 @@ const KH=[
  {id:"ink",q:"Wat voor inkomen heeft de aanvrager?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["vast","Vast contract",["inkomen_loondienst"]],["flex","Tijdelijk contract / flexwerker",["arbeidsmarktscan","perspectiefverklaring","ibl"]],["zzp","Ondernemer / zzp",["inkomen_ondernemer","ivo"]],["pensioen","Pensioen / AOW",["pensioen_inkomen","pensioentoets"]],["alimentatie","Ontvangt partneralimentatie",["partneralimentatie"]],["meer","Meerdere banen",["meerdere_inkomens"]],["pgb","PGB-inkomen",["pgb"]],["gastouder","Gastouder",["gastouder"]],["dertig","30%-regeling (expat)",["dertig"]]]},
  {id:"var",q:"Zijn er variabele inkomensdelen?",hint:"Meerdere antwoorden mogelijk. Alleen bij inkomen uit loondienst.",type:"multi",show:a=>{const i=a.ink||[];return !i.length||i.some(v=>["vast","flex","meer","dertig"].includes(v));},opts:[["overwerk","Overwerk",["overwerk"]],["ort","Onregelmatigheidstoeslag",["ort"]],["provisie","Provisie",["provisie_inkomen"]],["13","Dertiende maand",["dertiende_maand"]],["loon","Toekomstige loonsverhoging",["loonstijging"]]]},
  {id:"schuld",q:"Zijn er bijzonderheden in de persoonlijke of financiële situatie?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["bkr","BKR-registratie",["bkr"]],["studie","Studieschuld",["studieschuld"]],["lease","Private lease",["private_lease"]],["buitenland","Buitenlandse nationaliteit / expat",["nationaliteit"]],["scheiding","Echtscheiding / partner uitkopen",["scheiding"]]]},
- {id:"fam",q:"Helpt familie mee of is er een starterslening?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["ouders","Schenking, lening of borg van ouders",["borgtocht_ouders"]],["starter","Starterslening",["starterslening"]]]},
+ {id:"fam",q:"Helpt familie mee of is er een starterslening?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["ouders","Schenking, lening of borg van ouders",["borgtocht_ouders"]],["familie","Familiehypotheek / familielening (leen-schenk)",["familiehypotheek"]],["starter","Starterslening",["starterslening"]]]},
  {id:"pand",q:"Is er iets bijzonders aan de woning?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["erfpacht","Erfpacht",["erfpacht"]],["fundering","Funderingsrisico / oudere woning",["fundering","bouwkundig"]],["woonboot","Woonboot",["woonboot","onderpand_types"]],["verbouw","Verbouwing (bouwdepot)",["bouwdepot_looptijd","bouwdepot_rente"]],["duurzaam","Verduurzamen",["verduurzaming"]],["desktop","Desktoptaxatie gewenst",["desktoptaxatie"]],["kangoeroe","Kangoeroewoning",["kangoeroe"]]]},
  {id:"proc",q:"Wat is verder belangrijk?",hint:"Meerdere antwoorden mogelijk.",type:"multi",opts:[["overbrug","Overbruggingskrediet nodig",["overbrugging"]],["aflossen","Veel boetevrij kunnen aflossen",["boetevrij_aflossen"]],["meenemen","Hypotheek later kunnen meenemen",["meeneemregeling"]],["dagrente","Dagrente bij passeren",["offerte_dagrente"]],["middeling","Rentemiddeling",["rentemiddeling"]],["eo","Execution only",["execution_only"]],["av","Aflossingsvrij deel",["aflossingsvrij_max"]],["tijdverhuur","Woning tijdelijk verhuren",["tijdverhuur"]],["maatwerk","Maatwerk / explain nodig",["maatwerk_explain"]],["autoverlaging","Rente daalt automatisch bij lagere LTV",["rente_auto_verlaging"]],["bedenktijd","Rentebedenktijd",["rentebedenktijd"]],["bankgarantie","Bankgarantie",["bankgarantie"]]]}
 ];
@@ -2202,7 +2202,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="a3b0a2b96b62";
+const BUILDVER="8cffa35784ae";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
@@ -2222,7 +2222,7 @@ function pfDerive(D){const A={doel:[],nhg:[],ink:[],var:[],schuld:[],fam:[],pand
     if(D[p+"_nat"]&&D[p+"_nat"]!=="nl")add("schuld","buitenland");});
   if(D.sit==="scheiding")add("schuld","scheiding");if(D.sit==="senior"&&(D.doel==="overwaarde"))add("doel","overwaarde");
   ["bkr","studie","lease"].forEach(k=>{if(D[k])add("schuld",k);});
-  if(D.ouders)add("fam","ouders");if(D.starterslening)add("fam","starter");
+  if(D.ouders)add("fam","ouders");if(D.familie)add("fam","familie");if(D.starterslening)add("fam","starter");
   if(D.type==="woonboot")add("pand","woonboot");if(D.type==="kangoeroe")add("pand","kangoeroe");if(D.type==="nieuwbouw")add("pand","verbouw");
   ["erfpacht","fundering","verbouw","duurzaam","desktop"].forEach(k=>{if(D[k])add("pand",k);});
   ["overbrug","aflossen","meenemen","dagrente","middeling","eo","av","tijdverhuur","maatwerk","autoverlaging","bedenktijd","bankgarantie"].forEach(k=>{if(D[k])add("proc",k);});
