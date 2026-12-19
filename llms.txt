@@ -26,6 +26,7 @@
 - [Centraal Beheer (Achmea) – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/centraal-beheer/): Voorwaarden en acceptatiecriteria van Centraal Beheer (Achmea) op Acception (afgeschermd).
 - [Clarian Wonen – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/clarian/): Voorwaarden en acceptatiecriteria van Clarian Wonen op Acception (afgeschermd).
 - [De Nederlandse Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/de-nederlandse/): Voorwaarden en acceptatiecriteria van De Nederlandse Hypotheken op Acception (afgeschermd).
+- [Dekking per geldverstrekker: voorwaarden, bronnen en rentelijst](https://acception.nl/dekking/): Per geldverstrekker hoeveel van de 103 acceptatievoorwaarden in Acception zijn ingevuld, hoeveel officiële documenten zijn gebruikt en van welke datum de rentelijst is.
 - [Echtscheiding en uitkoop partner: wat regelen geldverstrekkers?](https://acception.nl/echtscheiding/): Hoe geldverstrekkers omgaan met een (echt)scheiding: de partner uitkopen en ontslag uit de hoofdelijke aansprakelijkheid, het rentecontract en de verhuisre
 - [Familiehypotheek en familielening: wat doet elke geldverstrekker ermee?](https://acception.nl/familiehypotheek/): Hoe geldverstrekkers omgaan met een familiehypotheek of familielening, al dan niet als leen-schenkconstructie: telt de last mee in de toets, welke maxima e
 - [Flexibel inkomen en tijdelijk contract: hoe telt elke geldverstrekker het inkomen?](https://acception.nl/flexibel-inkomen/): Hoe geldverstrekkers inkomen uit een tijdelijk contract, flexwerk, uitzendwerk of oproepwerk meetellen: intentieverklaring, Inkomensbepaling Loondienst (IB
@@ -99,6 +100,7 @@
 - [Verduurzamen: extra lenen, energielabelkorting en bouwdepot per geldverstrekker](https://acception.nl/verduurzaming/): Wat geldverstrekkers bieden om een woning te verduurzamen: extra lenen voor energiebesparende maatregelen (tot 106% van de marktwaarde), energielabelkortin
 - [Verhuisregeling: Kun je je huidige rente meenemen naar een volgende woning?](https://acception.nl/verhuisregeling/): Kun je je huidige rente meenemen naar een volgende woning? Per geldverstrekker: of er een verhuisregeling (meeneemregeling) is, voor welk bedrag de huidige
 - [Vista Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/vista/): Voorwaarden en acceptatiecriteria van Vista Hypotheken op Acception (afgeschermd).
+- [Wijzigingen in Acception: nieuwe voorwaarden, bronnen en rentelijsten](https://acception.nl/wijzigingen/): Wat er de afgelopen weken per geldverstrekker in Acception is gewijzigd: nieuwe en aangepaste acceptatievoorwaarden, nieuwe bronnen en nieuwe rentelijsten.
 - [Woonboot hypotheekrente: actuele rentes voor een woonboot](https://acception.nl/woonboot-rentes/): Actuele hypotheekrente voor een woonboot: Orange Credit Woonboothypotheek (rentelijst 16-12-2026) en een berekende Rabobank-indicatie, met opslagen, kortingen en bron.
 - [Zoeken in bronnen – Acception](https://acception.nl/zoeken-in-bronnen/): Doorzoek de acceptatiegidsen en voorwaarden van alle geldverstrekkers.
 
