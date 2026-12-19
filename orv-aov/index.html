@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<title>ORV- en AOV-vergelijker | Acception — TAF, BNP Paribas Cardif, Credit Life, Dazure, Achmea, Allianz, Nationale-Nederlanden, Scildon, a.s.r.</title>
+<title>ORV- en AOV-vergelijker | Acception — TAF, BNP Paribas Cardif, Credit Life, Dazure, Centraal Beheer (Achmea), Allianz, Nationale-Nederlanden, Scildon, a.s.r.</title>
 <style>
 :root{
   --navy:#1D2632; --navy2:#2c3a4d; --accent:#FFCD00; --bg:#f3f5f9; --card:#fff; --line:#d9dfe9;
@@ -198,7 +198,7 @@ footer{background:#000;color:#c9ced6;padding:28px 16px 30px;margin-top:24px}foot
   <section class="hero" id="hero" hidden>
     <div>
       <h1>Alle ORV- en AOV-voorwaarden op één plek. Altijd met bron.</h1>
-      <p class="lead"><b>Goed voor de klant, goed voor de adviseur.</b> Voorwaarden en acceptatiegrenzen van overlijdensrisico-, woonlasten- en arbeidsongeschiktheidsverzekeringen van TAF, BNP Paribas Cardif, Credit Life, Dazure, Achmea, Allianz, Nationale-Nederlanden, Scildon en a.s.r. naast elkaar. Bij elk antwoord zie je uit welk document het komt.</p>
+      <p class="lead"><b>Goed voor de klant, goed voor de adviseur.</b> Voorwaarden en acceptatiegrenzen van overlijdensrisico-, woonlasten- en arbeidsongeschiktheidsverzekeringen van TAF, BNP Paribas Cardif, Credit Life, Dazure, Centraal Beheer (Achmea), Allianz, Nationale-Nederlanden, Scildon en a.s.r. naast elkaar. Bij elk antwoord zie je uit welk document het komt.</p>
       <form class="ask" id="hForm" onsubmit="return false" role="search">
         <input type="search" id="hq" enterkeyhint="search" autocomplete="off" placeholder="Zoek in alle voorwaarden, bv. ‘zelfdoding’ of ‘wachttijd’" aria-label="Zoek in alle ORV- en AOV-voorwaarden">
         <button class="btn primary" type="submit">Zoek</button>
@@ -211,7 +211,7 @@ footer{background:#000;color:#c9ced6;padding:28px 16px 30px;margin-top:24px}foot
       </form>
       <div class="hcta"><button type="button" class="hc" data-go="kz"><span class="hci">?</span><b>Keuzehulp</b><span>Welke producten sluiten aan op de wensen van de klant?</span></button><button type="button" class="hc" data-go="chk"><span class="hci">👤</span><b>Klantprofiel</b><span>Vul de klantgegevens in en zie welke acceptatiegrenzen knellen.</span></button></div>
       <div class="chips" id="hChips"></div>
-      <p class="mute" style="margin:12px 0 0">Peildatum 12 november 2026 (TAF: antwoorden 27 en 30 november 2026 verwerkt; Dazure: 20 november 2026; Dazure Lastenbeschermer: 23 november 2026; Achmea: 23 november 2026; Allianz: 23 november 2026; Nationale-Nederlanden: 24 november 2026; Scildon: 18 december 2026; a.s.r.: 19 december 2026).</p>
+      <p class="mute" style="margin:12px 0 0">Peildatum 12 november 2026 (TAF: antwoorden 27 en 30 november 2026 verwerkt; Dazure: 20 november 2026; Dazure Lastenbeschermer: 23 november 2026; Centraal Beheer (Achmea): 23 november 2026; Allianz: 23 november 2026; Nationale-Nederlanden: 24 november 2026; Scildon: 18 december 2026; a.s.r.: 19 december 2026).</p>
     </div>
     <div class="hstats" id="hStats"></div>
   </section>
@@ -303,7 +303,7 @@ const NG="Niet geregeld in voorwaarden of productinformatie";
 /* cel = [tekst, bron, 'w' (let op) | 'n' (n.v.t./onbekend)] */
 const CATS={
 orv:{title:"Overlijdensrisico (ORV)",
- cols:[["TAF ORV","Personal / Special · meerdere verzekeraars","taf"],["BNP Paribas Cardif ORV","uitsluitend via TAF (volmacht)","bnp"],["Credit Life ORV","Credit Life AG","cl"],["Dazure ORV", "GoedIdee, GoedIdee Light, GewoonIdee Hypotheek (Allianz of Goudse) en Krediet ORV", "dz"],["Achmea ORV", "Centraal Beheer, FBTO en Interpolis", "ac"],["Allianz ORV","Allianz direct (niet via Dazure) · RV2606","alz"],["Nationale-Nederlanden ORV","NN direct of via adviseur · voorwaarden 2429","nn"],["Scildon Lifestyle ORV","Lifestyle, Hypotheek en Stoppen met Roken ORV · voorwaarden nov. 2021","sc"],["a.s.r. ORV","Overlijdensrisicoverzekering · voorwaarden 2026.08","asr"]],
+ cols:[["TAF ORV","Personal / Special · meerdere verzekeraars","taf"],["BNP Paribas Cardif ORV","uitsluitend via TAF (volmacht)","bnp"],["Credit Life ORV","Credit Life AG","cl"],["Dazure ORV", "GoedIdee, GoedIdee Light, GewoonIdee Hypotheek (Allianz of Goudse) en Krediet ORV", "dz"],["Centraal Beheer ORV", "Achmea · ook FBTO en Interpolis", "ac"],["Allianz ORV","Allianz direct (niet via Dazure) · RV2606","alz"],["Nationale-Nederlanden ORV","NN direct of via adviseur · voorwaarden 2429","nn"],["Scildon Lifestyle ORV","Lifestyle, Hypotheek en Stoppen met Roken ORV · voorwaarden nov. 2021","sc"],["a.s.r. ORV","Overlijdensrisicoverzekering · voorwaarden 2026.08","asr"]],
  rows:[
  ["Algemeen"],
  ["Verzekeraar / risicodrager",["TAF in exclusieve volmacht van Quantum Leben, iptiQ, Chubb Life, BNP Paribas Cardif Levensverzekeringen en Zurich Eurolife S.A.","T1"],["Cardif Assurance Vie S.A., handelsnaam BNP Paribas Cardif Levensverzekeringen. BNP verwijst voor de ORV volledig naar TAF.","T7"],["Credit Life AG.","C1"],["GoedIdee, GoedIdee Light en GewoonIdee Allianz: Allianz Nederland Levensverzekering (bijkantoor Allianz Benelux N.V.). GewoonIdee Goudse: Goudse Levensverzekeringen N.V. Dazure B.V. is bij alle vier gevolmachtigd agent en voert administratie, acceptatie en incasso (art. 1.1; Goudse: Vooraf).","D1"],["Achmea Pensioen- en Levensverzekeringen N.V. voor alle drie; Centraal Beheer, FBTO en Interpolis zijn merken of handelsnamen (Begrippen; e-mail).","A1"],["Allianz Nederland Levensverzekering, handelsnaam van het Nederlandse bijkantoor van Allianz Benelux N.V. (Brussel; vergunning en toezicht NBB, AFM 12042158) (art. 2.16). Dit is de ORV van Allianz zelf. Allianz is ook risicodrager van Dazure GoedIdee, GoedIdee Light en GewoonIdee Allianz, maar dat zijn andere producten met eigen voorwaarden, acceptatie en administratie door Dazure (zie kolom Dazure).","AZ2"],["Nationale-Nederlanden Levensverzekering Maatschappij N.V., statutair gevestigd te Rotterdam, KvK 24042211, AFM-vergunning 12000391 (voorwaarden p. 4; dienstenwijzer p. 2). Traditionele verzekering zonder winstdeling en zonder waardeopbouw (dienstenwijzer p. 1).","NN1"],["Scildon N.V., Laapersveld 68, 1213 VB Hilversum (voorwaarden art. 1); levensverzekeraar, AFM-vergunning 12000414 (verzekeringskaart). Sinds april 2017 onderdeel van Chesnara Plc (productkenmerken).","SC1"],["ASR Levensverzekering N.V., Archimedeslaan 10, 3584 BA Utrecht; vergunning van De Nederlandsche Bank, AFM-register 12000396, KvK Utrecht 30000847 (voorwaarden art. 9).","AS1"]],
@@ -1032,7 +1032,7 @@ function viewSrcLocked(){
 }
 function viewSrc(){if(!orvOpen)return viewSrcLocked();return viewSrcOpen();}
 function viewSrcOpen(){
-  const names={TAF:"TAF",BNP:"BNP Paribas Cardif",CL:"Credit Life",DZ:"Dazure",AC:"Achmea",ALZ:"Allianz",NN:"Nationale-Nederlanden",SC:"Scildon",ASR:"a.s.r."};
+  const names={TAF:"TAF",BNP:"BNP Paribas Cardif",CL:"Credit Life",DZ:"Dazure",AC:"Centraal Beheer (Achmea)",ALZ:"Allianz",NN:"Nationale-Nederlanden",SC:"Scildon",ASR:"a.s.r."};
   const tb=el("tbody",{},Object.entries(SRC).map(([k,s])=>el("tr",{},el("th",{class:"k",text:k+" · "+names[s[0]]}),el("td",{text:s[1]}),el("td",{class:"na"},s[3]||(s[2]==="aangeleverd"?"Aangeleverd per e-mail 12-11-2026":"Opgehaald van "+s[2]+" op 12-11-2026"),...(s[4]?[" · ",el("a",{href:s[4],target:"_blank",rel:"noopener",style:"word-break:break-all",text:s[4]})]:[])))));
   return el("div",{},el("div",{class:"tblwrap"},el("table",{},el("thead",{},el("tr",{},["Code · aanbieder","Document","Herkomst"].map(h=>el("th",{text:h})))),tb)),
     el("h2",{style:"margin-top:22px",text:"Linkcontrole"}),el("p",{class:"mute",text:LINKSUM}),
@@ -1057,7 +1057,7 @@ function printView(title,node){
 
 /* ---------- Documenten (volledige teksten) ---------- */
 const DOCS=JSON.parse(document.getElementById("docdata").textContent);
-const ANAME={taf:"TAF",bnp:"BNP Paribas Cardif",cl:"Credit Life",dz:"Dazure",ac:"Achmea",alz:"Allianz",nn:"Nationale-Nederlanden",sc:"Scildon",asr:"a.s.r."};
+const ANAME={taf:"TAF",bnp:"BNP Paribas Cardif",cl:"Credit Life",dz:"Dazure",ac:"Centraal Beheer (Achmea)",alz:"Allianz",nn:"Nationale-Nederlanden",sc:"Scildon",asr:"a.s.r."};
 let docCur=0,docJump=-1;
 function viewDocs(){
   const host=el("div",{}),d=DOCS[docCur];
