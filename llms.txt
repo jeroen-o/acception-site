@@ -88,7 +88,9 @@
 - [Robuust Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/robuust/): Voorwaarden en acceptatiecriteria van Robuust Hypotheken op Acception (afgeschermd).
 - [SocioHypotheek – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/sociohypotheek/): Voorwaarden en acceptatiecriteria van SocioHypotheek op Acception (afgeschermd).
 - [Starterslening en private lease: wat zeggen geldverstrekkers?](https://acception.nl/starterslening-en-private-lease/): Welke geldverstrekkers een hypotheek combineren met de Starterslening (SVn) en hoe ze private lease meetellen als financiële verplichting. Per geldverstrek
+- [Syntrus Achmea Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/syntrus-achmea/): Voorwaarden en acceptatiecriteria van Syntrus Achmea Hypotheken op Acception (afgeschermd).
 - [Taxatie en desktoptaxatie: eisen per geldverstrekker](https://acception.nl/taxatie/): Welke taxatie geldverstrekkers eisen: een gevalideerd taxatierapport, een (Calcasa) desktoptaxatie of modelwaarde, tot welk bedrag of percentage, hoe oud h
+- [Tellius Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/tellius/): Voorwaarden en acceptatiecriteria van Tellius Hypotheken op Acception (afgeschermd).
 - [Tijdelijke verhuur van de eigen woning: wat staan geldverstrekkers toe?](https://acception.nl/tijdelijke-verhuur/): Welke geldverstrekkers tijdelijke verhuur van de eigen woning toestaan (Leegstandwet, verhuur tijdens verkoop of buitenlandverblijf, kamerverhuur, vakantie
 - [Trainingen voor hypotheek- en verzekeringsadviseurs (Blinqx Academy)](https://acception.nl/trainingen/): Het trainingsaanbod van de Blinqx Verzekering & Hypotheek Academy: basistrainingen, demonstraties en expert-trainingen voor eBlinqx Hypotheek, eBlinqx Verz
 - [Triodos Bank (Triodos Hypotheken) – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/triodos/): Voorwaarden en acceptatiecriteria van Triodos Bank (Triodos Hypotheken) op Acception (afgeschermd).
@@ -105,7 +107,7 @@
 - [Zoeken in bronnen – Acception](https://acception.nl/zoeken-in-bronnen/): Doorzoek de acceptatiegidsen en voorwaarden van alle geldverstrekkers.
 
 ## Per onderwerp per geldverstrekker
-Er zijn 1529 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
+Er zijn 1609 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
 - [30%-regeling bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/30-procentregeling/abn-amro-overwaarde/)
 - [30%-regeling bij ABN AMRO: Ja, gebruteerd voor resterende duur](https://acception.nl/30-procentregeling/abn-amro/)
 - [30%-regeling bij Allianz Hypotheek](https://acception.nl/30-procentregeling/allianz/)
@@ -139,6 +141,8 @@ Er zijn 1529 pagina's met de voorwaarden van één geldverstrekker voor één on
 - [30%-regeling bij Rabobank](https://acception.nl/30-procentregeling/rabobank/)
 - [30%-regeling bij Robuust Hypotheken: Ja – zonder brutering van het fiscale voordeel](https://acception.nl/30-procentregeling/robuust/)
 - [30%-regeling bij SocioHypotheek](https://acception.nl/30-procentregeling/sociohypotheek/)
+- [30%-regeling bij Syntrus Achmea Hypotheken](https://acception.nl/30-procentregeling/syntrus-achmea/)
+- [30%-regeling bij Tellius Hypotheken](https://acception.nl/30-procentregeling/tellius/)
 - [30%-regeling bij Triodos Bank (Triodos Hypotheken)](https://acception.nl/30-procentregeling/triodos/)
 - [30%-regeling bij Tulp Hypotheken: Kennismigrant: 30%-regeling is voorwaarde](https://acception.nl/30-procentregeling/tulp/)
 - [30%-regeling bij Vandaag Hypotheken](https://acception.nl/30-procentregeling/vandaag/)
@@ -164,7 +168,5 @@ Er zijn 1529 pagina's met de voorwaarden van één geldverstrekker voor één on
 - [Aflossingsvrij bij Impact Hypotheken: 50% marktwaarde](https://acception.nl/aflossingsvrij/impact/)
 - [Aflossingsvrij bij ING: maximaal 30% van de marktwaarde en € 150.000 tot € 500.000](https://acception.nl/aflossingsvrij/ing/)
 - [Aflossingsvrij bij IQWOON: Max 50% MW](https://acception.nl/aflossingsvrij/iqwoon/)
-- [Aflossingsvrij bij Jens Hypotheek: Overbrugging: volledig aflossingsvrij](https://acception.nl/aflossingsvrij/jens/)
-- [Aflossingsvrij bij Knab: Max. 50% marktwaarde (box 1 overgangsrecht)](https://acception.nl/aflossingsvrij/knab/)
 
 Volledige lijst: https://acception.nl/sitemap.xml
