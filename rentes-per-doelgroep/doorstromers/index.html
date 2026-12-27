@@ -518,7 +518,6 @@ table.docs{width:100%;border-collapse:collapse;font-size:13.5px}
       <a class="card" href="https://woningverzilveraar.nl/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/scale.svg" alt="" width="22" height="22"></div><h3>Woningverzilveraar (NVHP)</h3><p>Vergelijkingstool verzilverhypotheken van de NVHP: leeftijd, maximale opname, restschuldgarantie en overlijden per aanbieder, inclusief SVn. ↗</p></a>
       <a class="card" href="https://pandwise.nl/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/house-report.svg" alt="" width="22" height="22"></div><h3>PandWise – woningcheck</h3><p>Gratis woningdossier op open data: indicatieve woningwaarde, funderingscijfer, klimaatrisico, geluid en energielabel per adres, met bron bij elk cijfer. Geen taxatie. ↗</p></a>
       <a class="card" href="https://www.nibud.nl/onderwerpen/wonen/hypotheek-afsluiten/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/wallet.svg" alt="" width="22" height="22"></div><h3>Nibud – hypotheek afsluiten</h3><p>Achtergrond over verantwoord lenen en de leennormen (woonquotes) die de basis vormen voor de maximale hypotheek. ↗</p></a>
-      <a class="card" href="/haalbaarheid/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/scale.svg" alt="" width="22" height="22"></div><h3>Haalbaarheidstoets</h3><p>Toets een casus per geldverstrekker aan de harde grenzen uit de officiële documenten en bereken de leencapaciteit volgens de normen 2027. Indicatie, geen acceptatie.</p></a>
       <a class="card" href="/wijzigingen/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/library.svg" alt="" width="22" height="22"></div><h3>Wijzigingen</h3><p>Wat er per geldverstrekker is gewijzigd: nieuwe en aangepaste voorwaarden, nieuwe bronnen en nieuwe rentelijsten.</p></a>
       <a class="card" href="/dekking/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/library.svg" alt="" width="22" height="22"></div><h3>Dekking per geldverstrekker</h3><p>Hoeveel voorwaarden per geldverstrekker zijn ingevuld, hoeveel documenten zijn gebruikt en van welke datum de rentelijst is.</p></a>
       <a class="card" href="/leidraad/" style="text-decoration:none;color:inherit"><div class="ic"><img src="https://acception.nl/img/ic/library.svg" alt="" width="22" height="22"></div><h3>AFM Leidraad Hypotheekadvisering 2026</h3><p>Waarom de herziene leidraad belangrijk is – per onderwerp met citaat en waar je de voorwaarden in Acception vindt.</p></a>
@@ -951,7 +950,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "UKXEGktXUgxOI7D1KbbmSg==", "i": "W4DECVjgf+mWrPni", "c": "WjXFEc73LjTqmbLGbRTJaD35", "n": 150000};
+const PWCHK={"s": "MQInp7EHB9YotmmY6e1NqQ==", "i": "YCOn6liQtKDC71+c", "c": "wQ7qJb08yWf4yuW8clhQZ+F4", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -1435,7 +1434,6 @@ const ROUTES=[
  {w:["woonboot rente","woonbootrente","rente woonboot","woonboot rentes"],href:"/woonboot-rentes/",tab:"rentewb",txt:"Woonboot-rentes"},
  {w:["orv","orv","overlijdensrisicoverzekering","arbeidsongeschiktheidsverzekering","woonlastenverzekering"],href:"/orv-aov/",txt:"ORV & AOV vergelijken"},
  {w:["leidraad","afm leidraad","leidraad hypotheekadvisering"],href:"/leidraad/",txt:"AFM Leidraad Hypotheekadvisering"},
- {w:["haalbaarheid","haalbaarheidstoets","is deze hypotheek haalbaar","haalbaar","leencapaciteit","maximale hypotheek berekenen","financieringslastpercentage","woonquote"],href:"/haalbaarheid/",txt:"Haalbaarheidstoets: casus per geldverstrekker toetsen en leencapaciteit 2027 berekenen"},
  {w:["wijzigingen","wat is er gewijzigd","wat is nieuw","nieuw in acception","recente wijzigingen","changelog","laatste wijzigingen"],href:"/wijzigingen/",txt:"Wijzigingen in Acception: nieuwe voorwaarden, bronnen en rentelijsten per geldverstrekker"},
  {w:["dekking","dekking per geldverstrekker","hoe compleet","volledigheid","hoeveel voorwaarden","hoe actueel"],href:"/dekking/",txt:"Dekking per geldverstrekker: ingevulde voorwaarden, bronnen en datum rentelijst"},
  {w:["fitrex","fitrex diensten","fitrex taxatie","fitrex contact"],href:"https://fitrex.nl/diensten/",txt:"Fitrex: taxaties, desktoptaxaties, bouwtechnische keuringen, energielabels, FunderingsQuickscan, bankgaranties en meer via één platform",extra:' · <a href="https://fitrex.nl/diensten/" data-fitrex="1">Contactformulier →</a>'},
@@ -2259,7 +2257,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="afca99aa8481";
+const BUILDVER="456cc838cc9c";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
