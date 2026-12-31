@@ -26,8 +26,9 @@
 - [Centraal Beheer (Achmea) – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/centraal-beheer/): Voorwaarden en acceptatiecriteria van Centraal Beheer (Achmea) op Acception (afgeschermd).
 - [Clarian Wonen – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/clarian/): Voorwaarden en acceptatiecriteria van Clarian Wonen op Acception (afgeschermd).
 - [De Nederlandse Hypotheken – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/de-nederlandse/): Voorwaarden en acceptatiecriteria van De Nederlandse Hypotheken op Acception (afgeschermd).
-- [Dekking per geldverstrekker: voorwaarden, bronnen en rentelijst](https://acception.nl/dekking/): Per geldverstrekker hoeveel van de 108 acceptatievoorwaarden in Acception zijn ingevuld, hoeveel officiële documenten zijn gebruikt en van welke datum de rentelijst is.
+- [Dekking per geldverstrekker: voorwaarden, bronnen en rentelijst](https://acception.nl/dekking/): Per geldverstrekker hoeveel van de 109 acceptatievoorwaarden in Acception zijn ingevuld, hoeveel officiële documenten zijn gebruikt en van welke datum de rentelijst is.
 - [Echtscheiding en uitkoop partner: wat regelen geldverstrekkers?](https://acception.nl/echtscheiding/): Hoe geldverstrekkers omgaan met een (echt)scheiding: de partner uitkopen en ontslag uit de hoofdelijke aansprakelijkheid, het rentecontract en de verhuisre
+- [Eigen middelen en herkomst aantonen: wat vraagt elke geldverstrekker?](https://acception.nl/eigen-middelen/): Vanaf welk bedrag eigen middelen moeten worden aangetoond, wanneer dat niet hoeft, vanaf wanneer de herkomst moet worden aangetoond, welke bewijsstukken ge
 - [Familiehypotheek en familielening: wat doet elke geldverstrekker ermee?](https://acception.nl/familiehypotheek/): Hoe geldverstrekkers omgaan met een familiehypotheek of familielening, al dan niet als leen-schenkconstructie: telt de last mee in de toets, welke maxima e
 - [Flexibel inkomen en tijdelijk contract: hoe telt elke geldverstrekker het inkomen?](https://acception.nl/flexibel-inkomen/): Hoe geldverstrekkers inkomen uit een tijdelijk contract, flexwerk, uitzendwerk of oproepwerk meetellen: intentieverklaring, Inkomensbepaling Loondienst (IB
 - [Florius – hypotheekvoorwaarden en acceptatiecriteria](https://acception.nl/florius/): Voorwaarden en acceptatiecriteria van Florius op Acception (afgeschermd).
@@ -108,7 +109,7 @@
 - [Zoeken in bronnen – Acception](https://acception.nl/zoeken-in-bronnen/): Doorzoek de acceptatiegidsen en voorwaarden van alle geldverstrekkers.
 
 ## Per onderwerp per geldverstrekker
-Er zijn 1609 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
+Er zijn 1649 pagina's met de voorwaarden van één geldverstrekker voor één onderwerp, bijvoorbeeld:
 - [30%-regeling bij ABN AMRO Overwaarde Hypotheek](https://acception.nl/30-procentregeling/abn-amro-overwaarde/)
 - [30%-regeling bij ABN AMRO: Ja, gebruteerd voor resterende duur](https://acception.nl/30-procentregeling/abn-amro/)
 - [30%-regeling bij Allianz Hypotheek](https://acception.nl/30-procentregeling/allianz/)
