@@ -828,14 +828,14 @@ function tpn(n){return /^[A-Z]{2}/.test(n)?n:n.toLowerCase();}
 function cellLinks(l,k){const t=TOPICP[k.key],o=[];if(t&&!l.reference)o.push([`${_u((t[0]),(l.slug))}`,`Alles over ${tpn(t[1])} bij ${l.lender} →`]);if(t)o.push([`${_u((t[0]))}`,`Vergelijk ${tpn(t[1])} met andere geldverstrekkers →`]);
   o.push([`${_u((l.slug))}`,`Alle criteria van ${l.lender} →`]);if(l.portal&&l.portal.url)o.push([l.portal.url,"Adviseursportaal ↗"]);
   return `<div class="pl2">${o.map(x=>`<a class="btn small" href="${esc(x[0])}"${/^http/.test(x[0])?' target="_blank" rel="noopener"':""}>${esc(x[1])}</a>`).join("")}</div>`;}
-let cellCtx="#matrix td[data-k]";
+let cellCtx="#matrix td[data-k]",cellTd=null;
 function cellNav(slug,key){const cs=$$(cellCtx);const i=cs.findIndex(td=>td.dataset.s===slug&&td.dataset.k===key);if(i<0)return "";
   const b=(j,t)=>cs[j]?`<button type="button" class="btn small" data-cnav="${cs[j].dataset.s}|${cs[j].dataset.k}">${t}</button>`:"<span></span>";
   return `<div class="pl2" style="justify-content:space-between">${b(i-1,"← vorige")}${b(i+1,"volgende →")}</div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cnav]");if(!b)return;const[s,k]=b.dataset.cnav.split("|");showCell(s,k);});
 function showCell(slug,key){
   const l=L[slug], c=l.criteria[key], k=CRIT.find(x=>x.key===key);
-  const td=$$(cellCtx).find(t=>t.dataset.s===slug&&t.dataset.k===key),kst=td&&td.dataset.st?khStBox(td):"";
+  const td=(cellTd&&cellTd.isConnected&&cellTd.dataset.s===slug&&cellTd.dataset.k===key)?cellTd:$$(cellCtx).find(t=>t.dataset.s===slug&&t.dataset.k===key);cellTd=null;const kst=td&&td.dataset.st?khStBox(td):"";
   openDlg(`${l.lender} – ${k.label}`, esc(k.group),
     `${kst}${c.short?`<p style="margin:0 0 6px;font-size:18px;font-weight:800">${esc(c.short)}</p>`:""}<p style="margin-top:0">${esc(c.value)}</p><h4 style="margin:14px 0 4px">Bron${c.sources.length>1?"nen":""}</h4><div class="sources">${c.sources.map(s=>srcHTML(l,s)).join("")}</div><div class="ctxs" id="ctxs"></div>${cellLinks(l,k)}${cellNav(slug,key)}<p class="meta" style="margin-top:10px">Samenvatting door Acception; het document van de geldverstrekker is leidend.</p>`);
   const show=(qs)=>{const box=document.getElementById("ctxs");if(!box)return;const docs={};(l.documents||[]).forEach(d=>docs[d.id]=d);
@@ -951,7 +951,7 @@ async function accDec(pw,o){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},k,b(o.c)));}
 function accNorm(p){return (p||"").trim().toLowerCase().replace(/\s+/g," ");}
 
-const PWCHK={"s": "esV5chfuxaNra+IeZw3vdA==", "i": "6L6Nb5ajX0mY7eCw", "c": "3JYbiXz/poGSY6IrcA3rk2Af", "n": 150000};
+const PWCHK={"s": "6fwHg24tiDpPLuvAAX4Zxg==", "i": "DGF5bS+8qGzPMgt0", "c": "MRmoSZyeTc7vy8iWG6XR6Wdw", "n": 150000};
 const DOCSMSG="De bronnenlijst is afgeschermd. Vul het wachtwoord in.";
 let accOpen=false;try{accOpen=!!sessionStorage.getItem("acc_pw");}catch(e){}
 function accGate(cb,msg){if(accOpen)return cb();const d=document.createElement("div");d.className="pwbg";
@@ -2127,7 +2127,7 @@ function khResult(quiet,P){P=P||"kh";const RS="#"+P+"Result";
    :`<tr><td colspan="${cols.length+3}">Geen geldverstrekker zonder ✕. Zet het filter uit om alle uitkomsten te zien.</td></tr>`)+`</tbody></table></div>`;
   $(RS).innerHTML=h;
   khLast={P,cols,ans,rows:{...Object.fromEntries(all.map(x=>[x.l.slug,x])),...subRows}};
-  $$(RS+" td[data-k]").forEach(td=>{td.onclick=()=>{cellCtx=RS+" td[data-k]";showCell(td.dataset.s,td.dataset.k);};td.onkeydown=e=>{if(e.key==="Enter")td.onclick();};});
+  $$(RS+" td[data-k]").forEach(td=>{td.onclick=()=>{cellCtx=RS+" td[data-k]";cellTd=td;showCell(td.dataset.s,td.dataset.k);};td.onkeydown=e=>{if(e.key==="Enter")td.onclick();};});
   $$(RS+" .subc[data-k]").forEach(d=>{d.onclick=e=>{e.stopPropagation();cellCtx=RS+" .subc[data-k]";showCell(d.dataset.s,d.dataset.k);};d.onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();d.onclick(e);}};});
   $$(RS+" [data-khl]").forEach(b=>b.onclick=e=>{e.stopPropagation();cellCtx=RS+" td[data-k]";khLender(b.dataset.khl);});
   $("#"+P+"Only").onchange=e=>{khOnlyOk=e.target.checked;khResult(true,P);history.replaceState(null,"",khHash(P));};
@@ -2261,7 +2261,7 @@ function wbRender(){
 function wbInit(){["#wbAfl","#wbStaal","#wbLabel","#wbRabo"].forEach(i=>$(i).onchange=wbRender);wbRender();}
 
 /* ---------- nieuwe versie: open pagina ververst zichzelf ---------- */
-const BUILDVER="257a98dc693d";
+const BUILDVER="284239433bb4";
 function verCheck(){if(BUILDVER.indexOf("__")===0)return;fetch("/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(v&&v!==BUILDVER&&/^[0-9a-f]{12}$/.test(v)){try{if(sessionStorage.getItem("acc_rl")===v)return;sessionStorage.setItem("acc_rl",v);}catch(e){return;}const q=$("#askQ")?$("#askQ").value:"";try{sessionStorage.setItem("acc_q",q);}catch(e){}location.replace(location.pathname+"?v="+v+location.hash);}}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verCheck();});
 window.addEventListener("pageshow",e=>{if(e.persisted)verCheck();});
